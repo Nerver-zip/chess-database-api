@@ -1,0 +1,170 @@
+{
+  "cases": {
+    "suggestion_event_short": "/v1/collections/masters-otb/events?mode=approximate&query=Fi",
+    "suggestion_event_typo": "/v1/collections/masters-otb/events?mode=approximate&query=iFnal+Abuelos+Bonaerenses+%2B60&year=2026&site=Mar+del+Plata",
+    "suggestion_event_unscoped_typo": "/v1/collections/masters-otb/events?mode=approximate&query=iFnal+Abuelos+Bonaerenses+%2B60",
+    "suggestion_player_short": "/v1/collections/masters-otb/players?mode=approximate&query=Ci",
+    "suggestion_player_typo": "/v1/collections/masters-otb/players?mode=approximate&query=iCd%2C+Marino+Alejandro"
+  },
+  "collection": "masters-otb",
+  "original": {
+    "binary_sha256": "726b21a14e849dd8457563e8329976c02b0c92afb16254af095c0eef38bcf227",
+    "peak_rss_kib": 2373916,
+    "quality": {
+      "suggestion_event_typo": {
+        "candidate_truncated": true,
+        "expected_id": "67895",
+        "rank": 1
+      },
+      "suggestion_event_unscoped_typo": {
+        "candidate_truncated": true,
+        "expected_id": "67895",
+        "rank": 1
+      },
+      "suggestion_player_typo": {
+        "candidate_truncated": true,
+        "expected_id": "125",
+        "rank": 1
+      }
+    },
+    "serial": {
+      "cases": {
+        "suggestion_event_short": {
+          "max_us": 2932.87,
+          "min_us": 1302.11,
+          "p50_us": 1409.58,
+          "p95_us": 2603.71,
+          "p99_us": 2932.87,
+          "statuses": {
+            "200": 60
+          }
+        },
+        "suggestion_event_typo": {
+          "max_us": 12108.95,
+          "min_us": 8915.39,
+          "p50_us": 9264.73,
+          "p95_us": 10906.45,
+          "p99_us": 12108.95,
+          "statuses": {
+            "200": 60
+          }
+        },
+        "suggestion_event_unscoped_typo": {
+          "max_us": 12324.69,
+          "min_us": 8962.05,
+          "p50_us": 9232.97,
+          "p95_us": 11126.81,
+          "p99_us": 12324.69,
+          "statuses": {
+            "200": 60
+          }
+        },
+        "suggestion_player_short": {
+          "max_us": 1211.67,
+          "min_us": 972.48,
+          "p50_us": 1069.22,
+          "p95_us": 1196.73,
+          "p99_us": 1211.67,
+          "statuses": {
+            "200": 60
+          }
+        },
+        "suggestion_player_typo": {
+          "max_us": 9312.15,
+          "min_us": 7462.55,
+          "p50_us": 7771.4,
+          "p95_us": 9073.4,
+          "p99_us": 9312.15,
+          "statuses": {
+            "200": 60
+          }
+        }
+      },
+      "requests": 300,
+      "requests_per_second": 169.11849387645648,
+      "seconds": 1.7739041610620916
+    },
+    "startup_rss_kib": 2370868,
+    "startup_seconds": 52.81239177216776
+  },
+  "refined": {
+    "binary_sha256": "e222316ba5ba1826ff4945fda3897bd43ff50fb0599b7f8200301b87a20fb328",
+    "peak_rss_kib": 2434108,
+    "quality": {
+      "suggestion_event_typo": {
+        "candidate_truncated": false,
+        "expected_id": "67895",
+        "rank": 1
+      },
+      "suggestion_event_unscoped_typo": {
+        "candidate_truncated": true,
+        "expected_id": "67895",
+        "rank": 1
+      },
+      "suggestion_player_typo": {
+        "candidate_truncated": true,
+        "expected_id": "125",
+        "rank": 1
+      }
+    },
+    "serial": {
+      "cases": {
+        "suggestion_event_short": {
+          "max_us": 1607.58,
+          "min_us": 1287.82,
+          "p50_us": 1381.31,
+          "p95_us": 1504.88,
+          "p99_us": 1607.58,
+          "statuses": {
+            "200": 60
+          }
+        },
+        "suggestion_event_typo": {
+          "max_us": 644.72,
+          "min_us": 484.32,
+          "p50_us": 519.7,
+          "p95_us": 592.4,
+          "p99_us": 644.72,
+          "statuses": {
+            "200": 60
+          }
+        },
+        "suggestion_event_unscoped_typo": {
+          "max_us": 10520.85,
+          "min_us": 8913.76,
+          "p50_us": 9288.05,
+          "p95_us": 10433.53,
+          "p99_us": 10520.85,
+          "statuses": {
+            "200": 60
+          }
+        },
+        "suggestion_player_short": {
+          "max_us": 1338.16,
+          "min_us": 983.98,
+          "p50_us": 1030.94,
+          "p95_us": 1237.93,
+          "p99_us": 1338.16,
+          "statuses": {
+            "200": 60
+          }
+        },
+        "suggestion_player_typo": {
+          "max_us": 8711.46,
+          "min_us": 7385.81,
+          "p50_us": 7732.52,
+          "p95_us": 8324.0,
+          "p99_us": 8711.46,
+          "statuses": {
+            "200": 60
+          }
+        }
+      },
+      "requests": 300,
+      "requests_per_second": 247.66015759432582,
+      "seconds": 1.2113373540341854
+    },
+    "startup_rss_kib": 2430968,
+    "startup_seconds": 51.591198588954285
+  }
+}

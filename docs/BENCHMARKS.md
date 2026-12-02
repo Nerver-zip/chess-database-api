@@ -172,3 +172,5 @@ The production construction pairs compared `2b8d310` and `e97e914` with Rust 1.1
 | Masters R3 D40 | Candidate | 1,543.28 | 387.92 | 1,931.35 | 2,122,520 | 10,890,125,312 |
 
 Raw build and initial serving reports are retained for [Elite R1 D30](../benchmarks/search/search-extensions-elite-paired/context.json) and [Masters R3 D40](../benchmarks/search/search-extensions-masters-paired/context.json).
+
+The focused suggestion profile used the saved request paths and 60 warm samples per case. On Masters, scoped event typo p95 went from 10.91 to 0.59 ms and the intended event stayed at rank one. The earlier, broader workload had measured 139.61 ms for the same case. The final focused case p95 ranges were 0.82–7.01 ms on Elite and 0.59–10.43 ms on Masters. The limited site scope had 13 indexed IDs and the existing scoped filters selected the intended event. The name search remains bounded for unscoped and broader requests. See the [focused profile and reproduction settings](../benchmarks/search/search-extensions-suggestion-refinement/context.json).
