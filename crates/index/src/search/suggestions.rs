@@ -197,6 +197,24 @@ impl Distance {
     fn minimum(&self) -> u8 {
         self.current.iter().copied().min().expect("distance row")
     }
+
+    fn extend(&mut self, raw: &str, query: &SuggestionQuery) -> bool {
+        for folded in folded_chars(raw) {
+            if folded == ' ' {
+                if self.score() <= query.radius {
+                    return true;
+                }
+                if matches!(self.last, None | Some(' ')) {
+                    continue;
+                }
+            }
+            self.push(folded, &query.folded);
+            if self.score() == 0 {
+                return true;
+            }
+        }
+        false
+    }
 }
 
 fn prefix_end(prefix: &str) -> Option<String> {
@@ -350,6 +368,10 @@ pub fn suggestions(
     let mut seek = connection.prepare(&format!(
         "SELECT normalized_name {from} WHERE normalized_name >= ?1 ORDER BY normalized_name LIMIT 1"
     ))?;
+    let mut last_in_range = connection.prepare(&format!(
+        "SELECT normalized_name {from} WHERE normalized_name >= ?1 AND normalized_name < ?2
+         ORDER BY normalized_name DESC LIMIT 1"
+    ))?;
     let mut exact = connection.prepare(&format!(
         "{columns} WHERE e.normalized_name = ?1 AND ?2 IS NULL {filters} ORDER BY {ordering} LIMIT ?3"
     ))?;
@@ -417,29 +439,37 @@ pub fn suggestions(
         let mut child = probe.prefix.clone();
         child.push(character);
         let end = prefix_end(&child);
-        let depth = probe.depth + 1;
+        let mut depth = probe.depth + 1;
         let mut distance = probe.distance.clone();
-        let mut collect = false;
-        for folded in folded_chars(&child[probe.prefix.len()..]) {
-            if folded == ' ' {
-                if distance.score() <= query.radius {
-                    collect = true;
-                    break;
-                }
-                if matches!(distance.last, None | Some(' ')) {
-                    continue;
-                }
+        let mut collect = distance.extend(&child[probe.prefix.len()..], query);
+        if !collect && distance.minimum() <= query.radius && depth >= 2 && first.len() > child.len()
+        {
+            if let Some(end) = end.as_deref().filter(|_| seeks < MAX_PREFIX_SEEKS) {
+                // Every key between the first and last key shares their common
+                // prefix. Consume it in one step through thin index ranges.
+                seeks += 1;
+                let last: String =
+                    last_in_range.query_row([child.as_str(), end], |row| row.get(0))?;
+                let suffix = &first[child.len()..];
+                let shared_bytes = suffix
+                    .chars()
+                    .zip(last[child.len()..].chars())
+                    .take(MAX_KEY_CHARS.saturating_sub(depth))
+                    .take_while(|(left, right)| left == right)
+                    .map(|(character, _)| character.len_utf8())
+                    .sum::<usize>();
+                let shared = &suffix[..shared_bytes];
+                collect = distance.extend(shared, query);
+                child.push_str(shared);
+                depth += shared.chars().count();
             }
-            distance.push(folded, &query.folded);
         }
-        // Literal folded prefixes match even when the query ends inside a word.
-        collect |= distance.score() == 0;
         if collect || distance.minimum() <= query.radius {
             if depth <= MAX_KEY_CHARS {
                 pending.push(Probe {
                     next: child.clone(),
+                    end: prefix_end(&child),
                     prefix: child,
-                    end: end.clone(),
                     depth,
                     distance,
                     collect,

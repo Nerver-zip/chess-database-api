@@ -2192,6 +2192,15 @@ async fn search_rolls_forward_and_back_with_snapshot_bound_cursors() {
         assert_eq!(page["total_games"], count);
         assert_eq!(page["games"].as_array().unwrap().len(), count);
     }
+    let limit_values = |id: &str| [id; 16].join(",");
+    let max_request = format!(
+        "{games}?player_ids_any={}&opponent_ids_any={}&white_player_ids_any={}&black_player_ids_any={}&exact_count=true&version={version}",
+        limit_values(white), limit_values(black), limit_values(white), limit_values(black)
+    );
+    assert_eq!(
+        get(&router, &max_request, StatusCode::OK).await["total_games"],
+        1
+    );
     let stale = get(
         &router,
         &format!("{games}?event_ids_any={event}&version=stale"),

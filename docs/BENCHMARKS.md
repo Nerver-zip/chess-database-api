@@ -151,6 +151,8 @@ taskset -c "$CLIENT_CPUS" python3 scripts/bench_search_pair.py \
 
 Each arm records HTTP status counts, p50/p95/p99 for successful requests, cross-request throughput, startup time and process RSS. The paired runner checks unchanged scalar response digests and cursor request paths. Candidate logs show indexed suggestion seeks, name rows, identity candidates and summary work. The candidate also repeats interactive traffic alongside summary requests. Inspect status counts before interpreting latency or throughput. Status 408, 422 and 429 are recorded separately from successful requests.
 
+For a focused repeat, add `--interactive-only` to keep the 200-sample interactive round, the legacy CPI round, and the candidate feature and contention cases. Reserve CPU and disk bandwidth for the paired runs. Keep observations made during compilation, bulk file copying, or deep verification separate from the timing gate.
+
 For builder comparisons, use fresh isolated copies of the verified canonical CPI snapshots, with a separate scratch directory per arm and the same host, toolchain, search depth and 128 MiB sorting budget. The builder report captures elapsed time, peak process RSS, sampled temporary disk usage and artifact sizes and digests.
 
 ~~~sh

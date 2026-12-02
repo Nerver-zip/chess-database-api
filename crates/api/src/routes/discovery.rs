@@ -741,8 +741,9 @@ mod tests {
     use chess_database_core::{CompactMove, GameMetadata, GameResult, IngestionStats, ParsedGame};
     use chess_database_storage::{
         build_dataset_position_index, DatasetIndexConfig, DatasetWriter, DatasetWriterConfig,
-        SourceArchiveMetadata,
+        FileChecksumMetadata, SourceArchiveMetadata,
     };
+    use sha2::{Digest, Sha256};
     use std::path::Path;
     use tempfile::tempdir;
     use tower::ServiceExt;
@@ -783,8 +784,15 @@ mod tests {
                 fen_start: None,
             })
             .unwrap();
+        let filename = "source-attribution.jsonl";
+        let attribution = concat!(
+            "{\"schema_version\":1,\"game_id\":1,\"source_attributions\":[",
+            "{\"source_tag\":\"Fixture\",\"white_fide_id\":\"12034\",",
+            "\"white_identity_evidence\":\"Confirmed\"}]}\n"
+        );
+        std::fs::write(writer.staging_directory().join(filename), attribution).unwrap();
         writer
-            .finalize(
+            .finalize_with_source_attribution(
                 IngestionStats {
                     total_encountered: 1,
                     accepted_unique: 1,
@@ -798,6 +806,12 @@ mod tests {
                     license: "CC0-1.0".to_owned(),
                     checksum_verified: Some(true),
                 }],
+                Some(FileChecksumMetadata {
+                    filename: filename.into(),
+                    file_size_bytes: attribution.len() as u64,
+                    sha256: format!("{:x}", Sha256::digest(attribution.as_bytes())),
+                    entry_count: 1,
+                }),
             )
             .unwrap();
         build_dataset_position_index(
@@ -883,6 +897,15 @@ mod tests {
             get(&router, "/v1/collections/masters-otb/players?prefix=alice").await;
         assert_eq!(status, StatusCode::OK, "{players_body}");
         let player_id = players_body["players"][0]["id"].as_str().unwrap();
+        let (status, fide) =
+            get(&router, "/v1/collections/masters-otb/players?fide_id=12034").await;
+        assert_eq!(status, StatusCode::OK);
+        assert_eq!(fide["players"][0]["id"], player_id);
+        assert_eq!(fide["players"][0]["fide_id"], "12034");
+        let (status, wrong_fide) =
+            get(&router, "/v1/collections/masters-otb/players?fide_id=12043").await;
+        assert_eq!(status, StatusCode::OK);
+        assert_eq!(wrong_fide["players"], serde_json::json!([]));
         let (status, player_body) = get(
             &router,
             &format!("/v1/collections/masters-otb/players/{player_id}?version={version}"),

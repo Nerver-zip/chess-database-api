@@ -69,6 +69,7 @@ def benchmark_arm(args, binary, label, trial, port):
                 sys.executable, Path(__file__).with_name("bench_search_api.py"),
                 "--url", f"http://127.0.0.1:{port}", "--collection", args.collection,
                 "--repetitions", str(args.repetitions), "--workers", str(args.workers), "--output", output,
+                *(["--interactive-only"] if args.interactive_only else []),
                 *(["--enhancements"] if label == "candidate" else []),
             ], check=True)
             report = json.loads(output.read_text())
@@ -93,12 +94,14 @@ def benchmark_arm(args, binary, label, trial, port):
                     process.wait(15)
 
 
-def compare(reports):
+def compare(reports, measurement):
     baseline, candidate = reports["baseline"], reports["candidate"]
+    if any(measurement not in report for arm in (baseline, candidate) for report in arm):
+        return None
     paired_cases = {}
-    for case in baseline[0]["search"]["cases"]:
+    for case in baseline[0][measurement]["cases"]:
         values = [
-            statistics.median(report["search"]["cases"][case]["p95_us"] for report in arm)
+            statistics.median(report[measurement]["cases"][case]["p95_us"] for report in arm)
             for arm in (baseline, candidate)
         ]
         paired_cases[case] = {
@@ -142,6 +145,7 @@ def main():
     parser.add_argument("--workers", type=int, default=2)
     parser.add_argument("--pairs", type=int, default=3)
     parser.add_argument("--server-cpus")
+    parser.add_argument("--interactive-only", action="store_true")
     args = parser.parse_args()
     if min(args.repetitions, args.workers, args.pairs) < 1:
         parser.error("repetitions, workers and pairs must be positive")
@@ -175,8 +179,10 @@ def main():
         "pairs": args.pairs,
         "repetitions": args.repetitions,
         "workers": args.workers,
+        "interactive_only": args.interactive_only,
         "client_affinity": sorted(os.sched_getaffinity(0)),
-        "interactive_serial": compare(reports),
+        "serial": compare(reports, "search"),
+        "interactive_repeat": compare(reports, "interactive_repeat"),
         "compatibility_probes_match": True,
     }
     (args.output_dir / "comparison.json").write_text(json.dumps(comparison, indent=2, sort_keys=True) + "\n")

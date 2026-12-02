@@ -196,7 +196,9 @@ def main():
     parser.add_argument("--repetitions", type=int, default=5)
     parser.add_argument("--workers", type=int, default=4)
     parser.add_argument("--enhancements", action="store_true", help="Also measure plural filters, suggestions and summaries")
-    parser.add_argument("--enhancements-only", action="store_true", help="Measure the new endpoints without repeating the legacy suite")
+    scope = parser.add_mutually_exclusive_group()
+    scope.add_argument("--enhancements-only", action="store_true", help="Measure the new endpoints without repeating the legacy suite")
+    scope.add_argument("--interactive-only", action="store_true", help="Focus the comparison on frequent interactive and CPI requests")
     args = parser.parse_args()
     if min(args.repetitions, args.workers) < 1:
         parser.error("workers and repetitions must be positive")
@@ -236,12 +238,20 @@ def main():
                 if status != 200:
                     raise RuntimeError(f"Compatibility probe {name} returned HTTP {status}")
                 probes[name] = hashlib.sha256(body).hexdigest()
-        report.update(
-            regression_probes=probes,
-            search=measure(connect, search, args.repetitions, 1),
-            legacy=measure(connect, legacy, args.repetitions * 15, args.workers),
-            mixed=measure(connect, {**legacy, **search}, args.repetitions, args.workers, mixed=True),
-        )
+        report["regression_probes"] = probes
+        report["legacy"] = measure(connect, legacy, args.repetitions * 15, args.workers)
+        if not args.interactive_only:
+            report["search"] = measure(connect, search, args.repetitions, 1)
+            report["mixed"] = measure(connect, {**legacy, **search}, args.repetitions, args.workers, mixed=True)
+        # More samples for interactive actions where a single scheduler pause
+        # can dominate the tail of the broader, slower workload.
+        frequent = {
+            name: search[name] for name in (
+                "metadata_broad", "metadata_second_page", "metadata_exact_player",
+                "game_details", "position_common", "player_prefix", "event_exact",
+            ) if name in search
+        }
+        report["interactive_repeat"] = measure(connect, frequent, max(200, args.repetitions), 1)
     if args.enhancements or args.enhancements_only:
         enhancements, quality = enhancement_cases(connect, args.collection, dataset["dataset_version"])
         report["workload"].update(enhancements)

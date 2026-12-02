@@ -1,0 +1,9 @@
+{
+  "status": "exploratory",
+  "snapshot": "published Elite R1 D30 companion",
+  "baseline_revision": "2b8d310b1f26c7b3f75713bcb5c5e83814eb78c0",
+  "first_candidate_revision": "93d3b20",
+  "rust": "1.100.1",
+  "environment": "Two CPU equivalent cgroup quota. CPU 0 client and CPUs 1\u20132 server. Cargo builds, archive copying and dataset verification overlapped the three-pair pilot.",
+  "decision": "The paired pilot proves compatibility for its recorded probes. It does not qualify for the latency gate. The narrower profile evaluated range prefix skipping without changing the candidate budget."
+}
