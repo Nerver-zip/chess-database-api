@@ -3,7 +3,7 @@
 use super::control::SearchControl;
 use super::metadata::normalize_name_search;
 use super::query::QueryError;
-use rusqlite::{params, Connection, OptionalExtension, Statement};
+use rusqlite::{named_params, Connection, OptionalExtension, Rows, Statement, ToSql};
 use serde::Serialize;
 use std::cmp::{Ordering, Reverse};
 use std::collections::{BTreeMap, BinaryHeap};
@@ -13,6 +13,13 @@ const MAX_IDENTITIES: usize = 256;
 const MAX_NAME_ROWS: usize = 1024;
 const MAX_PREFIX_SEEKS: usize = 4096;
 const MAX_KEY_CHARS: usize = 256;
+const EVENT_FILTERS: &str = "AND (:year IS NULL OR e.year = :year)
+    AND (:site IS NULL OR e.normalized_site = :site)
+    AND ((:date_lower IS NULL AND :date_upper IS NULL) OR EXISTS (
+        SELECT 1 FROM games AS g WHERE g.event_id = e.event_id
+        AND g.date_upper >= COALESCE(:date_lower, 0)
+        AND g.date_lower <= COALESCE(:date_upper, 100000000)
+    ))";
 
 #[derive(Clone, Copy)]
 pub enum SuggestionSource<'a> {
@@ -291,18 +298,19 @@ impl Collector<'_> {
         upper: Option<&str>,
     ) -> Result<(), QueryError> {
         let limit = (MAX_NAME_ROWS - self.rows + 1) as i64;
-        let mut rows = match source {
-            SuggestionSource::Players => statement.query(params![lower, upper, limit])?,
-            SuggestionSource::Events(filters) => statement.query(params![
-                lower,
-                upper,
-                limit,
-                filters.year,
-                filters.site,
-                filters.date_lower,
-                filters.date_upper
-            ])?,
+        let rows = match source {
+            SuggestionSource::Players => statement
+                .query(named_params! {":lower": lower, ":upper": upper, ":limit": limit})?,
+            SuggestionSource::Events(filters) => statement.query(named_params! {
+                ":lower": lower, ":upper": upper, ":limit": limit,
+                ":year": filters.year, ":site": filters.site,
+                ":date_lower": filters.date_lower, ":date_upper": filters.date_upper,
+            })?,
         };
+        self.consume(rows)
+    }
+
+    fn consume(&mut self, mut rows: Rows<'_>) -> Result<(), QueryError> {
         while let Some(row) = rows.next()? {
             if self.rows == MAX_NAME_ROWS {
                 self.truncated = true;
@@ -330,6 +338,65 @@ impl Collector<'_> {
         }
         Ok(())
     }
+
+    fn finish(self, seeks: usize, limit: usize) -> Suggestions {
+        let mut matches: Vec<_> = self.matches.into_iter().collect();
+        tracing::debug!(
+            seeks,
+            name_rows = self.rows,
+            identities = matches.len(),
+            truncated = self.truncated,
+            "Name suggestion work"
+        );
+        matches.sort_unstable_by(|(left_id, left), (right_id, right)| {
+            left.cmp(right).then_with(|| left_id.cmp(right_id))
+        });
+        matches.truncate(limit);
+        Suggestions {
+            candidate_truncated: self.truncated,
+            matches,
+        }
+    }
+}
+
+fn read_scoped_events(
+    connection: &Connection,
+    filters: EventSuggestionFilters<'_>,
+    collector: &mut Collector<'_>,
+) -> Result<bool, QueryError> {
+    let (column, index, scope): (_, _, &dyn ToSql) = if let Some(site) = &filters.site {
+        ("normalized_site", "events_site", site)
+    } else if let Some(year) = &filters.year {
+        ("year", "events_year", year)
+    } else {
+        return Ok(false);
+    };
+    let indexed: bool = connection.query_row(
+        "SELECT EXISTS(SELECT 1 FROM sqlite_schema WHERE type = 'index' AND tbl_name = 'events' AND name = ?1)",
+        [index],
+        |row| row.get(0),
+    )?;
+    if !indexed {
+        return Ok(false);
+    }
+    let from = format!("FROM events AS e INDEXED BY {index} WHERE e.{column} = :scope");
+    // Enumerate a complete narrow scope. Broad scopes still use the name tree.
+    let too_broad: bool = connection.query_row(
+        &format!("SELECT EXISTS(SELECT 1 {from} LIMIT 1 OFFSET :max_identities)"),
+        named_params! {":scope": scope, ":max_identities": MAX_IDENTITIES as i64},
+        |row| row.get(0),
+    )?;
+    if too_broad {
+        return Ok(false);
+    }
+    let mut statement = connection.prepare(&format!(
+        "SELECT e.event_id, e.normalized_name, e.display_name {from} {EVENT_FILTERS}"
+    ))?;
+    collector.consume(statement.query(named_params! {
+        ":scope": scope, ":year": filters.year, ":site": filters.site,
+        ":date_lower": filters.date_lower, ":date_upper": filters.date_upper,
+    })?)?;
+    Ok(true)
 }
 
 pub fn suggestions(
@@ -343,6 +410,18 @@ pub fn suggestions(
         return Err(QueryError::Deadline);
     }
     control.interrupt_sqlite(connection);
+    let mut collector = Collector {
+        query,
+        control,
+        matches: BTreeMap::new(),
+        rows: 0,
+        truncated: false,
+    };
+    if let SuggestionSource::Events(filters) = source {
+        if read_scoped_events(connection, filters, &mut collector)? {
+            return Ok(collector.finish(0, limit));
+        }
+    }
     let (table, id, index, ordering, filters) = match source {
         SuggestionSource::Players => (
             "player_names",
@@ -356,11 +435,7 @@ pub fn suggestions(
             "event_id",
             "events_name",
             "e.normalized_name, e.year, e.normalized_site, e.event_id",
-            "AND (?4 IS NULL OR e.year = ?4) AND (?5 IS NULL OR e.normalized_site = ?5)
-             AND ((?6 IS NULL AND ?7 IS NULL) OR EXISTS (
-                SELECT 1 FROM games AS g WHERE g.event_id = e.event_id
-                AND g.date_upper >= COALESCE(?6, 0) AND g.date_lower <= COALESCE(?7, 100000000)
-             ))",
+            EVENT_FILTERS,
         ),
     };
     let from = format!("FROM {table} AS e INDEXED BY {index}");
@@ -373,25 +448,17 @@ pub fn suggestions(
          ORDER BY normalized_name DESC LIMIT 1"
     ))?;
     let mut exact = connection.prepare(&format!(
-        "{columns} WHERE e.normalized_name = ?1 AND ?2 IS NULL {filters} ORDER BY {ordering} LIMIT ?3"
+        "{columns} WHERE e.normalized_name = :lower AND :upper IS NULL {filters} ORDER BY {ordering} LIMIT :limit"
     ))?;
     // Keep the range bound sargable. Some names with a maximal Unicode prefix have no upper bound.
     let range_sql = |bound: &str| {
         format!(
-            "{columns} WHERE e.normalized_name >= ?1 AND {bound} {filters}
-         ORDER BY {ordering} LIMIT ?3"
+            "{columns} WHERE e.normalized_name >= :lower AND {bound} {filters}
+         ORDER BY {ordering} LIMIT :limit"
         )
     };
-    let mut range = connection.prepare(&range_sql("e.normalized_name < ?2"))?;
-    let mut unbounded = connection.prepare(&range_sql("?2 IS NULL"))?;
-
-    let mut collector = Collector {
-        query,
-        control,
-        matches: BTreeMap::new(),
-        rows: 0,
-        truncated: false,
-    };
+    let mut range = connection.prepare(&range_sql("e.normalized_name < :upper"))?;
+    let mut unbounded = connection.prepare(&range_sql(":upper IS NULL"))?;
     collector.read(&mut exact, source, &query.normalized, None)?;
     let mut pending = BinaryHeap::from([Probe {
         prefix: String::new(),
@@ -483,27 +550,13 @@ pub fn suggestions(
             pending.push(probe);
         }
     }
-    let mut matches: Vec<_> = collector.matches.into_iter().collect();
-    tracing::debug!(
-        seeks,
-        name_rows = collector.rows,
-        identities = matches.len(),
-        truncated = collector.truncated,
-        "Name suggestion work"
-    );
-    matches.sort_unstable_by(|(left_id, left), (right_id, right)| {
-        left.cmp(right).then_with(|| left_id.cmp(right_id))
-    });
-    matches.truncate(limit);
-    Ok(Suggestions {
-        candidate_truncated: collector.truncated,
-        matches,
-    })
+    Ok(collector.finish(seeks, limit))
 }
 
 #[cfg(test)]
 mod tests {
     use super::*;
+    use rusqlite::params;
     use std::time::Duration;
 
     #[test]
@@ -518,6 +571,8 @@ mod tests {
              CREATE TABLE events (event_id INTEGER PRIMARY KEY, display_name TEXT,
                 normalized_name TEXT, year INTEGER, normalized_site TEXT);
              CREATE INDEX events_name ON events(normalized_name, year, normalized_site, event_id);
+             CREATE INDEX events_year ON events(year, event_id);
+             CREATE INDEX events_site ON events(normalized_site, event_id);
              CREATE TABLE games (event_id INTEGER, date_lower INTEGER, date_upper INTEGER);
              INSERT INTO events VALUES
                (1, 'Spring Open', 'spring open', 2024, 'oslo'),
@@ -576,23 +631,30 @@ mod tests {
             all.matches.iter().map(|(id, _)| *id).collect::<Vec<_>>(),
             [1, 2, 3]
         );
-        let scoped = suggestions(
-            &connection,
-            SuggestionSource::Events(EventSuggestionFilters {
-                year: Some(2025),
-                site: Some("oslo"),
-                date_lower: Some(20250516),
-                date_upper: Some(20250516),
-            }),
-            &query,
-            20,
-            &control,
-        )
-        .unwrap();
+        let filters = EventSuggestionFilters {
+            year: Some(2025),
+            site: Some("oslo"),
+            date_lower: Some(20250516),
+            date_upper: Some(20250516),
+        };
+        let source = SuggestionSource::Events(filters);
+        let scoped = suggestions(&connection, source, &query, 20, &control).unwrap();
         assert_eq!(
             scoped.matches.iter().map(|(id, _)| *id).collect::<Vec<_>>(),
             [2]
         );
+        assert!(!scoped.candidate_truncated);
+        connection
+            .execute_batch(
+                "WITH RECURSIVE seq(n) AS (VALUES (10) UNION ALL SELECT n + 1 FROM seq WHERE n < 266)
+                 INSERT INTO events SELECT n, 'Other', 'other', 2025, 'oslo' FROM seq;",
+            )
+            .unwrap();
+        let broad_scope = suggestions(&connection, source, &query, 20, &control).unwrap();
+        assert_eq!(broad_scope.matches, scoped.matches);
+        connection.execute("DROP INDEX events_site", []).unwrap();
+        let legacy_scope = suggestions(&connection, source, &query, 20, &control).unwrap();
+        assert_eq!(legacy_scope.matches, scoped.matches);
 
         let short = SuggestionQuery::parse("Bi").unwrap();
         assert!(
