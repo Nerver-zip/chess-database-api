@@ -1,5 +1,5 @@
 ---
-summary: "Published corpus milestones, Chess Database API delivery and future work."
+summary: "Published corpus milestones, Chess Database API delivery and prioritized future work."
 read_when: "Reviewing milestone status or deciding which work is still open."
 status: current
 ---
@@ -18,13 +18,38 @@ status: current
 
 PR #11 retains the CPI, CGB3 and stable game contracts. It adds game, player and event discovery, positional search, exact filtered Explorer statistics, and immutable search companions. Masters search exposure remains an operator opt-in under the [current deployment policy](LICENSING.md#6-current-policy-for-the-masters-otb-dataset-and-public-deployment).
 
+## Prioritized future work
 
-## Future work
+The following order reflects the current Evalis integration priorities, not a commitment to implement every proposal immediately. See each issue for its bounded scope and acceptance criteria.
 
-- Evaluate full-game positional indexing as an optional future companion without replacing the published D40/D30 indexes.
-- Validate additional query plans for broad combinations of player, event or site with common positions.
-- Evaluate incremental updates and content-addressed artifact distribution against measured build and storage costs.
-- Evaluate new corpus sources independently, with provenance and license approval. The original 5M Masters and 10M Elite goals remain exploratory.
-- Review whether precomputed ECO classification merits a separate derived projection.
+1. **[ #17 — Bounded multi-value OR filters ](https://github.com/Nerver-zip/chess-database-api/issues/17)** — improve game and position research without client-side unions.
+2. **[ #18 — Typo-tolerant player/event discovery ](https://github.com/Nerver-zip/chess-database-api/issues/18)** — improve discovery using existing catalogs.
+3. **[ #19 — Essential result-set summaries ](https://github.com/Nerver-zip/chess-database-api/issues/19)** — add bounded, on-demand aggregates using the existing search predicate.
+4. **[ #16 — Client-owned opening-family filters ](https://github.com/Nerver-zip/chess-database-api/issues/16)** — document/use multi-ECO and position search; opening taxonomy stays in consumers such as Evalis.
+5. **[ #26 — Bounded contemporary Elite Online release evaluation ](https://github.com/Nerver-zip/chess-database-api/issues/26)** — consider one replacement release within an explicit storage/build budget, reusing the current pipeline.
+
+### Deferred proposals
+
+- [#20 — Annual historical summaries](https://github.com/Nerver-zip/chess-database-api/issues/20): reconsider after #19 and a concrete historical trend use case.
+- [#23 — Representative study candidates](https://github.com/Nerver-zip/chess-database-api/issues/23): reconsider only when a study-recommendation workflow needs server-side candidate selection beyond current search and Collections.
+
+### Explicitly out of current scope
+
+The following proposals were closed as not planned for the current Evalis integration:
+
+- #14 — full-game position search companions; keep standard release profiles bounded (Masters D40, Elite D30).
+- #15 — exact move-order search; current transposition-aware position search is the desired default.
+- #21 — pawn-structure and material-pattern indexes.
+- #22 — engine/tactical evidence projections; analysis and tactical classification belong in Evalis and its dedicated classifier pipeline.
+- #24 — complete-search bulk PGN export; bounded selection, on-demand PGN retrieval and existing corpus PGN products are sufficient.
+- #25 — recurring/reproducible recent-game release architecture; superseded by the narrower one-time evaluation in #26.
+
+## Architectural guardrails
+
+- Keep canonical games complete and retrievable as PGN, but retain bounded standard position coverage: Masters D40 and Elite D30. Do not deepen standard profiles without explicit evidence and budget approval.
+- Reuse CGB3, CPI, SQLite metadata and position postings. Avoid new per-position/per-ply projections, precomputed filter cross-products and external search infrastructure.
+- Keep engine evaluation, tactical classification, personalized study and pedagogical recommendations in consumer projects such as Evalis.
+- Any new feature must preserve stable IDs, immutable snapshot/version and cursor semantics, collection separation, source attribution, independent capabilities and bounded resource use.
+- Measure incremental artifact size, build time/peak disk/RSS, serving memory and representative query latency under mixed traffic before accepting new persistent storage or work paths.
 
 Historical benchmarks remain in their original form. Current product behavior is documented in the [documentation index](README.md).
