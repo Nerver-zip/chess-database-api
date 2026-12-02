@@ -194,14 +194,16 @@ def main():
     parser.add_argument("--collection", choices=("elite-online", "masters-otb"), required=True)
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--repetitions", type=int, default=5)
+    parser.add_argument("--interactive-repetitions", type=int, default=200,
+                        help="Minimum number of samples per existing interactive case")
     parser.add_argument("--workers", type=int, default=4)
     parser.add_argument("--enhancements", action="store_true", help="Also measure plural filters, suggestions and summaries")
     scope = parser.add_mutually_exclusive_group()
     scope.add_argument("--enhancements-only", action="store_true", help="Measure the new endpoints without repeating the legacy suite")
     scope.add_argument("--interactive-only", action="store_true", help="Focus the comparison on frequent interactive and CPI requests")
     args = parser.parse_args()
-    if min(args.repetitions, args.workers) < 1:
-        parser.error("workers and repetitions must be positive")
+    if min(args.repetitions, args.interactive_repetitions, args.workers) < 1:
+        parser.error("workers and repetition counts must be positive")
     url = urlparse(args.url)
     if url.scheme != "http" or not url.hostname or url.path not in ("", "/"):
         parser.error("--url must be an HTTP origin")
@@ -251,7 +253,8 @@ def main():
                 "game_details", "position_common", "player_prefix", "event_exact",
             ) if name in search
         }
-        report["interactive_repeat"] = measure(connect, frequent, max(200, args.repetitions), 1)
+        report["interactive_repeat"] = measure(
+            connect, frequent, max(args.interactive_repetitions, args.repetitions), 1)
     if args.enhancements or args.enhancements_only:
         enhancements, quality = enhancement_cases(connect, args.collection, dataset["dataset_version"])
         report["workload"].update(enhancements)

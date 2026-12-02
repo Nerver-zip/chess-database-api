@@ -69,8 +69,9 @@ def benchmark_arm(args, binary, label, trial, port):
                 sys.executable, Path(__file__).with_name("bench_search_api.py"),
                 "--url", f"http://127.0.0.1:{port}", "--collection", args.collection,
                 "--repetitions", str(args.repetitions), "--workers", str(args.workers), "--output", output,
+                "--interactive-repetitions", str(args.interactive_repetitions),
                 *(["--interactive-only"] if args.interactive_only else []),
-                *(["--enhancements"] if label == "candidate" else []),
+                *(["--enhancements"] if label == "candidate" and not args.existing_only else []),
             ], check=True)
             report = json.loads(output.read_text())
             report["server"] = {
@@ -142,13 +143,17 @@ def main():
         parser.add_argument(f"--{name}", type=Path, required=True)
     parser.add_argument("--collection", choices=("elite-online", "masters-otb"), required=True)
     parser.add_argument("--repetitions", type=int, default=20)
+    parser.add_argument("--interactive-repetitions", type=int, default=200,
+                        help="Minimum number of samples per existing interactive case")
     parser.add_argument("--workers", type=int, default=2)
     parser.add_argument("--pairs", type=int, default=3)
     parser.add_argument("--server-cpus")
     parser.add_argument("--interactive-only", action="store_true")
+    parser.add_argument("--existing-only", action="store_true",
+                        help="Run the same existing workloads in both arms for timing controls")
     args = parser.parse_args()
-    if min(args.repetitions, args.workers, args.pairs) < 1:
-        parser.error("repetitions, workers and pairs must be positive")
+    if min(args.repetitions, args.interactive_repetitions, args.workers, args.pairs) < 1:
+        parser.error("repetition counts, workers and pairs must be positive")
     args.output_dir.mkdir(parents=True, exist_ok=True)
     args.dataset = args.dataset.resolve(strict=True)
     snapshot = (args.dataset / "current").resolve(strict=True)
@@ -178,8 +183,10 @@ def main():
         "sqlite_catalog": catalog_baseline(metadata),
         "pairs": args.pairs,
         "repetitions": args.repetitions,
+        "interactive_repetitions": max(args.interactive_repetitions, args.repetitions),
         "workers": args.workers,
         "interactive_only": args.interactive_only,
+        "existing_only": args.existing_only,
         "client_affinity": sorted(os.sched_getaffinity(0)),
         "serial": compare(reports, "search"),
         "interactive_repeat": compare(reports, "interactive_repeat"),
