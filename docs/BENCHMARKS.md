@@ -161,3 +161,14 @@ python3 scripts/bench_search_build.py \
   --temp-dir "$SCRATCH" --depth-plies "$DEPTH" --memory-limit-mib 128 \
   --output "$BUILD_REPORT"
 ~~~
+
+The production construction pairs compared `2b8d310` and `e97e914` with Rust 1.100.1. Both binaries reproduced the published catalog and postings hashes for each collection. The metadata size delta was zero bytes for both. These are single sequential pairs on one host. Report the build and staged verification times separately because their wall times varied across the two arms.
+
+| Published snapshot | Arm | Build seconds | Deep verification seconds | Total wall seconds | Peak RSS (KiB) | Sampled peak disk (bytes) |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| Elite R1 D30 | Baseline | 91.10 | 27.34 | 118.63 | 284,956 | 996,392,960 |
+| Elite R1 D30 | Candidate | 105.40 | 24.27 | 129.71 | 287,272 | 996,392,960 |
+| Masters R3 D40 | Baseline | 1,287.87 | 978.25 | 2,266.33 | 2,139,500 | 10,890,125,312 |
+| Masters R3 D40 | Candidate | 1,543.28 | 387.92 | 1,931.35 | 2,122,520 | 10,890,125,312 |
+
+Raw build and initial serving reports are retained for [Elite R1 D30](../benchmarks/search/search-extensions-elite-paired/context.json) and [Masters R3 D40](../benchmarks/search/search-extensions-masters-paired/context.json).
