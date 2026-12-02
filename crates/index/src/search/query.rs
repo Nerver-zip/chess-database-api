@@ -1,9 +1,10 @@
 //! Queries over the derived metadata and occurrence indexes.
 
 use super::control::SearchControl;
-use super::postings::{SearchPosting, SearchPostingsReader};
+use super::metadata::TimeControlSpeed;
+use super::postings::{PostingIter, SearchPosting, SearchPostingsReader};
 use crate::position::IndexError;
-use chess_database_core::{CompactMove, GameSourceAttribution, PositionKey};
+use chess_database_core::{CompactMove, GameResult, GameSourceAttribution, PositionKey};
 use rusqlite::{params_from_iter, types::Value, Connection, OptionalExtension, Row};
 use serde::{Deserialize, Serialize};
 
@@ -13,8 +14,8 @@ const SUMMARY_COLUMNS: &str =
      starting_fen, source_id, broadcast_url, white_player_id, black_player_id, event_id,
      white_fide_id, black_fide_id";
 
-const SMALL_POSITION_THRESHOLD: usize = 512;
-const MAX_POSITION_WORK: usize = 250_000;
+pub(super) const SMALL_POSITION_THRESHOLD: usize = 512;
+pub(super) const MAX_POSITION_WORK: usize = 250_000;
 
 #[derive(Clone, Copy, Debug, Default, Deserialize, Eq, PartialEq, Serialize)]
 #[serde(rename_all = "snake_case")]
@@ -83,6 +84,38 @@ pub enum PlayerSide {
 pub enum PlayerSelector {
     Name(String),
     Id(u64),
+    Ids(Vec<u64>),
+}
+
+#[derive(Clone, Copy, Debug, Eq, Ord, PartialEq, PartialOrd, Serialize)]
+pub struct EcoCode([u8; 3]);
+
+impl EcoCode {
+    pub fn parse(value: &str) -> Option<Self> {
+        let [family, tens, ones]: [u8; 3] = value.as_bytes().try_into().ok()?;
+        let family = family.to_ascii_uppercase();
+        (matches!(family, b'A'..=b'E') && tens.is_ascii_digit() && ones.is_ascii_digit())
+            .then_some(Self([family, tens, ones]))
+    }
+
+    pub fn as_str(&self) -> &str {
+        std::str::from_utf8(&self.0).expect("validated ASCII ECO code")
+    }
+
+    pub(super) fn slot(self) -> usize {
+        usize::from(self.0[0] - b'A') * 100
+            + usize::from(self.0[1] - b'0') * 10
+            + usize::from(self.0[2] - b'0')
+    }
+
+    pub(super) fn from_slot(slot: usize) -> Self {
+        debug_assert!(slot < 500);
+        Self([
+            b'A' + (slot / 100) as u8,
+            b'0' + (slot / 10 % 10) as u8,
+            b'0' + (slot % 10) as u8,
+        ])
+    }
 }
 
 #[derive(Clone, Copy, Debug, Default, Eq, PartialEq, Serialize)]
@@ -130,6 +163,14 @@ pub struct GameFilters {
     pub eco: Option<String>,
     pub time_control_category: Option<String>,
     pub plies: Range,
+    #[serde(skip_serializing_if = "Vec::is_empty")]
+    pub event_ids_any: Vec<u64>,
+    #[serde(skip_serializing_if = "Vec::is_empty")]
+    pub eco_any: Vec<EcoCode>,
+    #[serde(skip_serializing_if = "Vec::is_empty")]
+    pub result_any: Vec<GameResult>,
+    #[serde(skip_serializing_if = "Vec::is_empty")]
+    pub time_control_category_any: Vec<TimeControlSpeed>,
 }
 
 #[derive(Clone, Copy, Debug, Eq, PartialEq, Serialize)]
@@ -222,6 +263,14 @@ impl Predicates {
         self.values.extend(predicates.values);
     }
 
+    fn any<V: Into<Value>>(&mut self, column: &str, values: impl ExactSizeIterator<Item = V>) {
+        if values.len() != 0 {
+            let markers = vec!["?"; values.len()].join(", ");
+            self.sql.push(format!("{column} IN ({markers})"));
+            self.values.extend(values.map(Into::into));
+        }
+    }
+
     fn and(mut self, other: Self) -> Self {
         self.include(other);
         self
@@ -251,6 +300,10 @@ fn player_predicate(selector: &PlayerSelector, side: &'static str, out: &mut Pre
     match selector {
         PlayerSelector::Name(name) => out.add(format!("{side}_name_norm = ?"), name.clone()),
         PlayerSelector::Id(id) => out.add(format!("{side}_player_id = ?"), *id as i64),
+        PlayerSelector::Ids(ids) => out.any(
+            &format!("{side}_player_id"),
+            ids.iter().map(|id| *id as i64),
+        ),
     }
 }
 
@@ -272,19 +325,40 @@ impl GameFilters {
         }
     }
 
+    fn match_player_side(
+        &self,
+        player: &PlayerSelector,
+        side: &'static str,
+        other: &'static str,
+    ) -> Predicates {
+        let mut predicates = Predicates::default();
+        player_predicate(player, side, &mut predicates);
+        if let Some(opponent) = &self.opponent {
+            player_predicate(opponent, other, &mut predicates);
+        }
+        self.player_rating
+            .constrain(&mut predicates, &format!("{side}_rating"), 1);
+        predicates
+    }
+
+    /// Color bitmask for the primary player's existing filter orientations.
+    pub(super) fn perspective_expression(&self, player: &PlayerSelector) -> SearchCondition {
+        let white = self.match_player_side(player, "white", "black");
+        let black = self.match_player_side(player, "black", "white");
+        SearchCondition {
+            sql: format!(
+                "(CASE WHEN {} THEN 1 ELSE 0 END + CASE WHEN {} THEN 2 ELSE 0 END)",
+                white.sql.join(" AND "),
+                black.sql.join(" AND "),
+            ),
+            values: white.values.into_iter().chain(black.values).collect(),
+        }
+    }
+
     fn predicates(&self, sort: GameSort) -> Predicates {
         let mut out = Predicates::default();
         if let Some(player) = &self.player {
-            let match_side = |side, other| {
-                let mut match_side = Predicates::default();
-                player_predicate(player, side, &mut match_side);
-                if let Some(opponent) = &self.opponent {
-                    player_predicate(opponent, other, &mut match_side);
-                }
-                self.player_rating
-                    .constrain(&mut match_side, &format!("{side}_rating"), 1);
-                match_side
-            };
+            let match_side = |side, other| self.match_player_side(player, side, other);
             let selected = match self.player_side {
                 PlayerSide::White => match_side("white", "black"),
                 PlayerSide::Black => match_side("black", "white"),
@@ -346,6 +420,23 @@ impl GameFilters {
                 out.add(sql, value.clone());
             }
         }
+        out.any("event_id", self.event_ids_any.iter().map(|id| *id as i64));
+        out.any(
+            "eco",
+            self.eco_any.iter().map(|eco| eco.as_str().to_owned()),
+        );
+        out.any(
+            "result",
+            self.result_any
+                .iter()
+                .map(|result| result.to_str().to_owned()),
+        );
+        out.any(
+            "time_control_category",
+            self.time_control_category_any
+                .iter()
+                .map(|speed| speed.as_str().to_owned()),
+        );
         out
     }
 }
@@ -407,7 +498,7 @@ pub fn source_attributions(
     }
 }
 
-fn matching_posting(
+pub(super) fn matching_posting(
     postings: &SearchPostingsReader,
     position: PositionFilter,
     ordinal: u32,
@@ -432,6 +523,35 @@ fn matching_posting(
         }
     }
     Ok(None)
+}
+
+pub(super) fn unique_matching_postings<'a>(
+    postings: PostingIter<'a>,
+    position: PositionFilter,
+    control: &'a SearchControl,
+) -> impl Iterator<Item = Result<SearchPosting, QueryError>> + 'a {
+    let mut accepted = None;
+    postings.enumerate().filter_map(move |(work, posting)| {
+        if work >= MAX_POSITION_WORK {
+            return Some(Err(QueryError::WorkLimit));
+        }
+        if work.is_multiple_of(256) && control.expired() {
+            return Some(Err(QueryError::Deadline));
+        }
+        let posting = match posting {
+            Ok(posting) => posting,
+            Err(error) => return Some(Err(error.into())),
+        };
+        if accepted == Some(posting.ordinal)
+            || position
+                .continuation
+                .is_some_and(|played| posting.played != Some(played))
+        {
+            return None;
+        }
+        accepted = Some(posting.ordinal);
+        Some(Ok(posting))
+    })
 }
 
 fn apply_posting(summary: &mut GameSummary, posting: SearchPosting) {
@@ -529,25 +649,10 @@ fn position_first(
             request.exact_count.then_some(0),
         ));
     };
-    let mut accepted = None;
     let mut rows = Vec::new();
     let mut total = 0;
-    for (work, posting) in iter.enumerate() {
-        if work >= MAX_POSITION_WORK {
-            return Err(QueryError::WorkLimit);
-        }
-        if work.is_multiple_of(256) && control.expired() {
-            return Err(QueryError::Deadline);
-        }
+    for posting in unique_matching_postings(iter, position, control) {
         let posting = posting?;
-        if accepted == Some(posting.ordinal)
-            || position
-                .continuation
-                .is_some_and(|played| posting.played != Some(played))
-        {
-            continue;
-        }
-        accepted = Some(posting.ordinal);
         values[0] = Value::Integer(i64::from(posting.ordinal));
         let found = statement
             .query_row(params_from_iter(&values), |row| {

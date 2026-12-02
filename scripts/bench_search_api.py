@@ -4,6 +4,7 @@
 import argparse
 from collections import Counter
 from concurrent.futures import ThreadPoolExecutor
+import hashlib
 import http.client
 import json
 from pathlib import Path
@@ -119,6 +120,74 @@ def measure(connect, cases, repetitions, workers, mixed=False):
             "cases": result}
 
 
+def typo(value):
+    """Make one deterministic adjacent transposition in a catalog name."""
+    for i in range(len(value) - 1):
+        left, right = value[i:i + 2]
+        if left.isalnum() and right.isalnum() and left.lower() != right.lower():
+            return value[:i] + right + left + value[i + 2:]
+    raise ValueError(f"No adjacent letters or digits to transpose in {value!r}")
+
+
+def enhancement_cases(connect, collection, version):
+    root = f"/v1/collections/{collection}"
+    games = f"{root}/games"
+    summaries = f"{games}/summary"
+    filtered = "/v1/explorer/position/filtered"
+    seed = get(connect, with_query(games, limit=12))["games"]
+    sample = seed[0]
+    players = list(dict.fromkeys(game["white_player_id"] for game in seed))
+    expected_player = sample["white_player_id"]
+    player_query = typo(sample["white"])
+    event = next(game for game in seed if game["event_id"] is not None and game["event"])
+    event_details = get(connect, with_query(f"{root}/events/{event['event_id']}", version=version))["event"]
+    event_query = typo(event_details["display_name"])
+    event_filters = {key: event_details[key] for key in ("year", "site") if event_details[key] is not None}
+    eco = "B90,B91,B92"
+    narrow = {"eco_any": eco, "moves": "e4,c5,Nf3", "continuation": "d6"}
+    cases = {
+        "multi_player_matchup": with_query(games, player_ids_any=",".join(players),
+                                          opponent_ids_any=sample["black_player_id"],
+                                          version=version, exact_count="true"),
+        "multi_eco_decisive": with_query(games, eco_any=eco, result_any="1-0,0-1",
+                                        limit=25, exact_count="true"),
+        "multi_broad_categories": with_query(games, time_control_category_any="blitz,rapid,classical,unknown",
+                                           limit=25, exact_count="true"),
+        "multi_eco_continuation": with_query(games, **narrow, limit=25, exact_count="true"),
+        "multi_eco_explorer": with_query(filtered, collection=collection, eco_any=eco, moves="e4,c5,Nf3"),
+        "suggestion_player_typo": with_query(f"{root}/players", mode="approximate", query=player_query),
+        "suggestion_player_short": with_query(f"{root}/players", mode="approximate", query=sample["white"][:2]),
+        "suggestion_event_typo": with_query(f"{root}/events", mode="approximate", query=event_query, **event_filters),
+        "suggestion_event_short": with_query(f"{root}/events", mode="approximate", query=event_details["display_name"][:2]),
+        "summary_selective": with_query(summaries, player_id=expected_player, version=version),
+        "summary_broad": summaries,
+        "summary_eco_continuation": with_query(summaries, **narrow),
+        "summary_bounded_start": with_query(summaries, fen=START),
+    }
+    expectations = {
+        "suggestion_player_typo": ("players", expected_player),
+        "suggestion_event_typo": ("events", event["event_id"]),
+    }
+    quality = {}
+    for label, (kind, expected_id) in expectations.items():
+        result = get(connect, cases[label])
+        if result["dataset_version"] != version:
+            raise RuntimeError(f"{label} did not pin the requested snapshot")
+        rank = next((i for i, item in enumerate(result[kind], 1) if item["id"] == expected_id), None)
+        quality[label] = {
+            "expected_id": expected_id,
+            "rank": rank,
+            "candidate_truncated": result["candidate_truncated"],
+            "result_count": len(result[kind]),
+        }
+    exact = get(connect, cases["multi_eco_continuation"])["total_games"]
+    summary = get(connect, cases["summary_eco_continuation"])
+    known = sum(summary["outcomes"][key] for key in ("white_wins", "draws", "black_wins"))
+    if exact != summary["total_games"] or known + summary["outcomes"]["unknown"] != exact:
+        raise RuntimeError("Position summary diverged from exact search or its own outcome buckets")
+    return cases, quality
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--url", default="http://127.0.0.1:8080")
@@ -126,6 +195,8 @@ def main():
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--repetitions", type=int, default=5)
     parser.add_argument("--workers", type=int, default=4)
+    parser.add_argument("--enhancements", action="store_true", help="Also measure plural filters, suggestions and summaries")
+    parser.add_argument("--enhancements-only", action="store_true", help="Measure the new endpoints without repeating the legacy suite")
     args = parser.parse_args()
     if min(args.repetitions, args.workers) < 1:
         parser.error("workers and repetitions must be positive")
@@ -149,14 +220,39 @@ def main():
             f"/v1/collections/{args.collection}/games",
             sort="date_desc", limit=25, cursor=page["next_cursor"],
         )
-    measure(connect, legacy, 5, 1)
     report = {
         "dataset": dataset,
-        "workload": {**legacy, **search},
-        "search": measure(connect, search, args.repetitions, 1),
-        "legacy": measure(connect, legacy, args.repetitions * 15, args.workers),
-        "mixed": measure(connect, {**legacy, **search}, args.repetitions, args.workers, mixed=True),
+        "workload": {**legacy, **search}
     }
+    if not args.enhancements_only:
+        measure(connect, legacy, 5, 1)
+        measure(connect, search, 1, 1)
+        with connect() as connection:
+            probes = {}
+            for name in ("legacy_opening", "legacy_pgn", "metadata_exact_player", "position_common",
+                         "player_prefix", "event_exact", "game_details"):
+                path = (legacy | search)[name]
+                status, _, body, _ = request(connection, path)
+                if status != 200:
+                    raise RuntimeError(f"Compatibility probe {name} returned HTTP {status}")
+                probes[name] = hashlib.sha256(body).hexdigest()
+        report.update(
+            regression_probes=probes,
+            search=measure(connect, search, args.repetitions, 1),
+            legacy=measure(connect, legacy, args.repetitions * 15, args.workers),
+            mixed=measure(connect, {**legacy, **search}, args.repetitions, args.workers, mixed=True),
+        )
+    if args.enhancements or args.enhancements_only:
+        enhancements, quality = enhancement_cases(connect, args.collection, dataset["dataset_version"])
+        report["workload"].update(enhancements)
+        report["suggestion_quality"] = quality
+        report["enhancements_serial"] = measure(connect, enhancements, args.repetitions, 1)
+        contention = {**legacy, **{
+            name: search[name] for name in ("player_prefix", "position_common", "game_details")
+        }, **{
+            name: enhancements[name] for name in ("summary_broad", "summary_selective", "suggestion_player_typo")
+        }}
+        report["enhancements_mixed"] = measure(connect, contention, args.repetitions, args.workers, mixed=True)
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_text(json.dumps(report, indent=2, sort_keys=True) + "\n")
 

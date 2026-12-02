@@ -288,3 +288,7 @@ graph LR
 The [search index](SEARCH_INDEX.md) projects canonical metadata into a bounded-cache SQLite catalog and maps position keys to sorted game occurrences. Requests pin one immutable snapshot. The default admission limit is two blocking search workers with a short bounded queue. A single aggregation slot inside that limit keeps CPU-intensive filtered queries from occupying both workers.
 
 The legacy Explorer route uses CPI v2 with worker-local Zstandard decoder reuse and per-query block validation. For simple rating, date and result filters, a bounded dense ordinal projection avoids walking SQLite candidate rows. Other predicates use the selectivity-aware SQL and posting planner. Both paths apply CPI first-visit semantics and cooperative cancellation.
+
+Game search, filtered Explorer, and result summaries share the game-filter predicate. Multi-value filters use bound SQL lists and grouped player orientations. Result summaries share the aggregation slot with filtered Explorer. Metadata summaries stream into fixed counters in a SQLite aggregate. Position summaries use the matching game ordinals from the postings and the same continuation rules as game search. The resulting counts include unknown outcomes and eligible terminal positions.
+
+Approximate discovery uses bounded seeks into the existing player alias and event name indexes. Each request ranks candidate identities using its own folded comparison key. Alias ranking preserves canonical player identity and separate event editions. The search catalog and position posting formats are unchanged.

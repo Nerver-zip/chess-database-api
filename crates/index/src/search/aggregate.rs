@@ -89,7 +89,12 @@ impl AggregateProjection {
         else {
             return Ok(None);
         };
-        if filters.player_rating != Range::default() {
+        if filters.player_rating != Range::default()
+            || !filters.event_ids_any.is_empty()
+            || !filters.eco_any.is_empty()
+            || !filters.result_any.is_empty()
+            || !filters.time_control_category_any.is_empty()
+        {
             return Ok(None);
         }
         let Some(group) = postings.get(key)? else {

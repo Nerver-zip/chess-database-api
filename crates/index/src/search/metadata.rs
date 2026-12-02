@@ -153,7 +153,8 @@ fn normalize_decimal_id(value: &str) -> Option<String> {
     }
 }
 
-#[derive(Clone, Copy, Debug, Eq, PartialEq)]
+#[derive(Clone, Copy, Debug, Eq, PartialEq, serde::Deserialize, serde::Serialize)]
+#[serde(rename_all = "snake_case")]
 pub enum TimeControlSpeed {
     Unknown,
     OtherFormat,
@@ -164,6 +165,19 @@ pub enum TimeControlSpeed {
 }
 
 impl TimeControlSpeed {
+    pub const ALL: [Self; 6] = [
+        Self::Bullet,
+        Self::Blitz,
+        Self::Rapid,
+        Self::Classical,
+        Self::Unknown,
+        Self::OtherFormat,
+    ];
+
+    pub fn from_category(value: &str) -> Option<Self> {
+        Self::ALL.into_iter().find(|speed| speed.as_str() == value)
+    }
+
     pub const fn as_str(self) -> &'static str {
         match self {
             Self::Unknown => "unknown",

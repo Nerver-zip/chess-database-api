@@ -9,7 +9,7 @@ repository.workspace = true
 chess-database-core.workspace = true
 shakmaty.workspace = true
 zstd.workspace = true
-rusqlite.workspace = true
+rusqlite = { workspace = true, features = ["functions"] }
 memmap2.workspace = true
 byteorder.workspace = true
 serde.workspace = true

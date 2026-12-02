@@ -134,3 +134,28 @@ Storage feasibility is **conditional** upon enforcing Depth 30 slicing for Elite
 The [search evidence and reproduction commands](research/search-index-experiments.md) record compact and full coverage, build resources, exact canonical and CPI reconciliation, companion verification, and paired legacy HTTP and CPI measurements. Use the same immutable datasets, affinity and request mix for before/after trials. Separate interactive users with think time and superseded navigation from deliberate overload. Record successful latency alongside 429, 408 and 422 counts. Include the tested source revision and release-binary SHA-256. Treat QEMU timing and container memory observations as separate from native serving measurements.
 
 The [hardening comparison](research/search-index-experiments.md#final-hardening-on-both-production-snapshots) records the three previously rejected Masters requests, full canonical replay for rating and year filters, the single- and two-worker workloads, and the warm and eviction-advised legacy pairs.
+## Search enhancement comparison
+
+Use separate, verified Masters R3 D40 and Elite R1 D30 roots with their published search companions. Build the baseline and candidate with the same toolchain and release profile. Use the candidate branch's paired runner to alternate binaries on each identical snapshot. Pick client and server CPU sets from separate physical cores.
+
+~~~sh
+taskset -c "$CLIENT_CPUS" python3 scripts/bench_search_pair.py \
+  --baseline "$BASELINE" --candidate "$CANDIDATE" --collection elite-online \
+  --dataset "$ELITE_ROOT" --server-cpus "$SERVER_CPUS" \
+  --pairs 3 --repetitions 20 --workers 2 --output-dir data/search-acceptance/elite
+taskset -c "$CLIENT_CPUS" python3 scripts/bench_search_pair.py \
+  --baseline "$BASELINE" --candidate "$CANDIDATE" --collection masters-otb \
+  --dataset "$MASTERS_ROOT" --server-cpus "$SERVER_CPUS" \
+  --pairs 3 --repetitions 20 --workers 2 --output-dir data/search-acceptance/masters
+~~~
+
+Each arm records HTTP status counts, p50/p95/p99 for successful requests, cross-request throughput, startup time and process RSS. The paired runner checks unchanged scalar response digests and cursor request paths. Candidate logs show indexed suggestion seeks, name rows, identity candidates and summary work. The candidate also repeats interactive traffic alongside summary requests. Inspect status counts before interpreting latency or throughput. Status 408, 422 and 429 are recorded separately from successful requests.
+
+For builder comparisons, use fresh isolated copies of the verified canonical CPI snapshots, with a separate scratch directory per arm and the same host, toolchain, search depth and 128 MiB sorting budget. The builder report captures elapsed time, peak process RSS, sampled temporary disk usage and artifact sizes and digests.
+
+~~~sh
+python3 scripts/bench_search_build.py \
+  --binary "$BINARY" --dataset "$ISOLATED_CANONICAL_ROOT" \
+  --temp-dir "$SCRATCH" --depth-plies "$DEPTH" --memory-limit-mib 128 \
+  --output "$BUILD_REPORT"
+~~~
