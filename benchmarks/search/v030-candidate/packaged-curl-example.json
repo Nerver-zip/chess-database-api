@@ -1,0 +1,22 @@
+{
+  "artifact": "chess-database-v0.3.0-candidate-4a3bd3c5658f-linux-amd64",
+  "collection": "elite-online",
+  "game_exact_count": 4026,
+  "paths": [
+    "/v1/collections",
+    "/v1/collections/elite-online/games",
+    "/v1/collections/elite-online/games/summary"
+  ],
+  "response_sha256": [
+    "052cfb38198f36c10fd910fdc1104b61ba650dc21ce63917269dff0ec4c21407",
+    "8074b0f39599417b993ee6c3b637d884eef626388b4e75126f843bfc98c07412",
+    "48b9d4b443db44e49c32c4c3e9f26e20cb76e17ca42608e4383fc2f32599e939"
+  ],
+  "selectors": {
+    "eco_any": "B90,B91,B92",
+    "moves": "e4,c5,Nf3"
+  },
+  "snapshot": "codb-elite-online-1796210523276810637-7df8bd8ff1aad688-search",
+  "source_revision": "4a3bd3c5658fd2bbb17251d58f85b802346c8b10",
+  "summary_total_games": 4026
+}

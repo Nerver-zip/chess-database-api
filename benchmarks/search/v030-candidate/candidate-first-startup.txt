@@ -1,0 +1,8 @@
+2026-12-02T16:24:39.006973Z  INFO chess_database_api::state: Loading Masters OTB dataset from: /datasets/masters-otb
+2026-12-02T16:27:41.492828Z  INFO chess_database_api::state: Successfully loaded Masters OTB snapshot (version: codb-masters-otb-1796212464096109801-a3f6004cd282a81b-search, games: 3284429, CPI: true)
+2026-12-02T16:27:41.492981Z  INFO chess_database_api::state: Loading Elite Online dataset from: /datasets/elite-online
+2026-12-02T16:27:57.187516Z  INFO chess_database_api::state: Successfully loaded Elite Online snapshot (version: codb-elite-online-1796210523276810637-7df8bd8ff1aad688-search, games: 429150, CPI: true)
+2026-12-02T16:27:57.188817Z  INFO chess_database_api::server: ========================================================================
+2026-12-02T16:27:57.188842Z  INFO chess_database_api::server:   Chess Database API listening on http://0.0.0.0:8080
+2026-12-02T16:27:57.188847Z  INFO chess_database_api::server:   Active collections: ["masters-otb", "elite-online"]
+2026-12-02T16:27:57.188872Z  INFO chess_database_api::server: ========================================================================

@@ -1,0 +1,133 @@
+{"Id": "089e57c91b68821b8d80f21342166259982f26a37bec93c4d75370a01457116e", "Image": "sha256:f9790440d41137c40a7f186a5a10ab9809a3275ac7ab72eb467be25ec141a370", "State": {"Status": "running", "Running": true, "Paused": false, "Restarting": false, "OOMKilled": false, "Dead": false, "Pid": 2742178, "ExitCode": 0, "Error": "", "StartedAt": "2026-12-02T16:29:59.092854412Z", "FinishedAt": "2026-12-02T16:29:57.783189189Z", "Health": {"Status": "healthy", "FailingStreak": 0, "Log": [{"Start": "2026-12-02T16:30:49.840587073Z", "End": "2026-12-02T16:30:49.891637864Z", "ExitCode": 7, "Output": "curl: (7) Failed to connect to 127.0.0.1 port 8080 after 0 ms: Couldn't connect to server\n"}, {"Start": "2026-12-02T16:30:54.892039446Z", "End": "2026-12-02T16:30:54.952067299Z", "ExitCode": 7, "Output": "curl: (7) Failed to connect to 127.0.0.1 port 8080 after 0 ms: Couldn't connect to server\n"}, {"Start": "2026-12-02T16:30:59.95257121Z", "End": "2026-12-02T16:31:00.029862361Z", "ExitCode": 7, "Output": "curl: (7) Failed to connect to 127.0.0.1 port 8080 after 0 ms: Couldn't connect to server\n"}, {"Start": "2026-12-02T16:31:05.030308042Z", "End": "2026-12-02T16:31:05.079555039Z", "ExitCode": 7, "Output": "curl: (7) Failed to connect to 127.0.0.1 port 8080 after 0 ms: Couldn't connect to server\n"}, {"Start": "2026-12-02T16:31:10.080027087Z", "End": "2026-12-02T16:31:10.159326531Z", "ExitCode": 0, "Output": "{\"status\":\"ready\",\"collections_loaded\":[\"masters-otb\",\"elite-online\"]}"}]}}, "RestartCount": 0, "Mounts": [{"Type": "volume", "Name": "chess-db-v030-acceptance", "Source": "/var/lib/docker/volumes/chess-db-v030-acceptance/_data", "Destination": "/datasets", "Driver": "local", "Mode": "z", "RW": false, "Propagation": ""}]}
+
+[memory.max]
+536870912
+
+[memory.current]
+535482368
+
+[memory.peak]
+536870912
+
+[memory.swap.max]
+536870912
+
+[memory.swap.current]
+10821632
+
+[memory.stat]
+anon 54165504
+file 474058752
+kernel 6742016
+kernel_stack 81920
+pagetables 6021120
+sec_pagetables 0
+percpu 2640
+sock 0
+vmalloc 24576
+shmem 0
+zswap 0
+zswapped 0
+zswap_incomp 0
+file_mapped 301940736
+file_dirty 0
+file_writeback 0
+swapcached 356352
+anon_thp 0
+file_thp 0
+shmem_thp 0
+inactive_anon 147456
+active_anon 54276096
+inactive_file 259080192
+active_file 214978560
+unevictable 0
+slab_reclaimable 297136
+slab_unreclaimable 294952
+slab 592088
+hugetlb 0
+workingset_refault_anon 304
+workingset_refault_file 283073
+workingset_activate_anon 29
+workingset_activate_file 4819
+workingset_restore_anon 29
+workingset_restore_file 4819
+workingset_nodereclaim 19053
+pgdemote_kswapd 0
+pgdemote_direct 0
+pgdemote_khugepaged 0
+pgdemote_proactive 0
+pgsteal_kswapd 0
+pgsteal_direct 3402364
+pgsteal_khugepaged 0
+pgsteal_proactive 0
+pgscan_kswapd 0
+pgscan_direct 4227355
+pgscan_khugepaged 0
+pgscan_proactive 0
+pgrefill 111078
+pgpromote_success 0
+pgscan 4227355
+pgsteal 3402364
+pswpin 304
+pswpout 2852
+pgfault 48297
+pgmajfault 326
+pgactivate 821792
+pgdeactivate 0
+pglazyfree 0
+pglazyfreed 0
+swpin_zero 0
+swpout_zero 7
+zswpin 0
+zswpout 0
+zswpwb 0
+thp_fault_alloc 1
+thp_collapse_alloc 0
+thp_swpout 0
+thp_swpout_fallback 0
+numa_pages_migrated 0
+numa_pte_updates 0
+numa_hint_faults 0
+
+[memory.events]
+low 0
+high 0
+max 49199
+oom 0
+oom_kill 0
+oom_group_kill 0
+sock_throttled 2
+
+[memory.pressure]
+some avg10=0.82 avg60=0.34 avg300=0.09 total=620637
+full avg10=0.82 avg60=0.34 avg300=0.09 total=620629
+
+[cpu.max]
+200000 100000
+
+[cpu.stat]
+usage_usec 59832774
+user_usec 54424173
+system_usec 5408601
+nice_usec 0
+core_sched.force_idle_usec 0
+nr_periods 693
+nr_throttled 0
+throttled_usec 0
+nr_bursts 0
+burst_usec 0
+
+[cpu.pressure]
+some avg10=0.13 avg60=0.13 avg300=0.04 total=490693
+full avg10=0.13 avg60=0.12 avg300=0.03 total=481867
+
+[io.stat]
+253:0 rbytes=1232896 wbytes=11681792 rios=301 wios=2852 dbytes=0 dios=0
+8:0 rbytes=10112987136 wbytes=0 rios=47288 wios=0 dbytes=0 dios=0
+
+[process]
+VmHWM:	  527632 kB
+VmRSS:	  356344 kB
+RssAnon:	   52656 kB
+RssFile:	  303688 kB
+Threads:	3

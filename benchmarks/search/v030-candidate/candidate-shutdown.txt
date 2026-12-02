@@ -1,0 +1,30 @@
+2026-12-02T16:24:39.006973Z  INFO chess_database_api::state: Loading Masters OTB dataset from: /datasets/masters-otb
+2026-12-02T16:27:41.492828Z  INFO chess_database_api::state: Successfully loaded Masters OTB snapshot (version: codb-masters-otb-1796212464096109801-a3f6004cd282a81b-search, games: 3284429, CPI: true)
+2026-12-02T16:27:41.492981Z  INFO chess_database_api::state: Loading Elite Online dataset from: /datasets/elite-online
+2026-12-02T16:27:57.187516Z  INFO chess_database_api::state: Successfully loaded Elite Online snapshot (version: codb-elite-online-1796210523276810637-7df8bd8ff1aad688-search, games: 429150, CPI: true)
+2026-12-02T16:27:57.188817Z  INFO chess_database_api::server: ========================================================================
+2026-12-02T16:27:57.188842Z  INFO chess_database_api::server:   Chess Database API listening on http://0.0.0.0:8080
+2026-12-02T16:27:57.188847Z  INFO chess_database_api::server:   Active collections: ["masters-otb", "elite-online"]
+2026-12-02T16:27:57.188872Z  INFO chess_database_api::server: ========================================================================
+2026-12-02T16:29:57.756714Z  INFO chess_database_api::server: Received SIGTERM, initiating graceful shutdown...
+2026-12-02T16:29:57.756820Z  INFO chess_database_api::server: Server shutdown completed gracefully.
+2026-12-02T16:29:59.248031Z  INFO chess_database_api::state: Loading Masters OTB dataset from: /datasets/masters-otb
+2026-12-02T16:31:02.197986Z  INFO chess_database_api::state: Successfully loaded Masters OTB snapshot (version: codb-masters-otb-1796212464096109801-a3f6004cd282a81b-search, games: 3284429, CPI: true)
+2026-12-02T16:31:02.198123Z  INFO chess_database_api::state: Loading Elite Online dataset from: /datasets/elite-online
+2026-12-02T16:31:07.876706Z  INFO chess_database_api::state: Successfully loaded Elite Online snapshot (version: codb-elite-online-1796210523276810637-7df8bd8ff1aad688-search, games: 429150, CPI: true)
+2026-12-02T16:31:07.876839Z  INFO chess_database_api::server: ========================================================================
+2026-12-02T16:31:07.876856Z  INFO chess_database_api::server:   Chess Database API listening on http://0.0.0.0:8080
+2026-12-02T16:31:07.876861Z  INFO chess_database_api::server:   Active collections: ["masters-otb", "elite-online"]
+2026-12-02T16:31:07.876925Z  INFO chess_database_api::server: ========================================================================
+2026-12-02T16:31:24.525632Z  INFO chess_database_api::server: Received SIGTERM, initiating graceful shutdown...
+2026-12-02T16:31:24.525698Z  INFO chess_database_api::server: Server shutdown completed gracefully.
+2026-12-02T16:31:25.046411Z  INFO chess_database_api::state: Loading Masters OTB dataset from: /datasets/masters-otb
+2026-12-02T16:32:28.609188Z  INFO chess_database_api::state: Successfully loaded Masters OTB snapshot (version: codb-masters-otb-1796212464096109801-a3f6004cd282a81b-search, games: 3284429, CPI: true)
+2026-12-02T16:32:28.609278Z  INFO chess_database_api::state: Loading Elite Online dataset from: /datasets/elite-online
+2026-12-02T16:32:33.692995Z  INFO chess_database_api::state: Successfully loaded Elite Online snapshot (version: codb-elite-online-1796210523276810637-7df8bd8ff1aad688-search, games: 429150, CPI: true)
+2026-12-02T16:32:33.693072Z  INFO chess_database_api::server: ========================================================================
+2026-12-02T16:32:33.693122Z  INFO chess_database_api::server:   Chess Database API listening on http://0.0.0.0:8080
+2026-12-02T16:32:33.693141Z  INFO chess_database_api::server:   Active collections: ["masters-otb", "elite-online"]
+2026-12-02T16:32:33.693165Z  INFO chess_database_api::server: ========================================================================
+2026-12-02T16:33:47.466115Z  INFO chess_database_api::server: Received SIGTERM, initiating graceful shutdown...
+2026-12-02T16:33:47.466203Z  INFO chess_database_api::server: Server shutdown completed gracefully.

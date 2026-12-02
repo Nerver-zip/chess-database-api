@@ -1,0 +1,93 @@
+name: chess-db-v030
+services:
+  opening-explorer:
+    build:
+      context: /home/agent/workspace/chess-database-api
+      dockerfile: Dockerfile
+      tags:
+        - opening-explorer-api:local
+    cap_drop:
+      - ALL
+    cpus: 2
+    command:
+      - serve
+      - --masters-dataset
+      - /datasets/masters-otb
+      - --elite-dataset
+      - /datasets/elite-online
+      - --host
+      - 0.0.0.0
+      - --port
+      - "8080"
+      - --reader-pool-size
+      - "16"
+      - --reader-pool-timeout-secs
+      - "5"
+      - --request-timeout-secs
+      - "15"
+      - --max-move-plies
+      - "200"
+      - --enable-game-retrieval
+      - "true"
+    environment:
+      CHESS_DATABASE_ALLOWED_ORIGINS: ""
+      CHESS_DATABASE_DEEP_VALIDATE_ON_STARTUP: "false"
+      CHESS_DATABASE_ELITE_DISCOVERY: "true"
+      CHESS_DATABASE_ELITE_GAME_METADATA: "true"
+      CHESS_DATABASE_ENABLE_GAME_RETRIEVAL: "true"
+      CHESS_DATABASE_MASTERS_DISCOVERY: "true"
+      CHESS_DATABASE_MASTERS_GAME_METADATA: "true"
+      CHESS_DATABASE_SEARCH_CONCURRENCY: "2"
+      CHESS_DATABASE_SEARCH_DEADLINE_MS: "2000"
+      CHESS_DATABASE_SEARCH_MAX_PAGE_SIZE: "100"
+      RUST_LOG: info
+    healthcheck:
+      test:
+        - CMD
+        - /usr/bin/curl
+        - --fail
+        - --silent
+        - --show-error
+        - http://127.0.0.1:8080/ready
+      timeout: 3s
+      interval: 10s
+      retries: 5
+      start_period: 1m30s
+    image: chess-database-api:release-v0.2.0
+    init: true
+    logging:
+      driver: json-file
+      options:
+        max-file: "3"
+        max-size: 10m
+    mem_limit: "536870912"
+    networks:
+      opening-explorer-shared:
+        aliases:
+          - chess-database
+          - opening-explorer
+          - codb
+    pids_limit: 64
+    read_only: true
+    restart: unless-stopped
+    security_opt:
+      - no-new-privileges:true
+    stop_grace_period: 30s
+    stop_signal: SIGTERM
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,nodev,size=16m,mode=1777
+    ulimits:
+      nofile:
+        soft: 1024
+        hard: 1024
+    volumes:
+      - type: volume
+        source: runtime
+        target: /datasets
+        read_only: true
+networks:
+  opening-explorer-shared:
+    name: chess-db-v030-private
+volumes:
+  runtime:
+    name: chess-db-v030-acceptance
