@@ -296,13 +296,17 @@ impl Collector<'_> {
         source: SuggestionSource<'_>,
         lower: &str,
         upper: Option<&str>,
+        skip_exact: bool,
     ) -> Result<(), QueryError> {
         let limit = (MAX_NAME_ROWS - self.rows + 1) as i64;
+        // The initial exact lookup already considered every row with this key.
+        let skip = skip_exact.then_some(self.query.normalized.as_str());
         let rows = match source {
-            SuggestionSource::Players => statement
-                .query(named_params! {":lower": lower, ":upper": upper, ":limit": limit})?,
+            SuggestionSource::Players => statement.query(
+                named_params! {":lower": lower, ":upper": upper, ":skip": skip, ":limit": limit},
+            )?,
             SuggestionSource::Events(filters) => statement.query(named_params! {
-                ":lower": lower, ":upper": upper, ":limit": limit,
+                ":lower": lower, ":upper": upper, ":skip": skip, ":limit": limit,
                 ":year": filters.year, ":site": filters.site,
                 ":date_lower": filters.date_lower, ":date_upper": filters.date_upper,
             })?,
@@ -448,18 +452,20 @@ pub fn suggestions(
          ORDER BY normalized_name DESC LIMIT 1"
     ))?;
     let mut exact = connection.prepare(&format!(
-        "{columns} WHERE e.normalized_name = :lower AND :upper IS NULL {filters} ORDER BY {ordering} LIMIT :limit"
+        "{columns} WHERE e.normalized_name = :lower AND :upper IS NULL
+         AND :skip IS NULL {filters} ORDER BY {ordering} LIMIT :limit"
     ))?;
     // Keep the range bound sargable. Some names with a maximal Unicode prefix have no upper bound.
     let range_sql = |bound: &str| {
         format!(
-            "{columns} WHERE e.normalized_name >= :lower AND {bound} {filters}
+            "{columns} WHERE e.normalized_name >= :lower AND {bound}
+         AND e.normalized_name != :skip {filters}
          ORDER BY {ordering} LIMIT :limit"
         )
     };
     let mut range = connection.prepare(&range_sql("e.normalized_name < :upper"))?;
     let mut unbounded = connection.prepare(&range_sql(":upper IS NULL"))?;
-    collector.read(&mut exact, source, &query.normalized, None)?;
+    collector.read(&mut exact, source, &query.normalized, None, false)?;
     let mut pending = BinaryHeap::from([Probe {
         prefix: String::new(),
         next: String::new(),
@@ -483,7 +489,7 @@ pub fn suggestions(
             } else {
                 &mut unbounded
             };
-            collector.read(statement, source, &probe.prefix, probe.end.as_deref())?;
+            collector.read(statement, source, &probe.prefix, probe.end.as_deref(), true)?;
             continue;
         }
         seeks += 1;
@@ -497,7 +503,7 @@ pub fn suggestions(
         }
         let Some(character) = first[probe.prefix.len()..].chars().next() else {
             if probe.prefix != query.normalized && probe.distance.score() <= query.radius {
-                collector.read(&mut exact, source, &probe.prefix, None)?;
+                collector.read(&mut exact, source, &probe.prefix, None, false)?;
             }
             probe.next.push('\0');
             pending.push(probe);
@@ -558,6 +564,278 @@ mod tests {
     use super::*;
     use rusqlite::params;
     use std::time::Duration;
+
+    fn reference_fold(key: &str) -> String {
+        let decomposed: String = key.nfkd().filter(|c| !is_combining_mark(*c)).collect();
+        decomposed
+            .replace([',', '，'], " ")
+            .replace(['‐', '‑', '‒', '–', '—', '−'], "-")
+            .replace(['‘', '’', 'ʼ'], "'")
+            .split_whitespace()
+            .collect::<Vec<_>>()
+            .join(" ")
+    }
+
+    // Full optimal-string-alignment matrix over two complete strings.
+    fn reference_distance(left: &str, right: &str) -> usize {
+        let left = left.chars().collect::<Vec<_>>();
+        let right = right.chars().collect::<Vec<_>>();
+        let mut matrix = vec![vec![0; right.len() + 1]; left.len() + 1];
+        for (row, distances) in matrix.iter_mut().enumerate() {
+            distances[0] = row;
+        }
+        for (column, distance) in matrix[0].iter_mut().enumerate() {
+            *distance = column;
+        }
+        for (i, a) in left.iter().enumerate() {
+            for (j, b) in right.iter().enumerate() {
+                let mut score = (matrix[i][j + 1] + 1)
+                    .min(matrix[i + 1][j] + 1)
+                    .min(matrix[i][j] + usize::from(a != b));
+                if i > 0 && j > 0 && *a == right[j - 1] && left[i - 1] == *b {
+                    score = score.min(matrix[i - 1][j - 1] + 1);
+                }
+                matrix[i + 1][j + 1] = score;
+            }
+        }
+        matrix[left.len()][right.len()]
+    }
+
+    fn reference_rank(query: &str, names: &[(i64, &str)]) -> Vec<(i64, MatchEvidence)> {
+        // Reuse the persisted catalog key contract. Matching and ranking below
+        // never call the indexed implementation or its incremental distance.
+        let exact_key = normalize_name_search(query);
+        let query = reference_fold(&exact_key);
+        let radius = match query.chars().count() {
+            1..=2 => 0,
+            3..=8 => 1,
+            _ => 2,
+        };
+        let mut best = BTreeMap::new();
+        for &(id, name) in names {
+            let key = normalize_name_search(name);
+            let folded = reference_fold(&key);
+            let (class, distance) = if exact_key == key {
+                (MatchType::Exact, 0)
+            } else if query == folded {
+                (MatchType::FoldedExact, 0)
+            } else if folded.starts_with(&query) {
+                (MatchType::Prefix, 0)
+            } else {
+                let distance = folded
+                    .match_indices(' ')
+                    .map(|(end, _)| &folded[..end])
+                    .chain([folded.as_str()])
+                    .map(|prefix| reference_distance(&query, prefix))
+                    .min()
+                    .unwrap();
+                if distance > radius {
+                    continue;
+                }
+                (MatchType::Fuzzy, distance as u8)
+            };
+            let rank = (class, distance, folded, name);
+            let existing = best.entry(id).or_insert_with(|| rank.clone());
+            if rank < *existing {
+                *existing = rank;
+            }
+        }
+        let mut matches = best.into_iter().collect::<Vec<_>>();
+        matches.sort_by(|(a_id, a), (b_id, b)| a.cmp(b).then_with(|| a_id.cmp(b_id)));
+        matches
+            .into_iter()
+            .map(|(id, (match_type, edit_distance, comparison_name, name))| {
+                (
+                    id,
+                    MatchEvidence {
+                        match_type,
+                        edit_distance,
+                        comparison_name,
+                        matched_name: name.into(),
+                    },
+                )
+            })
+            .collect()
+    }
+
+    #[test]
+    fn indexed_search_matches_exhaustive_ranking_for_players_and_events() {
+        let connection = Connection::open_in_memory().unwrap();
+        connection.execute_batch(
+            "CREATE TABLE player_names(player_id INTEGER, display_name TEXT, normalized_name TEXT);
+             CREATE INDEX player_names_exact ON player_names(normalized_name, player_id, display_name);
+             CREATE TABLE events(event_id INTEGER PRIMARY KEY, display_name TEXT, normalized_name TEXT,
+                                 year INTEGER, normalized_site TEXT);
+             CREATE INDEX events_name ON events(normalized_name, year, normalized_site, event_id);
+             CREATE INDEX events_year ON events(year, event_id);
+             CREATE INDEX events_site ON events(normalized_site, event_id);
+             CREATE TABLE games(event_id INTEGER, date_lower INTEGER, date_upper INTEGER);"
+        ).unwrap();
+        let players = [
+            (1, "María de la Cruz"),
+            (1, "Ｍaría,  de la Cruz"),
+            (2, "María de la Cruz"),
+            (3, "Maria de la Crux"),
+            (4, "Marie de la Cruz"),
+            (5, "María de la Cruz Jr."),
+            (6, "van der Meer"),
+            (7, "O’Neill–Wong"),
+            (8, "O'Neill Wong"),
+            (9, "ﬂora"),
+            (10, "里奈 木村"),
+            (11, ",, Flora"),
+            (12, "A. Floran"),
+            (13, "Flora,"),
+            (14, "ﬂoran"),
+        ];
+        for (id, display) in players {
+            connection
+                .execute(
+                    "INSERT INTO player_names VALUES (?1, ?2, ?3)",
+                    params![id, display, normalize_name_search(display)],
+                )
+                .unwrap();
+        }
+        let events = [
+            (1, "Spring Open", 2024, "oslo"),
+            (2, "Spring Open", 2025, "oslo"),
+            (3, "Spring Open", 2025, "rome"),
+            (4, "Spring, Open Finals", 2025, "oslo"),
+            (5, "Sprüng Open", 2025, "oslo"),
+            (6, "Ｗorld Cup", 2024, "rome"),
+        ];
+        for (id, display, year, site) in events {
+            connection
+                .execute(
+                    "INSERT INTO events VALUES (?1, ?2, ?3, ?4, ?5)",
+                    params![id, display, normalize_name_search(display), year, site],
+                )
+                .unwrap();
+        }
+        let compare = |source, names: &[(i64, &str)], raw: &str| {
+            let query = SuggestionQuery::parse(raw).unwrap();
+            let expected = reference_rank(raw, names);
+            let actual = suggestions(
+                &connection,
+                source,
+                &query,
+                names.len(),
+                &SearchControl::new(Duration::from_secs(5)),
+            )
+            .unwrap();
+            assert!(!actual.candidate_truncated, "{raw}");
+            assert_eq!(actual.matches, expected, "{raw}");
+        };
+        for raw in [
+            "Maria de la Cruz",
+            "  Ｍaría,\tde la Cruz ",
+            "Maria de la Crruz",
+            "Maria de la Cuz",
+            "Maria de la Cruf",
+            "Maria de la Curz",
+            "Zaria de la Cruz",
+            "aria de la Cruz",
+            "xMaria de la Cruz",
+            "Maria de la Cr",
+            "Maria de la Cur",
+            "van der Mere",
+            "van der",
+            "Ｏ’Neill—Wong",
+            "O'Neill-Won",
+            "Flora",
+            "Fl",
+            "Frola",
+            "ﬂora ",
+            ",Floa",
+            "里奈 木柎",
+            "里奈",
+            "unrelated name",
+        ] {
+            compare(SuggestionSource::Players, &players, raw);
+        }
+        for (year, site) in [(None, None), (Some(2025), None), (Some(2025), Some("oslo"))] {
+            let filters = EventSuggestionFilters {
+                year,
+                site,
+                ..Default::default()
+            };
+            let names = events
+                .iter()
+                .filter(|(_, _, y, s)| {
+                    year.is_none_or(|year| year == *y) && site.is_none_or(|site| site == *s)
+                })
+                .map(|(id, name, _, _)| (*id, *name))
+                .collect::<Vec<_>>();
+            for raw in [
+                "Spring Open",
+                "Xpring Open",
+                "Sprnig Open",
+                "Spring",
+                "Sprign",
+                "Spring Ope",
+                "Spring, Open",
+                "Sprung Open",
+                "Ｗorld Cup",
+                "nonexistent cup",
+            ] {
+                compare(SuggestionSource::Events(filters), &names, raw);
+            }
+        }
+    }
+
+    #[test]
+    fn exact_rows_only_count_once_toward_the_candidate_budget() {
+        let connection = Connection::open_in_memory().unwrap();
+        connection.execute_batch(
+            "CREATE TABLE player_names(player_id INTEGER, display_name TEXT, normalized_name TEXT);
+             CREATE INDEX player_names_exact ON player_names(normalized_name, player_id, display_name);"
+        ).unwrap();
+        for alias in 0..MAX_NAME_ROWS - 1 {
+            connection
+                .execute(
+                    "INSERT INTO player_names VALUES (1, ?1, 'same name')",
+                    [format!("Alias {alias}")],
+                )
+                .unwrap();
+        }
+        connection
+            .execute(
+                "INSERT INTO player_names VALUES (2, 'Same Name Jr.', 'same name jr.')",
+                [],
+            )
+            .unwrap();
+        let query = SuggestionQuery::parse("Same Name").unwrap();
+        let run = || {
+            suggestions(
+                &connection,
+                SuggestionSource::Players,
+                &query,
+                10,
+                &SearchControl::new(Duration::from_secs(5)),
+            )
+            .unwrap()
+        };
+        let complete = run();
+        assert!(!complete.candidate_truncated);
+        assert_eq!(
+            complete
+                .matches
+                .iter()
+                .map(|(id, _)| *id)
+                .collect::<Vec<_>>(),
+            [1, 2]
+        );
+
+        connection
+            .execute(
+                "INSERT INTO player_names VALUES (3, 'Same Name Sr.', 'same name sr.')",
+                [],
+            )
+            .unwrap();
+        let limited = run();
+        assert!(limited.candidate_truncated);
+        assert_eq!(limited.matches, complete.matches);
+    }
 
     #[test]
     fn folded_evidence_retains_aliases_and_distinct_identities() {

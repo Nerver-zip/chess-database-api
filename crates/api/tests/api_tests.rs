@@ -56,6 +56,15 @@ fn make_test_game(id: u64, collection: Collection, moves: Vec<CompactMove>) -> P
 
 /// Helper to build and index a persistent test dataset with CPI.
 fn setup_test_dataset(dir: &Path, collection: Collection, num_games: usize) {
+    setup_test_dataset_with(dir, collection, num_games, |_| {});
+}
+
+fn setup_test_dataset_with(
+    dir: &Path,
+    collection: Collection,
+    num_games: usize,
+    customize: impl Fn(&mut ParsedGame),
+) {
     let config = DatasetWriterConfig {
         collection,
         block_capacity: 4,
@@ -78,7 +87,8 @@ fn setup_test_dataset(dir: &Path, collection: Collection, num_games: usize) {
         } else {
             vec![e2e4, e7e5, g1f3, b8c6, f1c4]
         };
-        let game = make_test_game(i as u64, collection, moves);
+        let mut game = make_test_game(i as u64, collection, moves);
+        customize(&mut game);
         writer.push_game(game).unwrap();
     }
 
@@ -1946,6 +1956,117 @@ fn urlencode(value: &str) -> String {
             other => other.to_string(),
         })
         .collect()
+}
+
+#[tokio::test]
+async fn eco_selector_has_an_independent_raw_budget_and_preserves_explicit_population() {
+    use chess_database_storage::search::{build_search_index, BuildSearchConfig};
+    use serde_json::Value;
+
+    async fn get(app: &axum::Router, uri: &str, status: StatusCode) -> Value {
+        let response = app
+            .clone()
+            .oneshot(Request::builder().uri(uri).body(Body::empty()).unwrap())
+            .await
+            .unwrap();
+        let actual = response.status();
+        let body: Value = response_json(response).await;
+        assert_eq!(actual, status, "{uri}: {body}");
+        body
+    }
+
+    let tmp = tempdir().unwrap();
+    let dataset = tmp.path().join("elite");
+    setup_test_dataset_with(&dataset, Collection::EliteOnline, 6, |game| {
+        game.metadata.eco = match game.metadata.id {
+            1 | 2 => Some("B20".into()),
+            3 => Some("B99".into()),
+            4 => Some("C00".into()),
+            5 => None,
+            _ => Some("INVALID".into()),
+        };
+    });
+    build_search_index(&dataset, BuildSearchConfig::default()).unwrap();
+    let app = create_router(
+        AppState::new(ServerConfig {
+            elite_dataset: Some(dataset),
+            ..Default::default()
+        })
+        .unwrap(),
+    );
+    let games = "/v1/collections/elite-online/games";
+    let summaries = format!("{games}/summary");
+    let explorer = "/v1/explorer/position/filtered?collection=elite-online&moves=e4";
+    let all_eco = ('A'..='E')
+        .flat_map(|family| (0..100).map(move |number| format!("{family}{number:02}")))
+        .collect::<Vec<_>>()
+        .join("%2C");
+    let sicilian = (20..100)
+        .map(|number| format!("B{number}"))
+        .collect::<Vec<_>>();
+    let family = sicilian.join(",");
+    let page_path = format!("{games}?exact_count=true&sort=date_desc&limit=1&eco_any=");
+    let page = get(&app, &format!("{page_path}{family}"), StatusCode::OK).await;
+    assert_eq!(page["total_games"], 3);
+    let cursor = page["next_cursor"].as_str().unwrap();
+    let reordered = sicilian
+        .iter()
+        .rev()
+        .map(|code| code.to_lowercase())
+        .chain(["B20".to_owned(), "b99".to_owned()])
+        .collect::<Vec<_>>()
+        .join(",");
+    let next = get(
+        &app,
+        &format!("{page_path}{reordered}&cursor={cursor}"),
+        StatusCode::OK,
+    )
+    .await;
+    assert_eq!(next["total_games"], 3);
+    assert_ne!(next["games"][0]["id"], page["games"][0]["id"]);
+
+    for (selector, expected) in [
+        (format!("&eco_any={family}"), 3),
+        (format!("&eco_any={all_eco}"), 4),
+        (String::new(), 6),
+    ] {
+        for uri in [
+            format!("{games}?moves=e4&exact_count=true{selector}"),
+            format!("{summaries}?moves=e4{selector}"),
+            format!("{explorer}{selector}"),
+        ] {
+            assert_eq!(
+                get(&app, &uri, StatusCode::OK).await["total_games"],
+                expected
+            );
+        }
+    }
+
+    let game = &page["games"][0];
+    let version = page["dataset_version"].as_str().unwrap();
+    let white = [game["white_player_id"].as_str().unwrap(); 16].join(",");
+    let black = [game["black_player_id"].as_str().unwrap(); 16].join(",");
+    let non_eco = format!("version={version}&player_ids_any={white}&opponent_ids_any={black}&white_player_ids_any={white}&black_player_ids_any={black}");
+    assert_eq!(
+        get(
+            &app,
+            &format!("{games}?exact_count=true&eco_any={all_eco}&{non_eco}"),
+            StatusCode::OK
+        )
+        .await["total_games"],
+        1
+    );
+    for invalid in [
+        format!("eco_any={all_eco},A00"),
+        format!("eco_any={},Z99", ["A00"; 499].join(",")),
+        format!("eco=B20&eco_any={family}"),
+        format!("eco_any={family}&{non_eco}&result_any=1-0"),
+        format!("eco_any={family}&version={version}&player_ids_any={white},1"),
+        format!("eco_any={family}&site={}", "x".repeat(8192)),
+    ] {
+        let response = get(&app, &format!("{games}?{invalid}"), StatusCode::BAD_REQUEST).await;
+        assert_eq!(response["error"]["code"], "invalid_query");
+    }
 }
 
 #[cfg(unix)]

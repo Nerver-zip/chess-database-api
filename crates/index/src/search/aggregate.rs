@@ -12,6 +12,7 @@ const SMALL_POSITION_THRESHOLD: usize = 512;
 const MAX_AGGREGATE_WORK: usize = 250_000;
 const MAX_PROJECTED_GAMES: u32 = 4_000_000;
 const MAX_PROJECTED_POSTING_BYTES: usize = 20 * 1024 * 1024;
+const KNOWN_OUTCOME_MASK: u8 = 0b111;
 
 /// In-memory projection of the verified catalog. Every row occupies at most 16 bytes.
 pub struct AggregateProjection {
@@ -92,7 +93,6 @@ impl AggregateProjection {
         if filters.player_rating != Range::default()
             || !filters.event_ids_any.is_empty()
             || !filters.eco_any.is_empty()
-            || !filters.result_any.is_empty()
             || !filters.time_control_category_any.is_empty()
         {
             return Ok(None);
@@ -114,7 +114,20 @@ impl AggregateProjection {
         filters: &GameFilters,
         control: &SearchControl,
     ) -> Result<PositionStats, QueryError> {
-        let result = filters.result.as_deref().map(outcome_slot).transpose()?;
+        let mut outcomes = if let Some(result) = &filters.result {
+            outcome_slot(result)?.map_or(0, |slot| 1 << slot)
+        } else {
+            KNOWN_OUTCOME_MASK
+        };
+        if !filters.result_any.is_empty() {
+            let mut mask = 0;
+            for result in &filters.result_any {
+                if let Some(slot) = outcome_slot(result.to_str())? {
+                    mask |= 1 << slot;
+                }
+            }
+            outcomes &= mask;
+        }
         let mut counts = BTreeMap::<CompactMove, [u32; 3]>::new();
         let mut previous_ordinal = None;
         for (index, posting) in group.enumerate() {
@@ -134,10 +147,7 @@ impl AggregateProjection {
                 .get(posting.ordinal as usize)
                 .ok_or_else(inconsistent_projection)?;
             let outcome = usize::from(game.outcome);
-            if outcome < 3
-                && result.is_none_or(|requested| requested == Some(outcome))
-                && game.matches(filters)
-            {
+            if outcomes & (1 << outcome) != 0 && game.matches(filters) {
                 add_outcome(&mut counts, played, outcome)?;
             }
         }
@@ -574,8 +584,16 @@ mod tests {
         let connection = Connection::open_in_memory().unwrap();
         connection
             .execute_batch(
-                "CREATE TABLE games(ordinal INTEGER PRIMARY KEY, result TEXT NOT NULL);
-                 INSERT INTO games VALUES (0, '1-0'), (1, '0-1'), (2, '*'), (3, '1/2-1/2'), (4, '0-1');",
+                "CREATE TABLE games(ordinal INTEGER PRIMARY KEY, result TEXT NOT NULL,
+                                    white_rating INTEGER, black_rating INTEGER,
+                                    date_lower INTEGER, date_upper INTEGER, eco TEXT);
+                 INSERT INTO games VALUES
+                    (0, '1-0', 2400, 2300, 20200101, 20201231, 'B90'),
+                    (1, '0-1', 2500, 2400, 20200501, 20200531, 'B90'),
+                    (2, '*', 2500, 2400, 20200501, 20200531, 'B90'),
+                    (3, '1/2-1/2', 2300, 2200, 20200501, 20200531, NULL),
+                    (4, '0-1', 2300, NULL, 20200501, 20200531, NULL),
+                    (5, '1/2-1/2', 2500, 2400, 20191231, 20191231, 'B91');",
             )
             .unwrap();
         let key = PositionKey(7);
@@ -583,7 +601,7 @@ mod tests {
         let move_b = CompactMove::new(11, 27, None);
         let output = directory.path().join("search.postings");
         let temporary = directory.path().join("temporary");
-        let mut writer = SearchPostingsWriter::create(&output, 5, &temporary).unwrap();
+        let mut writer = SearchPostingsWriter::create(&output, 6, &temporary).unwrap();
         for posting in [
             SearchPosting {
                 key,
@@ -621,6 +639,12 @@ mod tests {
                 ply: 4,
                 played: Some(move_b),
             },
+            SearchPosting {
+                key,
+                ordinal: 5,
+                ply: 2,
+                played: Some(move_a),
+            },
         ] {
             writer.push(posting).unwrap();
         }
@@ -634,7 +658,83 @@ mod tests {
         let mut cpi_oracle = crate::position::ImmutablePositionIndex::new();
         cpi_oracle.record(key, move_a, GameResult::WhiteWins);
         cpi_oracle.record(key, move_b, GameResult::BlackWins);
+        cpi_oracle.record(key, move_a, GameResult::Draw);
         assert_eq!(actual, cpi_oracle.query(key).unwrap());
+
+        assert_eq!(std::mem::size_of::<ProjectedGame>(), 16);
+        let projected = AggregateProjection::load(&connection, 6).unwrap().unwrap();
+        let outcomes = [
+            (GameResult::WhiteWins, move_a),
+            (GameResult::Draw, move_a),
+            (GameResult::BlackWins, move_b),
+        ];
+        // Exercise every nonempty subset, including unknown-only and mixed sets.
+        for mask in 1..16 {
+            let result_any = [
+                GameResult::WhiteWins,
+                GameResult::Draw,
+                GameResult::BlackWins,
+                GameResult::Star,
+            ]
+            .into_iter()
+            .enumerate()
+            .filter_map(|(slot, result)| (mask & (1 << slot) != 0).then_some(result))
+            .collect::<Vec<_>>();
+            for results in [
+                result_any.clone(),
+                result_any
+                    .iter()
+                    .rev()
+                    .chain(&result_any)
+                    .copied()
+                    .collect(),
+            ] {
+                let filters = GameFilters {
+                    result_any: results,
+                    ..Default::default()
+                };
+                for extra in [
+                    filters.clone(),
+                    GameFilters {
+                        both_ratings: Range {
+                            min: Some(2300),
+                            max: None,
+                        },
+                        date: Range {
+                            min: Some(20200520),
+                            max: Some(20200520),
+                        },
+                        ..filters.clone()
+                    },
+                    GameFilters {
+                        eco_any: vec![super::super::query::EcoCode::parse("B90").unwrap()],
+                        ..filters.clone()
+                    },
+                ] {
+                    let mut oracle = crate::position::ImmutablePositionIndex::new();
+                    for (slot, (result, played)) in outcomes.into_iter().enumerate() {
+                        if mask & (1 << slot) != 0
+                            && ((extra.date == Range::default() && extra.eco_any.is_empty())
+                                || result == GameResult::WhiteWins)
+                        {
+                            oracle.record(key, played, result);
+                        }
+                    }
+                    let expected = oracle.query(key).unwrap_or_else(|| empty_stats(key));
+                    assert_eq!(
+                        filtered_position_stats(&connection, &postings, key, 5, &extra, &control)
+                            .unwrap(),
+                        expected
+                    );
+                    assert_eq!(
+                        projected
+                            .aggregate(&postings, key, 5, &extra, &control)
+                            .unwrap(),
+                        extra.eco_any.is_empty().then_some(expected)
+                    );
+                }
+            }
+        }
     }
 
     #[test]
@@ -862,6 +962,7 @@ mod tests {
                 min: Some(2200),
                 max: None,
             },
+            result_any: vec![GameResult::WhiteWins, GameResult::BlackWins],
             ..Default::default()
         };
         assert!(matches!(

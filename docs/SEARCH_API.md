@@ -178,7 +178,7 @@ Each parameter takes one comma-separated list. A game must match at least one va
 
 `opponent_ids_any` requires `player_ids_any`. With `player_side=either` (the default), the selected player and opponent may match in either color order. With `white` or `black` as the side, the primary player must match that color. A scalar opponent can also constrain a primary player set. Fixed White and Black lists apply independently, and when both are provided both must match. A primary player set with more than one distinct ID cannot use selected-player rating bounds. All ID lists require `version`.
 
-Each list accepts 1–16 values, with a maximum of 64 across all lists. Send bare values with no spaces around commas. Limits apply before sorting and deduplicating. Empty, malformed, oversized, and conflicting selectors return `invalid_query`. Reordered or repeated values preserve cursor identity when they normalize to the same set. Existing scalar cursors retain their identity. Continue using the same scalar or plural parameter form on subsequent pages.
+The `eco_any` list accepts 1–500 values. Every other list accepts 1–16 values, with a combined limit of 64 values across the non-ECO lists. The same 8192-byte query-string limit applies. Send bare values with no spaces around commas. Limits apply before sorting and deduplicating. Empty, malformed, oversized, and conflicting selectors return `invalid_query`. Reordered or repeated values preserve cursor identity when they normalize to the same set. Existing scalar cursors retain their identity. Continue using the same scalar or plural parameter form on subsequent pages. An explicit ECO selection excludes games without usable ECO metadata, even when all 500 codes are selected.
 
 ~~~sh
 curl --fail-with-body --get "$API/v1/collections/$COLLECTION/games" \
@@ -293,7 +293,7 @@ curl --fail-with-body --get "$API/v1/explorer/position/filtered" \
 
 This endpoint requires `collection` and one of `fen` or `moves`. It accepts the metadata filters in section 3. It does not accept `continuation`, sorting, pagination, or `exact_count`.
 
-The filtered counts preserve CPI v2 semantics: a game contributes at most once, using its first occurrence of the position with a recorded continuation before the CPI depth limit. Unknown results (`*`) and terminal positions do not contribute to W/D/L or candidate-move counts. Consequently, a game search for a position may return a game that does not contribute to filtered Explorer statistics: game search can include unknown results and terminal occurrences within its search coverage.
+The filtered counts preserve CPI v2 semantics: a game contributes at most once, using its first occurrence of the position with a recorded continuation before the CPI depth limit. Unknown results (`*`) and terminal positions do not contribute to W/D/L or candidate-move counts. Multi-result filters use the existing in-memory outcome projection when the other predicates can be evaluated there. Queries with predicates such as ECO or player identity use the SQL-backed path. Consequently, a game search for a position may return a game that does not contribute to filtered Explorer statistics: game search can include unknown results and terminal occurrences within its search coverage.
 
 Common rating, year and date filters use a compact scan on supported snapshots. Broad compound filters can still exceed the work limit, and an expensive query can occupy the single aggregation slot. An otherwise unrestricted request with `min_plies=0` has the same statistics as the legacy CPI query. See the [production measurements](research/search-index-experiments.md#final-hardening-on-both-production-snapshots).
 
@@ -393,7 +393,18 @@ Position summaries can examine up to 250,000 postings or metadata candidates. Me
 
 ## 11. Evalis integration
 
-Use [Masters OTB R3](https://github.com/Nerver-zip/chess-database-api/releases/tag/dataset-masters-otb-r3) with its [D40 companion](https://github.com/Nerver-zip/chess-database-api/releases/tag/search-masters-otb-r3-d40-v1), and [Elite Online R1](https://github.com/Nerver-zip/chess-database-api/releases/tag/dataset-elite-online-r1) with its [D30 companion](https://github.com/Nerver-zip/chess-database-api/releases/tag/search-elite-online-r1-d30-v1). For the enhancements in this guide, deploy a build from the candidate revision as shown in section 2. [Chess Database API v0.2.0](https://github.com/Nerver-zip/chess-database-api/releases/tag/v0.2.0) supplies Linux x86-64 CLI and Docker image archives for the original search routes. The published Docker archive loads as the local image tag `chess-database-api:release-v0.2.0`. See [installation and verification](DATASET_RELEASES.md#prepared-search-companions) and the [deployment guide](DOCKER_DEPLOYMENT.md).
+Use [Masters OTB R3](https://github.com/Nerver-zip/chess-database-api/releases/tag/dataset-masters-otb-r3) with its [D40 companion](https://github.com/Nerver-zip/chess-database-api/releases/tag/search-masters-otb-r3-d40-v1), and [Elite Online R1](https://github.com/Nerver-zip/chess-database-api/releases/tag/dataset-elite-online-r1) with its [D30 companion](https://github.com/Nerver-zip/chess-database-api/releases/tag/search-elite-online-r1-d30-v1). For the enhancements in this guide, deploy the [v0.3.0 candidate](DOCKER_DEPLOYMENT.md#v030-candidate-packaging-and-software-only-rollback). No dataset migration or search-index rebuild is required. [Chess Database API v0.2.0](https://github.com/Nerver-zip/chess-database-api/releases/tag/v0.2.0) supplies Linux x86-64 CLI and Docker image archives for the original search routes. The published Docker archive loads as the local image tag `chess-database-api:release-v0.2.0`. See [installation and verification](DATASET_RELEASES.md#prepared-search-companions) and the [deployment guide](DOCKER_DEPLOYMENT.md).
+
+The four capability flags for this integration are reported per collection.
+
+```json
+{
+  "multi_value_filters": true,
+  "player_suggestions": true,
+  "event_suggestions": true,
+  "game_summary": true
+}
+```
 
 For an integration deployment, use the collection capabilities returned by `/v1/collections` as the source of truth, including `position_search_coverage`, `filtered_explorer` and `game_retrieval`. Configure the appropriate discovery and metadata flags as described in section 2. The Compose default is 512 MiB, two CPUs and two search workers; the native mixed workload preserved legacy responsiveness but returned busy responses for some filtered searches. See the [deployment measurements](DOCKER_DEPLOYMENT.md#two-collection-acceptance-on-a-local-docker-host) and size capacity for the expected workload.
 
@@ -418,6 +429,6 @@ curl --fail-with-body --get "$EVALIS_API/v1/explorer/position" \
   --data-urlencode "moves=e4,e5,Nf3"
 ~~~
 
-For future integration, allow the required GET paths and validated query parameters at the same-origin gateway. Preserve the fixed upstream and `private, no-store` response handling. Check the collection capabilities before enabling controls, validate typed responses, and construct the comma-separated filters from selected identities or the client's opening reference. Keep IDs paired with their dataset version. Request summaries independently from pages, keep each collection's counts and ratings separate, and apply the bounded retry behavior above.
+For future integration, allow the required GET paths and validated query parameters at the same-origin gateway. Preserve the fixed upstream and `private, no-store` response handling. Check the collection capabilities before enabling controls, validate typed responses, and construct the comma-separated filters from selected identities or the client's opening reference. Keep IDs paired with their dataset version. Request summaries independently from game pages and on demand. Keep collection rating scales separate, retain explicit errors in the UI, and apply the bounded retry behavior above. A truncated suggestion response leaves identity presence unresolved. Display result-set summaries and CPI-compatible Explorer statistics separately because their denominators differ.
 
 Before enabling public Masters OTB discovery, review the current scope in [LICENSING.md section 6](LICENSING.md#6-current-policy-for-the-masters-otb-dataset-and-public-deployment). The documented decision covers public non-commercial position statistics and individual game retrieval, and states that the API does not provide bulk game export. It does not explicitly address these new metadata and search enumeration routes. Do not assume that existing clearance automatically authorizes new public enumeration. The Masters discovery and metadata flags default to disabled. Elite Online is separately documented as CC0 1.0. The API software itself is licensed under MIT OR Apache-2.0; see [LICENSING.md](LICENSING.md).

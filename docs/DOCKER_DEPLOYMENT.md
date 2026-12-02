@@ -396,3 +396,25 @@ Common failure checks:
 ## Dataset Licensing and Attribution
 
 Each immutable version contains RELEASE/RELEASE.json, RELEASE/DATASET_LICENSE.txt, source checksums, and (for Masters) the event qualification evidence. The license is release-specific. The active Masters release (Gigabase R3) carries the publisher's CC BY-NC 4.0 claim and requires attribution; the retained historical Lichess Masters version is CC BY-SA 4.0. Retain each version's notices (see [LICENSING.md](LICENSING.md#44-lumbras-gigabase-masters-dataset)). Elite Online derives from Lichess CC0 data. The application code remains MIT OR Apache-2.0; the software license does not replace either dataset's terms. See [LICENSING.md](LICENSING.md).
+
+## v0.3.0 candidate packaging and software-only rollback
+
+Use the exact candidate source SHA reported in [PR #27](https://github.com/Nerver-zip/chess-database-api/pull/27). The package script requires Bash, Git, Docker, Python 3.11 or later, and GNU command-line tools. Build on a Linux AMD64 Docker host. The package includes the CLI from the production image, the image archive, licenses, candidate notes, a JSON manifest, and checksums. The Dockerfile pins the builder and runtime images, the Rust toolchain, and the Cargo lockfile. Package digests describe the build that produced them. Docker packaging metadata and distribution package repositories can affect archive bytes across builds.
+
+~~~sh
+git fetch origin feat/search-discovery-aggregates
+git switch --detach "$CANDIDATE_SHA"
+./scripts/package_candidate.sh "$CANDIDATE_SHA" "$PWD/data/v0.3.0-candidate"
+cd data/v0.3.0-candidate
+sha256sum -c SHA256SUMS
+short=$(printf '%.12s' "$CANDIDATE_SHA")
+./chess-database-v0.3.0-candidate-"$short"-linux-amd64 --version
+docker load -i chess-database-api-v0.3.0-candidate-"$short"-linux-amd64.docker.tar.gz
+docker image inspect --format '{{.Id}}' "chess-database-api:v0.3.0-candidate-$short"
+~~~
+
+Compare the loaded image ID with the candidate manifest. The installed CLI can run the same read-only `serve` command against the verified roots. See the [collection setup](SEARCH_API.md#2-start-the-service-with-search-enabled) and [discovery smoke](../scripts/verify_search_api.py).
+
+To upgrade a Compose deployment, save its resolved configuration and existing v0.2.0 image. Verify the existing canonical and search companion files against their manifests. From the checkout, use the same Compose project, files, and read-only dataset mounts. Set `CHESS_DATABASE_IMAGE=chess-database-api:v0.3.0-candidate-$short` and run `docker compose up -d --no-build --wait` with the deployment's existing Compose flags. Check `/ready`, `/v1/collections`, legacy Explorer, a known PGN, and a saved scalar cursor. Exercise each advertised new capability before enabling consumer controls.
+
+For rollback, set `CHESS_DATABASE_IMAGE=chess-database-api:release-v0.2.0` and run the same Compose command. Recheck readiness, collection versions and the existing API requests. New v0.3.0 requests depend on the corresponding capabilities. Both images use Masters OTB R3 with D40 v1 and Elite Online R1 with D30 v1. The format-1 search companions and schema-1 catalogs are reused in both directions. No dataset migration or search-index rebuild is required. Keep Masters discovery and metadata disabled in ordinary production defaults.

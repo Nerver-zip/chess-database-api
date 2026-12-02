@@ -24,7 +24,8 @@ use std::sync::Arc;
 
 const MAX_QUERY_BYTES: usize = 8 * 1024;
 const MAX_SELECTOR_VALUES: usize = 16;
-const MAX_TOTAL_SELECTOR_VALUES: usize = 64;
+const MAX_NON_ECO_SELECTOR_VALUES: usize = 64;
+const MAX_ECO_SELECTOR_VALUES: usize = 500;
 const CURSOR_BYTES: usize = 1 + 16 + 16 + 8 + 4;
 const CURSOR_VERSION: u8 = 1;
 
@@ -178,6 +179,7 @@ fn selector_values<T>(
     raw: Option<&str>,
     field: &str,
     has_scalar: bool,
+    limit: usize,
     parse: impl Fn(&str) -> Result<T, ApiError>,
 ) -> Result<Vec<T>, ApiError> {
     let Some(raw) = raw else {
@@ -188,16 +190,16 @@ fn selector_values<T>(
             "'{field}' cannot be combined with a scalar selector in the same family."
         )));
     }
-    if raw.split(',').count() > MAX_SELECTOR_VALUES {
+    if raw.split(',').count() > limit {
         return Err(ApiError::InvalidQuery(format!(
-            "'{field}' accepts at most {MAX_SELECTOR_VALUES} values."
+            "'{field}' accepts at most {limit} values."
         )));
     }
     raw.split(',').map(parse).collect()
 }
 
 fn id_values(raw: Option<&str>, field: &str, has_scalar: bool) -> Result<Vec<u64>, ApiError> {
-    let mut ids = selector_values(raw, field, has_scalar, catalog_id)?;
+    let mut ids = selector_values(raw, field, has_scalar, MAX_SELECTOR_VALUES, catalog_id)?;
     ids.sort_unstable();
     ids.dedup();
     Ok(ids)
@@ -271,7 +273,6 @@ impl GameParams {
             &self.white_player_ids_any,
             &self.black_player_ids_any,
             &self.event_ids_any,
-            &self.eco_any,
             &self.result_any,
             &self.time_control_category_any,
         ]
@@ -279,9 +280,9 @@ impl GameParams {
         .flatten()
         .map(|values| values.split(',').count())
         .sum::<usize>();
-        if raw_values > MAX_TOTAL_SELECTOR_VALUES {
+        if raw_values > MAX_NON_ECO_SELECTOR_VALUES {
             return Err(ApiError::InvalidQuery(format!(
-                "Multi-value selectors accept at most {MAX_TOTAL_SELECTOR_VALUES} values per query."
+                "Non-ECO multi-value selectors accept at most {MAX_NON_ECO_SELECTOR_VALUES} values per query."
             )));
         }
         let player = player_filter(
@@ -362,14 +363,20 @@ impl GameParams {
             .map(eco_code)
             .transpose()?
             .map(|eco| eco.as_str().to_owned());
-        let mut eco_any =
-            selector_values(self.eco_any.as_deref(), "eco_any", eco.is_some(), eco_code)?;
+        let mut eco_any = selector_values(
+            self.eco_any.as_deref(),
+            "eco_any",
+            eco.is_some(),
+            MAX_ECO_SELECTOR_VALUES,
+            eco_code,
+        )?;
         eco_any.sort_unstable();
         eco_any.dedup();
         let mut result_any = selector_values(
             self.result_any.as_deref(),
             "result_any",
             self.result.is_some(),
+            MAX_SELECTOR_VALUES,
             pgn_result,
         )?;
         result_any.sort_unstable_by_key(|result| result.to_str());
@@ -378,6 +385,7 @@ impl GameParams {
             self.time_control_category_any.as_deref(),
             "time_control_category_any",
             self.time_control_category.is_some(),
+            MAX_SELECTOR_VALUES,
             speed_category,
         )?;
         time_control_category_any.sort_unstable_by_key(|speed| speed.as_str());

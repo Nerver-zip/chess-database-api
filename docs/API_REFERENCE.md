@@ -59,7 +59,7 @@ The [Search API](SEARCH_API.md) documents discovery, metadata and filtered stati
 Liveness. Returns `200` while the HTTP listener is running.
 
 ```json
-{"status":"ok","version":"0.2.0"}
+{"status":"ok","version":"0.3.0"}
 ```
 
 | Field | Type | Meaning |
@@ -118,7 +118,7 @@ Example (values are illustrative; the real output reflects the installed release
 | `cpi_total_positions` | integer | Present only when `cpi_available` is true. Distinct positions in the index. |
 | `format_version` | string | Storage format of the snapshot (for example `CGB3/v1`). |
 
-The additive `capabilities` object describes which features are enabled for this snapshot and operator configuration. `multi_value_filters` enables the comma-separated game filters. `game_summary` enables the result-set summary route. `player_suggestions` and `event_suggestions` enable explicit `mode=approximate` discovery on the respective routes. Each field is scoped to the collection. See [capability discovery](SEARCH_API.md#1-endpoints-and-capabilities).
+The additive `capabilities` object describes which features are enabled for this snapshot and operator configuration. `multi_value_filters` enables the comma-separated game filters. `game_summary` enables the result-set summary route. `player_suggestions` and `event_suggestions` enable explicit `mode=approximate` discovery on the respective routes. Each field is scoped to the collection. `eco_any` accepts up to 500 raw codes. The remaining lists accept up to 16 each and 64 combined, subject to the 8192-byte query-string limit. See [capability discovery](SEARCH_API.md#1-endpoints-and-capabilities).
 
 ### The two collections
 
