@@ -1,0 +1,193 @@
+{
+  "catalog_bytes": 332054528,
+  "catalog_sha256": "09ed87118635ce2b87863d27b0c541a84951c8bb8b9724812f54c10628480ece",
+  "client_affinity": [
+    0
+  ],
+  "collection": "elite-online",
+  "compatibility_probes_match": true,
+  "interactive_serial": {
+    "event_exact": {
+      "baseline_p95_us": 7996.6,
+      "candidate_p95_us": 4225.29,
+      "change_pct": -47.16141860290624
+    },
+    "event_prefix": {
+      "baseline_p95_us": 43849.81,
+      "candidate_p95_us": 37041.3,
+      "change_pct": -15.526885977385064
+    },
+    "filtered_broad": {
+      "baseline_p95_us": 339235.28,
+      "candidate_p95_us": 179608.71,
+      "change_pct": -47.05482578345036
+    },
+    "filtered_combination": {
+      "baseline_p95_us": 56094.1,
+      "candidate_p95_us": 39105.49,
+      "change_pct": -30.285912422162042
+    },
+    "filtered_common": {
+      "baseline_p95_us": 80580.91,
+      "candidate_p95_us": 49930.65,
+      "change_pct": -38.03662678914894
+    },
+    "filtered_no_match": {
+      "baseline_p95_us": 49065.73,
+      "candidate_p95_us": 3369.93,
+      "change_pct": -93.131805029702
+    },
+    "filtered_rare": {
+      "baseline_p95_us": 4063.56,
+      "candidate_p95_us": 5897.25,
+      "change_pct": 45.1252104066385
+    },
+    "filtered_selective": {
+      "baseline_p95_us": 58309.0,
+      "candidate_p95_us": 40211.18,
+      "change_pct": -31.037781474557956
+    },
+    "game_details": {
+      "baseline_p95_us": 5282.15,
+      "candidate_p95_us": 2898.17,
+      "change_pct": -45.13275844116505
+    },
+    "metadata_broad": {
+      "baseline_p95_us": 14333.94,
+      "candidate_p95_us": 10481.32,
+      "change_pct": -26.87760657572168
+    },
+    "metadata_combined": {
+      "baseline_p95_us": 51137.28,
+      "candidate_p95_us": 40351.04,
+      "change_pct": -21.092713574128307
+    },
+    "metadata_event": {
+      "baseline_p95_us": 1728158.34,
+      "candidate_p95_us": 1923295.55,
+      "change_pct": 11.29162794191647
+    },
+    "metadata_exact_player": {
+      "baseline_p95_us": 51445.52,
+      "candidate_p95_us": 9969.55,
+      "change_pct": -80.62115029646897
+    },
+    "metadata_matchup": {
+      "baseline_p95_us": 57202.76,
+      "candidate_p95_us": 41635.71,
+      "change_pct": -27.21380926374881
+    },
+    "metadata_other_player": {
+      "baseline_p95_us": 38407.62,
+      "candidate_p95_us": 38414.7,
+      "change_pct": 0.018433842034459857
+    },
+    "metadata_ratings": {
+      "baseline_p95_us": 51264.74,
+      "candidate_p95_us": 6470.52,
+      "change_pct": -87.37822526750355
+    },
+    "metadata_second_page": {
+      "baseline_p95_us": 53324.35,
+      "candidate_p95_us": 39564.75,
+      "change_pct": -25.803596293250642
+    },
+    "metadata_years": {
+      "baseline_p95_us": 42840.78,
+      "candidate_p95_us": 43921.87,
+      "change_pct": 2.5235068082327228
+    },
+    "player_exact": {
+      "baseline_p95_us": 38822.0,
+      "candidate_p95_us": 28391.59,
+      "change_pct": -26.867265983205403
+    },
+    "player_prefix": {
+      "baseline_p95_us": 5432.25,
+      "candidate_p95_us": 30942.37,
+      "change_pct": 469.6050439504809
+    },
+    "position_and_player": {
+      "baseline_p95_us": 55172.4,
+      "candidate_p95_us": 49726.71,
+      "change_pct": -9.870315592578905
+    },
+    "position_and_rating": {
+      "baseline_p95_us": 78228.09,
+      "candidate_p95_us": 41297.34,
+      "change_pct": -47.209065183618826
+    },
+    "position_common": {
+      "baseline_p95_us": 47331.54,
+      "candidate_p95_us": 51455.2,
+      "change_pct": 8.712287831750242
+    },
+    "position_continuation": {
+      "baseline_p95_us": 48484.83,
+      "candidate_p95_us": 6728.62,
+      "change_pct": -86.12221595909485
+    },
+    "position_deep": {
+      "baseline_p95_us": 5899.48,
+      "candidate_p95_us": 3270.94,
+      "change_pct": -44.55545234495243
+    },
+    "position_medium": {
+      "baseline_p95_us": 6408.93,
+      "candidate_p95_us": 5202.89,
+      "change_pct": -18.81811784494447
+    },
+    "position_missing": {
+      "baseline_p95_us": 8422.98,
+      "candidate_p95_us": 3034.82,
+      "change_pct": -63.96975892142686
+    },
+    "position_start": {
+      "baseline_p95_us": 46663.32,
+      "candidate_p95_us": 34898.06,
+      "change_pct": -25.213079566563202
+    },
+    "position_transposition_a": {
+      "baseline_p95_us": 7511.67,
+      "candidate_p95_us": 32367.65,
+      "change_pct": 330.8981890844513
+    },
+    "position_transposition_b": {
+      "baseline_p95_us": 32869.96,
+      "candidate_p95_us": 5343.93,
+      "change_pct": -83.742207170316
+    }
+  },
+  "pairs": 3,
+  "repetitions": 20,
+  "snapshot": "codb-elite-online-1796210523276810637-7df8bd8ff1aad688-search",
+  "sqlite_catalog": {
+    "event_rows": 4010,
+    "player_name_rows": 17573,
+    "query_plans": {
+      "broad_category_set": [
+        "SEARCH games USING COVERING INDEX games_time_control_category (time_control_category=?)"
+      ],
+      "eco_set": [
+        "SEARCH games USING COVERING INDEX games_eco (eco=?)",
+        "USE TEMP B-TREE FOR ORDER BY"
+      ],
+      "event_name_seek": [
+        "SEARCH events USING COVERING INDEX events_name (normalized_name>?)"
+      ],
+      "player_matchup_set": [
+        "MULTI-INDEX OR",
+        "INDEX 1",
+        "SEARCH games USING COVERING INDEX games_player_pair (white_player_id=? AND black_player_id=?)",
+        "INDEX 2",
+        "SEARCH games USING COVERING INDEX games_player_pair (white_player_id=? AND black_player_id=?)",
+        "USE TEMP B-TREE FOR ORDER BY"
+      ],
+      "player_name_seek": [
+        "SEARCH player_names USING COVERING INDEX player_names_exact (normalized_name>?)"
+      ]
+    },
+    "schema_version": 1
+  },
+  "workers": 2
+}

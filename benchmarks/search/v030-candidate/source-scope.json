@@ -1,0 +1,14 @@
+{
+  "changed_runtime_files": [
+    "Cargo.lock",
+    "Cargo.toml",
+    "crates/api/src/routes/search.rs",
+    "crates/index/src/search/aggregate.rs",
+    "crates/index/src/search/suggestions.rs"
+  ],
+  "dataset_writer_and_search_artifact_format_sources_unchanged": true,
+  "docker_compose_config_unchanged": true,
+  "lockfile_change": "workspace package versions only",
+  "scope_diff_parent": "8581cd62991d8b6f05c19028e813165a692a22f5",
+  "source_revision": "4a3bd3c5658fd2bbb17251d58f85b802346c8b10"
+}

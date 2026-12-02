@@ -1,0 +1,82 @@
+{
+  "catalog_bytes": 332054528,
+  "catalog_sha256": "09ed87118635ce2b87863d27b0c541a84951c8bb8b9724812f54c10628480ece",
+  "client_affinity": [
+    0
+  ],
+  "collection": "elite-online",
+  "compatibility_probes_match": true,
+  "existing_only": true,
+  "interactive_only": true,
+  "interactive_repeat": {
+    "event_exact": {
+      "baseline_p95_us": 453.21000000000004,
+      "candidate_p95_us": 445.91,
+      "change_pct": -1.6107323315902145
+    },
+    "game_details": {
+      "baseline_p95_us": 454.53,
+      "candidate_p95_us": 469.43,
+      "change_pct": 3.278111455789512
+    },
+    "metadata_broad": {
+      "baseline_p95_us": 725.075,
+      "candidate_p95_us": 724.73,
+      "change_pct": -0.04758128469468659
+    },
+    "metadata_exact_player": {
+      "baseline_p95_us": 856.75,
+      "candidate_p95_us": 901.6800000000001,
+      "change_pct": 5.244236941931724
+    },
+    "metadata_second_page": {
+      "baseline_p95_us": 752.94,
+      "candidate_p95_us": 741.31,
+      "change_pct": -1.5446117884559296
+    },
+    "player_prefix": {
+      "baseline_p95_us": 493.485,
+      "candidate_p95_us": 497.32,
+      "change_pct": 0.777125951143387
+    },
+    "position_common": {
+      "baseline_p95_us": 807.1800000000001,
+      "candidate_p95_us": 801.24,
+      "change_pct": -0.7358953393295287
+    }
+  },
+  "interactive_repetitions": 800,
+  "pairs": 2,
+  "repetitions": 20,
+  "serial": null,
+  "snapshot": "codb-elite-online-1796210523276810637-7df8bd8ff1aad688-search",
+  "sqlite_catalog": {
+    "event_rows": 4010,
+    "player_name_rows": 17573,
+    "query_plans": {
+      "broad_category_set": [
+        "SEARCH games USING COVERING INDEX games_time_control_category (time_control_category=?)"
+      ],
+      "eco_set": [
+        "SEARCH games USING COVERING INDEX games_eco (eco=?)",
+        "USE TEMP B-TREE FOR ORDER BY"
+      ],
+      "event_name_seek": [
+        "SEARCH events USING COVERING INDEX events_name (normalized_name>?)"
+      ],
+      "player_matchup_set": [
+        "MULTI-INDEX OR",
+        "INDEX 1",
+        "SEARCH games USING COVERING INDEX games_player_pair (white_player_id=? AND black_player_id=?)",
+        "INDEX 2",
+        "SEARCH games USING COVERING INDEX games_player_pair (white_player_id=? AND black_player_id=?)",
+        "USE TEMP B-TREE FOR ORDER BY"
+      ],
+      "player_name_seek": [
+        "SEARCH player_names USING COVERING INDEX player_names_exact (normalized_name>?)"
+      ]
+    },
+    "schema_version": 1
+  },
+  "workers": 2
+}

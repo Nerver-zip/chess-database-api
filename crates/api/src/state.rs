@@ -174,6 +174,8 @@ pub struct DatasetSnapshot {
 pub(crate) struct SnapshotSearch {
     pub(crate) postings: SearchPostingsReader,
     pub(crate) aggregate: Option<AggregateProjection>,
+    pub(crate) player_suggestions: bool,
+    pub(crate) event_suggestions: bool,
     catalog: Mutex<Vec<SearchCatalog>>,
 }
 
@@ -328,9 +330,14 @@ impl DatasetSnapshot {
             } else {
                 None
             };
+            let (player_suggestions, event_suggestions) =
+                chess_database_index::search::suggestions::availability(catalog[0].connection())
+                    .map_err(|error| StorageError::Integrity(error.to_string()))?;
             Some(SnapshotSearch {
                 postings,
                 aggregate,
+                player_suggestions,
+                event_suggestions,
                 catalog: Mutex::new(catalog),
             })
         } else {
@@ -536,6 +543,18 @@ impl AppState {
             player_search: discovery,
             event_search: discovery,
             filtered_explorer: discovery && snapshot.filtered_explorer_depth().is_some(),
+            multi_value_filters: discovery && snapshot.search.is_some(),
+            game_summary: discovery && snapshot.search.is_some(),
+            player_suggestions: discovery
+                && snapshot
+                    .search
+                    .as_ref()
+                    .is_some_and(|search| search.player_suggestions),
+            event_suggestions: discovery
+                && snapshot
+                    .search
+                    .as_ref()
+                    .is_some_and(|search| search.event_suggestions),
             game_metadata: metadata.is_some()
                 && self.search.options.game_metadata(&snapshot.collection),
             position_search_coverage: metadata.filter(|_| discovery).map(|index| index.coverage),

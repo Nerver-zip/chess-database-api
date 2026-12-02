@@ -108,6 +108,14 @@ pub struct CollectionCapabilities {
     pub event_search: bool,
     pub position_search: bool,
     pub filtered_explorer: bool,
+    #[serde(default)]
+    pub multi_value_filters: bool,
+    #[serde(default)]
+    pub player_suggestions: bool,
+    #[serde(default)]
+    pub event_suggestions: bool,
+    #[serde(default)]
+    pub game_summary: bool,
     pub position_search_coverage: Option<chess_database_storage::search::SearchCoverage>,
     pub game_filter_families: Vec<String>,
 }

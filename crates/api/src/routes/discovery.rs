@@ -1,8 +1,8 @@
 //! Player and event discovery over a pinned metadata catalog.
 
 use super::search::{
-    catalog_id, collection, no_store, normalized, page_size, query_params, search_snapshot,
-    validate_version, CursorContext,
+    catalog_id, collection, map_query_error, no_store, normalized, page_size, query_params,
+    search_snapshot, validate_version, CursorContext,
 };
 use crate::error::ApiError;
 use crate::state::{AppState, DatasetSnapshot};
@@ -10,6 +10,9 @@ use axum::extract::{OriginalUri, Path, State};
 use axum::response::Response;
 use chess_database_core::Collection;
 use chess_database_index::search::metadata::parse_pgn_date_bounds;
+use chess_database_index::search::suggestions::{
+    suggestions, EventSuggestionFilters, MatchEvidence, SuggestionQuery, SuggestionSource,
+};
 use rusqlite::{params, OptionalExtension, Row};
 use serde::{Deserialize, Serialize};
 use std::sync::Arc;
@@ -22,6 +25,8 @@ struct PlayerSearchParams {
     fide_id: Option<String>,
     limit: Option<usize>,
     cursor: Option<String>,
+    query: Option<String>,
+    mode: Option<SuggestionMode>,
 }
 
 #[derive(Debug, Default, Deserialize)]
@@ -35,6 +40,14 @@ struct EventSearchParams {
     site: Option<String>,
     limit: Option<usize>,
     cursor: Option<String>,
+    query: Option<String>,
+    mode: Option<SuggestionMode>,
+}
+
+#[derive(Debug, Deserialize)]
+#[serde(rename_all = "snake_case")]
+enum SuggestionMode {
+    Approximate,
 }
 
 #[derive(Clone, Debug, Serialize)]
@@ -78,6 +91,144 @@ struct EventSearchResponse {
     next_cursor: Option<String>,
 }
 
+#[derive(Serialize)]
+struct Suggestion<T> {
+    #[serde(flatten)]
+    identity: T,
+    #[serde(flatten)]
+    evidence: MatchEvidence,
+}
+
+#[derive(Serialize)]
+struct SuggestionResponse<T> {
+    collection: Collection,
+    dataset_version: String,
+    query: String,
+    candidate_truncated: bool,
+    #[serde(flatten)]
+    results: T,
+}
+
+#[derive(Serialize)]
+struct PlayerSuggestions {
+    players: Vec<Suggestion<PlayerSummary>>,
+}
+
+#[derive(Serialize)]
+struct EventSuggestions {
+    events: Vec<Suggestion<EventSummary>>,
+}
+
+struct ApproximateQuery {
+    original: String,
+    normalized: SuggestionQuery,
+    limit: usize,
+}
+
+struct EventFilters {
+    year: Option<u16>,
+    site: Option<String>,
+    date_lower: Option<u32>,
+    date_upper: Option<u32>,
+}
+
+fn suggestion_query(
+    query: Option<String>,
+    uses_legacy_params: bool,
+    limit: Option<usize>,
+) -> Result<ApproximateQuery, ApiError> {
+    if uses_legacy_params {
+        return Err(ApiError::InvalidQuery(
+            "Approximate mode accepts a query and result limit without exact selectors or a cursor.".into(),
+        ));
+    }
+    let original =
+        query.ok_or_else(|| ApiError::InvalidQuery("Approximate mode requires a query.".into()))?;
+    let normalized = SuggestionQuery::parse(&original).ok_or_else(|| {
+        ApiError::InvalidQuery(
+            "Suggestion query must contain a name and at most 128 characters.".into(),
+        )
+    })?;
+    let limit = limit.unwrap_or(10);
+    if !(1..=20).contains(&limit) {
+        return Err(ApiError::InvalidQuery(
+            "Suggestion limit must be between 1 and 20.".into(),
+        ));
+    }
+    Ok(ApproximateQuery {
+        original,
+        normalized,
+        limit,
+    })
+}
+
+async fn approximate<T: Serialize + Send + 'static, Results: Serialize + Send + 'static>(
+    state: Arc<AppState>,
+    snapshot: Arc<DatasetSnapshot>,
+    request: ApproximateQuery,
+    event_filters: Option<EventFilters>,
+    details_sql: &'static str,
+    read: fn(&Row<'_>) -> rusqlite::Result<T>,
+    wrap: fn(Vec<Suggestion<T>>) -> Results,
+) -> Result<Response, ApiError> {
+    let search = snapshot.search.as_ref().expect("checked search snapshot");
+    let available = if event_filters.is_some() {
+        search.event_suggestions
+    } else {
+        search.player_suggestions
+    };
+    if !available {
+        return Err(ApiError::SearchUnavailable(snapshot.collection.to_string()));
+    }
+    state
+        .search
+        .run(move |control| {
+            let search = snapshot.search.as_ref().expect("checked search snapshot");
+            search.with_catalog(control, |catalog| {
+                let connection = catalog.connection();
+                let source = match &event_filters {
+                    Some(filters) => SuggestionSource::Events(EventSuggestionFilters {
+                        year: filters.year,
+                        site: filters.site.as_deref(),
+                        date_lower: filters.date_lower,
+                        date_upper: filters.date_upper,
+                    }),
+                    None => SuggestionSource::Players,
+                };
+                let suggestions = suggestions(
+                    connection,
+                    source,
+                    &request.normalized,
+                    request.limit,
+                    control,
+                )
+                .map_err(map_query_error)?;
+                let mut detail = connection.prepare(details_sql).map_err(storage_error)?;
+                let items = suggestions
+                    .matches
+                    .into_iter()
+                    .map(|(id, evidence)| {
+                        let identity = detail.query_row([id], read).map_err(storage_error)?;
+                        Ok(Suggestion { identity, evidence })
+                    })
+                    .collect::<Result<_, ApiError>>()?;
+                Ok(no_store(SuggestionResponse {
+                    collection: snapshot.collection,
+                    dataset_version: snapshot.manifest.dataset_build_id.clone(),
+                    query: request.original,
+                    candidate_truncated: suggestions.candidate_truncated,
+                    results: wrap(items),
+                }))
+            })
+        })
+        .await
+}
+
+const PLAYER_DETAIL: &str = "SELECT player_id, display_name, fide_id, game_count, min_rating,
+    max_rating, first_date, last_date FROM players WHERE player_id = ?1";
+const EVENT_DETAIL: &str = "SELECT event_id, display_name, year, site_name, game_count,
+    first_date, last_date FROM events WHERE event_id = ?1";
+
 /// Search players by exact normalized name, normalized-name prefix, or FIDE ID.
 ///
 /// Exactly one selector is required. Results use snapshot-local IDs and stable
@@ -91,6 +242,31 @@ pub async fn players(
     let params = query_params::<PlayerSearchParams>(&uri)?;
     let collection = collection(&collection_name)?;
     let snapshot = search_snapshot(&state, collection, false)?;
+    if params.mode.is_some() {
+        let request = suggestion_query(
+            params.query,
+            params.name.is_some()
+                || params.prefix.is_some()
+                || params.fide_id.is_some()
+                || params.cursor.is_some(),
+            params.limit,
+        )?;
+        return approximate(
+            state,
+            snapshot,
+            request,
+            None,
+            PLAYER_DETAIL,
+            read_player,
+            |players| PlayerSuggestions { players },
+        )
+        .await;
+    }
+    if params.query.is_some() {
+        return Err(ApiError::InvalidQuery(
+            "The query selector requires approximate mode.".into(),
+        ));
+    }
     let limit = page_size(params.limit, &state)?;
     let selector_count = usize::from(params.name.is_some())
         + usize::from(params.prefix.is_some())
@@ -220,16 +396,7 @@ pub async fn player(
     let id = catalog_id(&raw_id)?;
     let snapshot = search_snapshot(&state, collection, false)?;
     validate_version(Some(&params.version), &snapshot, true)?;
-    detail(
-        state,
-        snapshot,
-        id,
-        "SELECT player_id, display_name, fide_id, game_count, min_rating, max_rating,
-                first_date, last_date FROM players WHERE player_id = ?1",
-        "player",
-        collection,
-    )
-    .await
+    detail(state, snapshot, id, PLAYER_DETAIL, "player", collection).await
 }
 
 /// Search conservative event groups by exact normalized name or prefix, with
@@ -242,26 +409,11 @@ pub async fn events(
     let params = query_params::<EventSearchParams>(&uri)?;
     let collection = collection(&collection_name)?;
     let snapshot = search_snapshot(&state, collection, false)?;
-    let limit = page_size(params.limit, &state)?;
-    if params.name.is_some() == params.prefix.is_some() {
-        return Err(ApiError::InvalidQuery(
-            "Specify exactly one of 'name' or 'prefix'.".into(),
-        ));
-    }
     if params.year.is_some_and(|year| year == 0) {
         return Err(ApiError::InvalidQuery(
             "Year must be between 1 and 9999.".into(),
         ));
     }
-    let (mode, name) = if let Some(name) = params.name.as_deref() {
-        ("name", normalized(name, "name")?)
-    } else {
-        (
-            "prefix",
-            normalized(params.prefix.as_deref().unwrap(), "prefix")?,
-        )
-    };
-    let upper_bound = (mode == "prefix").then(|| prefix_upper_bound(&name));
     let site = params
         .site
         .as_deref()
@@ -280,6 +432,48 @@ pub async fn events(
     if matches!((date_lower, date_upper), (Some(lower), Some(upper)) if lower > upper) {
         return Err(ApiError::InvalidQuery("Inverted date range.".into()));
     }
+    if params.mode.is_some() {
+        let request = suggestion_query(
+            params.query,
+            params.name.is_some() || params.prefix.is_some() || params.cursor.is_some(),
+            params.limit,
+        )?;
+        return approximate(
+            state,
+            snapshot,
+            request,
+            Some(EventFilters {
+                year: params.year,
+                site,
+                date_lower,
+                date_upper,
+            }),
+            EVENT_DETAIL,
+            read_event,
+            |events| EventSuggestions { events },
+        )
+        .await;
+    }
+    if params.query.is_some() {
+        return Err(ApiError::InvalidQuery(
+            "The query selector requires approximate mode.".into(),
+        ));
+    }
+    let limit = page_size(params.limit, &state)?;
+    if params.name.is_some() == params.prefix.is_some() {
+        return Err(ApiError::InvalidQuery(
+            "Specify exactly one of 'name' or 'prefix'.".into(),
+        ));
+    }
+    let (mode, name) = if let Some(name) = params.name.as_deref() {
+        ("name", normalized(name, "name")?)
+    } else {
+        (
+            "prefix",
+            normalized(params.prefix.as_deref().unwrap(), "prefix")?,
+        )
+    };
+    let upper_bound = (mode == "prefix").then(|| prefix_upper_bound(&name));
     let cursor = CursorContext::new(
         &snapshot,
         &(
@@ -400,16 +594,7 @@ pub async fn event(
     let id = catalog_id(&raw_id)?;
     let snapshot = search_snapshot(&state, collection, false)?;
     validate_version(Some(&params.version), &snapshot, true)?;
-    detail(
-        state,
-        snapshot,
-        id,
-        "SELECT event_id, display_name, year, site_name, game_count,
-                first_date, last_date FROM events WHERE event_id = ?1",
-        "event",
-        collection,
-    )
-    .await
+    detail(state, snapshot, id, EVENT_DETAIL, "event", collection).await
 }
 
 async fn detail(
@@ -556,8 +741,9 @@ mod tests {
     use chess_database_core::{CompactMove, GameMetadata, GameResult, IngestionStats, ParsedGame};
     use chess_database_storage::{
         build_dataset_position_index, DatasetIndexConfig, DatasetWriter, DatasetWriterConfig,
-        SourceArchiveMetadata,
+        FileChecksumMetadata, SourceArchiveMetadata,
     };
+    use sha2::{Digest, Sha256};
     use std::path::Path;
     use tempfile::tempdir;
     use tower::ServiceExt;
@@ -598,8 +784,15 @@ mod tests {
                 fen_start: None,
             })
             .unwrap();
+        let filename = "source-attribution.jsonl";
+        let attribution = concat!(
+            "{\"schema_version\":1,\"game_id\":1,\"source_attributions\":[",
+            "{\"source_tag\":\"Fixture\",\"white_fide_id\":\"12034\",",
+            "\"white_identity_evidence\":\"Confirmed\"}]}\n"
+        );
+        std::fs::write(writer.staging_directory().join(filename), attribution).unwrap();
         writer
-            .finalize(
+            .finalize_with_source_attribution(
                 IngestionStats {
                     total_encountered: 1,
                     accepted_unique: 1,
@@ -613,6 +806,12 @@ mod tests {
                     license: "CC0-1.0".to_owned(),
                     checksum_verified: Some(true),
                 }],
+                Some(FileChecksumMetadata {
+                    filename: filename.into(),
+                    file_size_bytes: attribution.len() as u64,
+                    sha256: format!("{:x}", Sha256::digest(attribution.as_bytes())),
+                    entry_count: 1,
+                }),
             )
             .unwrap();
         build_dataset_position_index(
@@ -651,11 +850,34 @@ mod tests {
         let temporary = tempdir().unwrap();
         let dataset = temporary.path().join("masters");
         build_discovery_dataset(&dataset);
+        let configuration = ServerConfig {
+            masters_dataset: Some(dataset),
+            ..Default::default()
+        };
+        let default_router = create_router(AppState::new(configuration.clone()).unwrap());
+        let (status, collections) = get(&default_router, "/v1/collections").await;
+        assert_eq!(status, StatusCode::OK);
+        for feature in [
+            "multi_value_filters",
+            "player_suggestions",
+            "event_suggestions",
+            "game_summary",
+        ] {
+            assert_eq!(
+                collections["collections"][0]["capabilities"][feature],
+                false
+            );
+        }
+        let (status, _) = get(
+            &default_router,
+            "/v1/collections/masters-otb/players?query=Alice&mode=approximate",
+        )
+        .await;
+        assert_eq!(status, StatusCode::FORBIDDEN);
+        let (status, _) = get(&default_router, "/v1/collections/masters-otb/games/summary").await;
+        assert_eq!(status, StatusCode::FORBIDDEN);
         let state = AppState::new_with_search(
-            ServerConfig {
-                masters_dataset: Some(dataset),
-                ..Default::default()
-            },
+            configuration,
             SearchOptions {
                 masters_discovery: true,
                 masters_game_metadata: false,
@@ -675,6 +897,15 @@ mod tests {
             get(&router, "/v1/collections/masters-otb/players?prefix=alice").await;
         assert_eq!(status, StatusCode::OK, "{players_body}");
         let player_id = players_body["players"][0]["id"].as_str().unwrap();
+        let (status, fide) =
+            get(&router, "/v1/collections/masters-otb/players?fide_id=12034").await;
+        assert_eq!(status, StatusCode::OK);
+        assert_eq!(fide["players"][0]["id"], player_id);
+        assert_eq!(fide["players"][0]["fide_id"], "12034");
+        let (status, wrong_fide) =
+            get(&router, "/v1/collections/masters-otb/players?fide_id=12043").await;
+        assert_eq!(status, StatusCode::OK);
+        assert_eq!(wrong_fide["players"], serde_json::json!([]));
         let (status, player_body) = get(
             &router,
             &format!("/v1/collections/masters-otb/players/{player_id}?version={version}"),
@@ -692,6 +923,44 @@ mod tests {
         )
         .await;
         assert_eq!(status, StatusCode::OK, "{event_body}");
+
+        for typo in ["Alce", "Aliice", "Alixe", "Ailce"] {
+            let (status, body) = get(
+                &router,
+                &format!("/v1/collections/masters-otb/players?query={typo}&mode=approximate"),
+            )
+            .await;
+            assert_eq!(status, StatusCode::OK, "{body}");
+            assert_eq!(body["dataset_version"], version);
+            assert_eq!(body["players"][0]["id"], player_id);
+            assert_eq!(body["players"][0]["matched_name"], "Alice Example");
+            assert_eq!(body["players"][0]["match_type"], "fuzzy");
+            assert_eq!(body["players"][0]["edit_distance"], 1);
+        }
+        let (status, suggestions) = get(
+            &router,
+            "/v1/collections/masters-otb/events?query=Sprnig+Open&mode=approximate&year=2024&site=oslo",
+        )
+        .await;
+        assert_eq!(status, StatusCode::OK, "{suggestions}");
+        assert_eq!(suggestions["events"][0]["id"], event_id);
+        assert_eq!(suggestions["events"][0]["site"], "Oslo");
+        assert_eq!(suggestions["events"][0]["match_type"], "fuzzy");
+        for filters in [
+            "query=Alice",
+            "mode=approximate",
+            "query=Alice&mode=approximate&limit=21",
+            "query=Alice&mode=approximate&fide_id=123",
+            "query=Alice&mode=approximate&cursor=abc",
+        ] {
+            let (status, body) = get(
+                &router,
+                &format!("/v1/collections/masters-otb/players?{filters}"),
+            )
+            .await;
+            assert_eq!(status, StatusCode::BAD_REQUEST, "{body}");
+            assert_eq!(body["error"]["code"], "invalid_query");
+        }
 
         let (status, game_body) =
             get(&router, "/v1/collections/masters-otb/games/1/metadata").await;

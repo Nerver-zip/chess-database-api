@@ -1,0 +1,170 @@
+{
+  "cases": {
+    "suggestion_event_short": "/v1/collections/elite-online/events?mode=approximate&query=Ra",
+    "suggestion_event_typo": "/v1/collections/elite-online/events?mode=approximate&query=aRted+Blitz+game&year=2015",
+    "suggestion_event_unscoped_typo": "/v1/collections/elite-online/events?mode=approximate&query=aRted+Blitz+game",
+    "suggestion_player_short": "/v1/collections/elite-online/players?mode=approximate&query=sk",
+    "suggestion_player_typo": "/v1/collections/elite-online/players?mode=approximate&query=ksopje123"
+  },
+  "collection": "elite-online",
+  "original": {
+    "binary_sha256": "726b21a14e849dd8457563e8329976c02b0c92afb16254af095c0eef38bcf227",
+    "peak_rss_kib": 274740,
+    "quality": {
+      "suggestion_event_typo": {
+        "candidate_truncated": false,
+        "expected_id": "1",
+        "rank": 1
+      },
+      "suggestion_event_unscoped_typo": {
+        "candidate_truncated": false,
+        "expected_id": "1",
+        "rank": 1
+      },
+      "suggestion_player_typo": {
+        "candidate_truncated": true,
+        "expected_id": "14444",
+        "rank": 1
+      }
+    },
+    "serial": {
+      "cases": {
+        "suggestion_event_short": {
+          "max_us": 3571.89,
+          "min_us": 1320.02,
+          "p50_us": 1416.0,
+          "p95_us": 1896.95,
+          "p99_us": 3571.89,
+          "statuses": {
+            "200": 60
+          }
+        },
+        "suggestion_event_typo": {
+          "max_us": 1141.22,
+          "min_us": 604.1,
+          "p50_us": 688.32,
+          "p95_us": 970.64,
+          "p99_us": 1141.22,
+          "statuses": {
+            "200": 60
+          }
+        },
+        "suggestion_event_unscoped_typo": {
+          "max_us": 1353.23,
+          "min_us": 621.06,
+          "p50_us": 719.9,
+          "p95_us": 1064.97,
+          "p99_us": 1353.23,
+          "statuses": {
+            "200": 60
+          }
+        },
+        "suggestion_player_short": {
+          "max_us": 2429.95,
+          "min_us": 571.62,
+          "p50_us": 654.87,
+          "p95_us": 1436.61,
+          "p99_us": 2429.95,
+          "statuses": {
+            "200": 60
+          }
+        },
+        "suggestion_player_typo": {
+          "max_us": 8994.18,
+          "min_us": 6005.91,
+          "p50_us": 6322.54,
+          "p95_us": 7997.49,
+          "p99_us": 8994.18,
+          "statuses": {
+            "200": 60
+          }
+        }
+      },
+      "requests": 300,
+      "requests_per_second": 484.88537911774387,
+      "seconds": 0.6187029201537371
+    },
+    "startup_rss_kib": 274456,
+    "startup_seconds": 5.124150016112253
+  },
+  "refined": {
+    "binary_sha256": "e222316ba5ba1826ff4945fda3897bd43ff50fb0599b7f8200301b87a20fb328",
+    "peak_rss_kib": 304168,
+    "quality": {
+      "suggestion_event_typo": {
+        "candidate_truncated": false,
+        "expected_id": "1",
+        "rank": 1
+      },
+      "suggestion_event_unscoped_typo": {
+        "candidate_truncated": false,
+        "expected_id": "1",
+        "rank": 1
+      },
+      "suggestion_player_typo": {
+        "candidate_truncated": true,
+        "expected_id": "14444",
+        "rank": 1
+      }
+    },
+    "serial": {
+      "cases": {
+        "suggestion_event_short": {
+          "max_us": 3517.93,
+          "min_us": 1356.61,
+          "p50_us": 1389.07,
+          "p95_us": 1782.34,
+          "p99_us": 3517.93,
+          "statuses": {
+            "200": 60
+          }
+        },
+        "suggestion_event_typo": {
+          "max_us": 3189.57,
+          "min_us": 1297.5,
+          "p50_us": 1365.58,
+          "p95_us": 1640.09,
+          "p99_us": 3189.57,
+          "statuses": {
+            "200": 60
+          }
+        },
+        "suggestion_event_unscoped_typo": {
+          "max_us": 1068.92,
+          "min_us": 644.78,
+          "p50_us": 707.31,
+          "p95_us": 857.61,
+          "p99_us": 1068.92,
+          "statuses": {
+            "200": 60
+          }
+        },
+        "suggestion_player_short": {
+          "max_us": 2521.35,
+          "min_us": 564.78,
+          "p50_us": 654.53,
+          "p95_us": 818.31,
+          "p99_us": 2521.35,
+          "statuses": {
+            "200": 60
+          }
+        },
+        "suggestion_player_typo": {
+          "max_us": 8005.97,
+          "min_us": 5930.59,
+          "p50_us": 6096.92,
+          "p95_us": 7014.06,
+          "p99_us": 8005.97,
+          "statuses": {
+            "200": 60
+          }
+        }
+      },
+      "requests": 300,
+      "requests_per_second": 475.40028254989875,
+      "seconds": 0.6310471638571471
+    },
+    "startup_rss_kib": 301964,
+    "startup_seconds": 4.7151502459309995
+  }
+}

@@ -1,0 +1,130 @@
+{"Id": "1e09f1ea801e708c1595b2c8d492b4dad12028db62d1153db5555abf4e7b0acb", "Image": "sha256:88dc7125f73fc2713eca01c417217d6623c13444a6f54fdb7bd5028045766f67", "State": {"Status": "running", "Running": true, "Paused": false, "Restarting": false, "OOMKilled": false, "Dead": false, "Pid": 2728219, "ExitCode": 0, "Error": "", "StartedAt": "2026-12-02T16:15:09.793320732Z", "FinishedAt": "0001-01-01T00:00:00Z", "Health": {"Status": "healthy", "FailingStreak": 0, "Log": [{"Start": "2026-12-02T16:23:42.18788176Z", "End": "2026-12-02T16:23:42.342987655Z", "ExitCode": 0, "Output": "{\"status\":\"ready\",\"collections_loaded\":[\"masters-otb\",\"elite-online\"]}"}, {"Start": "2026-12-02T16:23:52.365295096Z", "End": "2026-12-02T16:23:52.526374665Z", "ExitCode": 0, "Output": "{\"status\":\"ready\",\"collections_loaded\":[\"masters-otb\",\"elite-online\"]}"}, {"Start": "2026-12-02T16:24:02.565272354Z", "End": "2026-12-02T16:24:02.895329247Z", "ExitCode": 0, "Output": "{\"status\":\"ready\",\"collections_loaded\":[\"masters-otb\",\"elite-online\"]}"}, {"Start": "2026-12-02T16:24:12.895877806Z", "End": "2026-12-02T16:24:13.068478572Z", "ExitCode": 0, "Output": "{\"status\":\"ready\",\"collections_loaded\":[\"masters-otb\",\"elite-online\"]}"}, {"Start": "2026-12-02T16:24:23.069014938Z", "End": "2026-12-02T16:24:23.293190068Z", "ExitCode": 0, "Output": "{\"status\":\"ready\",\"collections_loaded\":[\"masters-otb\",\"elite-online\"]}"}]}}, "RestartCount": 0, "Mounts": [{"Type": "volume", "Name": "chess-db-v030-acceptance", "Source": "/var/lib/docker/volumes/chess-db-v030-acceptance/_data", "Destination": "/datasets", "Driver": "local", "Mode": "z", "RW": false, "Propagation": ""}]}
+
+[memory.max]
+536870912
+
+[memory.current]
+145039360
+
+[memory.peak]
+536875008
+
+[memory.swap.current]
+59707392
+
+[memory.stat]
+anon 9945088
+file 127684608
+kernel 7114752
+kernel_stack 81920
+pagetables 5935104
+sec_pagetables 0
+percpu 2640
+sock 0
+vmalloc 24576
+shmem 0
+zswap 0
+zswapped 0
+zswap_incomp 0
+file_mapped 11448320
+file_dirty 0
+file_writeback 0
+swapcached 0
+anon_thp 4194304
+file_thp 0
+shmem_thp 0
+inactive_anon 4542464
+active_anon 5300224
+inactive_file 124661760
+active_file 3022848
+unevictable 0
+slab_reclaimable 775720
+slab_unreclaimable 270576
+slab 1046296
+hugetlb 0
+workingset_refault_anon 317
+workingset_refault_file 269966
+workingset_activate_anon 10
+workingset_activate_file 607
+workingset_restore_anon 10
+workingset_restore_file 608
+workingset_nodereclaim 20633
+pgdemote_kswapd 0
+pgdemote_direct 0
+pgdemote_khugepaged 0
+pgdemote_proactive 0
+pgsteal_kswapd 7252
+pgsteal_direct 2368395
+pgsteal_khugepaged 172
+pgsteal_proactive 0
+pgscan_kswapd 7268
+pgscan_direct 2734904
+pgscan_khugepaged 172
+pgscan_proactive 0
+pgrefill 81786
+pgpromote_success 0
+pgscan 2742344
+pgsteal 2375819
+pswpin 317
+pswpout 14887
+pgfault 139539
+pgmajfault 819
+pgactivate 385960
+pgdeactivate 0
+pglazyfree 0
+pglazyfreed 0
+swpin_zero 0
+swpout_zero 7
+zswpin 0
+zswpout 0
+zswpwb 0
+thp_fault_alloc 0
+thp_collapse_alloc 23
+thp_swpout 21
+thp_swpout_fallback 0
+numa_pages_migrated 0
+numa_pte_updates 0
+numa_hint_faults 0
+
+[memory.events]
+low 0
+high 0
+max 29767
+oom 0
+oom_kill 0
+oom_group_kill 0
+sock_throttled 4
+
+[memory.pressure]
+some avg10=0.00 avg60=0.00 avg300=0.00 total=580415
+full avg10=0.00 avg60=0.00 avg300=0.00 total=568382
+
+[cpu.max]
+200000 100000
+
+[cpu.stat]
+usage_usec 61717327
+user_usec 55851686
+system_usec 5865640
+nice_usec 0
+core_sched.force_idle_usec 0
+nr_periods 889
+nr_throttled 0
+throttled_usec 0
+nr_bursts 0
+burst_usec 0
+
+[cpu.pressure]
+some avg10=0.28 avg60=0.71 avg300=0.65 total=3915473
+full avg10=0.28 avg60=0.69 avg300=0.61 total=3702470
+
+[io.stat]
+253:0 rbytes=1286144 wbytes=60977152 rios=314 wios=4156 dbytes=0 dios=0
+8:0 rbytes=5946531840 wbytes=0 rios=62576 wios=0 dbytes=0 dios=0
+
+[process]
+VmHWM:	 1850120 kB
+VmRSS:	   27588 kB
+RssAnon:	    9468 kB
+RssFile:	   18120 kB
+Threads:	3

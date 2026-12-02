@@ -1,0 +1,176 @@
+{
+  "binary_sha256": "e222316ba5ba1826ff4945fda3897bd43ff50fb0599b7f8200301b87a20fb328",
+  "cases": {
+    "page_continuation_count": "/v1/collections/masters-otb/games?eco_any=B90%2CB91%2CB92&moves=e4%2Cc5%2CNf3&continuation=d6&limit=25&exact_count=true",
+    "page_unbounded_count": "/v1/collections/masters-otb/games?eco_any=B90%2CB91%2CB92&moves=e4%2Cc5%2CNf3&limit=5&exact_count=true",
+    "page_without_count": "/v1/collections/masters-otb/games?eco_any=B90%2CB91%2CB92&moves=e4%2Cc5%2CNf3&limit=5",
+    "summary": "/v1/collections/masters-otb/games/summary?eco_any=B90%2CB91%2CB92&moves=e4%2Cc5%2CNf3",
+    "summary_continuation": "/v1/collections/masters-otb/games/summary?eco_any=B90%2CB91%2CB92&moves=e4%2Cc5%2CNf3&continuation=d6"
+  },
+  "dataset": {
+    "build_timestamp": "2026-12-02T11:54:40Z",
+    "capabilities": {
+      "event_search": true,
+      "event_suggestions": true,
+      "filtered_explorer": true,
+      "game_filter_families": [
+        "player",
+        "side",
+        "matchup",
+        "rating",
+        "date",
+        "result",
+        "event",
+        "site",
+        "eco",
+        "time_control_category",
+        "plies",
+        "position",
+        "continuation"
+      ],
+      "game_metadata": true,
+      "game_retrieval": true,
+      "game_search": true,
+      "game_summary": true,
+      "multi_value_filters": true,
+      "opening_explorer": true,
+      "player_search": true,
+      "player_suggestions": true,
+      "position_search": true,
+      "position_search_coverage": {
+        "max_ply": 40,
+        "mode": "bounded"
+      }
+    },
+    "collection": "masters-otb",
+    "cpi_available": true,
+    "cpi_depth_plies": 40,
+    "cpi_total_positions": 51909604,
+    "dataset_version": "codb-masters-otb-1796212464096109801-a3f6004cd282a81b-search",
+    "format_version": "CGB3/v1",
+    "total_games": 3284429
+  },
+  "observations": [
+    {
+      "body_sha256": "954b61f9e40247bd3fcd592e478c3ebdf0426f3ba1f4e650f6a36c898fc2e792",
+      "case": "page_unbounded_count",
+      "error": null,
+      "latency_us": 188150.18003806472,
+      "status": 200,
+      "total_games": 12357
+    },
+    {
+      "body_sha256": "99e86a0e8cdbf6d323dfb580b8ae2fe45cf6cd5ae6b1e579de04b0d04beef733",
+      "case": "page_continuation_count",
+      "error": null,
+      "latency_us": 99825.48304833472,
+      "status": 200,
+      "total_games": 12285
+    },
+    {
+      "body_sha256": "63976ff757c06d1ae3f2d6f4534b29e090aefaba819b8e5caf07caec8b3072ad",
+      "case": "page_without_count",
+      "error": null,
+      "latency_us": 46211.86503209174,
+      "status": 200,
+      "total_games": null
+    },
+    {
+      "body_sha256": "ea8744041b71420cd33094e188e80c6ef9ebcfbab9d9645b690da099b58ae198",
+      "case": "summary",
+      "error": null,
+      "latency_us": 74472.95798920095,
+      "status": 200,
+      "total_games": 12357
+    },
+    {
+      "body_sha256": "9bf41ba4967368dd719fbece89ff9de323e986ccc53f61c4760c2e9ae5135b10",
+      "case": "summary_continuation",
+      "error": null,
+      "latency_us": 73569.59790922701,
+      "status": 200,
+      "total_games": 12285
+    },
+    {
+      "body_sha256": "954b61f9e40247bd3fcd592e478c3ebdf0426f3ba1f4e650f6a36c898fc2e792",
+      "case": "page_unbounded_count",
+      "error": null,
+      "latency_us": 85279.00208719075,
+      "status": 200,
+      "total_games": 12357
+    },
+    {
+      "body_sha256": "99e86a0e8cdbf6d323dfb580b8ae2fe45cf6cd5ae6b1e579de04b0d04beef733",
+      "case": "page_continuation_count",
+      "error": null,
+      "latency_us": 84969.36201117933,
+      "status": 200,
+      "total_games": 12285
+    },
+    {
+      "body_sha256": "63976ff757c06d1ae3f2d6f4534b29e090aefaba819b8e5caf07caec8b3072ad",
+      "case": "page_without_count",
+      "error": null,
+      "latency_us": 42394.110932946205,
+      "status": 200,
+      "total_games": null
+    },
+    {
+      "body_sha256": "ea8744041b71420cd33094e188e80c6ef9ebcfbab9d9645b690da099b58ae198",
+      "case": "summary",
+      "error": null,
+      "latency_us": 73226.65816172957,
+      "status": 200,
+      "total_games": 12357
+    },
+    {
+      "body_sha256": "9bf41ba4967368dd719fbece89ff9de323e986ccc53f61c4760c2e9ae5135b10",
+      "case": "summary_continuation",
+      "error": null,
+      "latency_us": 73123.25411476195,
+      "status": 200,
+      "total_games": 12285
+    },
+    {
+      "body_sha256": "954b61f9e40247bd3fcd592e478c3ebdf0426f3ba1f4e650f6a36c898fc2e792",
+      "case": "page_unbounded_count",
+      "error": null,
+      "latency_us": 85308.67099761963,
+      "status": 200,
+      "total_games": 12357
+    },
+    {
+      "body_sha256": "99e86a0e8cdbf6d323dfb580b8ae2fe45cf6cd5ae6b1e579de04b0d04beef733",
+      "case": "page_continuation_count",
+      "error": null,
+      "latency_us": 86058.52699838579,
+      "status": 200,
+      "total_games": 12285
+    },
+    {
+      "body_sha256": "63976ff757c06d1ae3f2d6f4534b29e090aefaba819b8e5caf07caec8b3072ad",
+      "case": "page_without_count",
+      "error": null,
+      "latency_us": 41936.95681169629,
+      "status": 200,
+      "total_games": null
+    },
+    {
+      "body_sha256": "ea8744041b71420cd33094e188e80c6ef9ebcfbab9d9645b690da099b58ae198",
+      "case": "summary",
+      "error": null,
+      "latency_us": 73542.41306893528,
+      "status": 200,
+      "total_games": 12357
+    },
+    {
+      "body_sha256": "9bf41ba4967368dd719fbece89ff9de323e986ccc53f61c4760c2e9ae5135b10",
+      "case": "summary_continuation",
+      "error": null,
+      "latency_us": 73050.15181191266,
+      "status": 200,
+      "total_games": 12285
+    }
+  ],
+  "ready_s": 89.58888904494233
+}

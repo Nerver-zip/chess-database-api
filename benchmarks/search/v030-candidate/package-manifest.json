@@ -1,0 +1,64 @@
+{
+  "builder_image": "rust:1.100.0-bookworm@sha256:ade39a710ef85f3506cffcfec3e8a24ba090badef1dff2fb798f71d878833fea",
+  "cli": {
+    "name": "chess-database-v0.3.0-candidate-4a3bd3c5658f-linux-amd64",
+    "platform_requirements": "Linux x86-64 and the Debian Bookworm-compatible dynamic runtime",
+    "sha256": "af4dac2565910ad391675245c9b19a52c351eb7021e324a1f1af813baef58084",
+    "size_bytes": 13221592
+  },
+  "compatibility": {
+    "canonical_datasets": [
+      "dataset-masters-otb-r3",
+      "dataset-elite-online-r1"
+    ],
+    "catalog_schema_version": 1,
+    "http_namespace": "/v1/",
+    "masters_discovery_default": "disabled",
+    "search_companions": [
+      "search-masters-otb-r3-d40-v1",
+      "search-elite-online-r1-d30-v1"
+    ],
+    "search_index_format_version": 1
+  },
+  "distribution": "unofficial_release_candidate",
+  "docker_image": {
+    "archive_format": "gzip-compressed docker image save",
+    "image_id": "sha256:f9790440d41137c40a7f186a5a10ab9809a3275ac7ab72eb467be25ec141a370",
+    "loaded_image": "chess-database-api:v0.3.0-candidate-4a3bd3c5658f",
+    "name": "chess-database-api-v0.3.0-candidate-4a3bd3c5658f-linux-amd64.docker.tar.gz",
+    "platform_requirements": "Linux AMD64 Docker Engine. Compose v2.24.4+ for the named-volume override.",
+    "sha256": "1d6b8d3db9b28d631dc178da8028aa6a5d1e1dacc6e99d9974fbbaa5bbc8f6f9",
+    "size_bytes": 38835582
+  },
+  "license": "MIT OR Apache-2.0",
+  "licenses": [
+    {
+      "name": "LICENSE-MIT",
+      "sha256": "a2b60f2c49aa02e8981590bc1f3ca0aa8a4145e4bde1fcbc2bfc7769c9dce8c9",
+      "size_bytes": 1063
+    },
+    {
+      "name": "LICENSE-APACHE",
+      "sha256": "f4d9b0aad8ff9e650f5890fa3eeb7c1311479cab901f8a9b416a2d9acaf54266",
+      "size_bytes": 10169
+    }
+  ],
+  "platform": "linux/amd64",
+  "release_notes": {
+    "name": "chess-database-api-v0.3.0-candidate-4a3bd3c5658f-linux-amd64-NOTES.md",
+    "sha256": "e35fe5b36da9825d7de567fe2573b766427a47b8bf0d9383f333e6cea5f03612",
+    "size_bytes": 2233
+  },
+  "rust_toolchain": [
+    "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+    "binary: rustc",
+    "commit-hash: 0ef1bc386059596dada8fb65b50425aab2ea637a",
+    "commit-date: 2026-11-09",
+    "host: x86_64-unknown-linux-gnu",
+    "release: 1.100.0",
+    "LLVM version: 23.1.5"
+  ],
+  "schema_version": 1,
+  "software_version": "0.3.0",
+  "source_revision": "4a3bd3c5658fd2bbb17251d58f85b802346c8b10"
+}

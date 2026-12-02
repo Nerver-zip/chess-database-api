@@ -56,6 +56,15 @@ fn make_test_game(id: u64, collection: Collection, moves: Vec<CompactMove>) -> P
 
 /// Helper to build and index a persistent test dataset with CPI.
 fn setup_test_dataset(dir: &Path, collection: Collection, num_games: usize) {
+    setup_test_dataset_with(dir, collection, num_games, |_| {});
+}
+
+fn setup_test_dataset_with(
+    dir: &Path,
+    collection: Collection,
+    num_games: usize,
+    customize: impl Fn(&mut ParsedGame),
+) {
     let config = DatasetWriterConfig {
         collection,
         block_capacity: 4,
@@ -78,7 +87,8 @@ fn setup_test_dataset(dir: &Path, collection: Collection, num_games: usize) {
         } else {
             vec![e2e4, e7e5, g1f3, b8c6, f1c4]
         };
-        let game = make_test_game(i as u64, collection, moves);
+        let mut game = make_test_game(i as u64, collection, moves);
+        customize(&mut game);
         writer.push_game(game).unwrap();
     }
 
@@ -1948,6 +1958,117 @@ fn urlencode(value: &str) -> String {
         .collect()
 }
 
+#[tokio::test]
+async fn eco_selector_has_an_independent_raw_budget_and_preserves_explicit_population() {
+    use chess_database_storage::search::{build_search_index, BuildSearchConfig};
+    use serde_json::Value;
+
+    async fn get(app: &axum::Router, uri: &str, status: StatusCode) -> Value {
+        let response = app
+            .clone()
+            .oneshot(Request::builder().uri(uri).body(Body::empty()).unwrap())
+            .await
+            .unwrap();
+        let actual = response.status();
+        let body: Value = response_json(response).await;
+        assert_eq!(actual, status, "{uri}: {body}");
+        body
+    }
+
+    let tmp = tempdir().unwrap();
+    let dataset = tmp.path().join("elite");
+    setup_test_dataset_with(&dataset, Collection::EliteOnline, 6, |game| {
+        game.metadata.eco = match game.metadata.id {
+            1 | 2 => Some("B20".into()),
+            3 => Some("B99".into()),
+            4 => Some("C00".into()),
+            5 => None,
+            _ => Some("INVALID".into()),
+        };
+    });
+    build_search_index(&dataset, BuildSearchConfig::default()).unwrap();
+    let app = create_router(
+        AppState::new(ServerConfig {
+            elite_dataset: Some(dataset),
+            ..Default::default()
+        })
+        .unwrap(),
+    );
+    let games = "/v1/collections/elite-online/games";
+    let summaries = format!("{games}/summary");
+    let explorer = "/v1/explorer/position/filtered?collection=elite-online&moves=e4";
+    let all_eco = ('A'..='E')
+        .flat_map(|family| (0..100).map(move |number| format!("{family}{number:02}")))
+        .collect::<Vec<_>>()
+        .join("%2C");
+    let sicilian = (20..100)
+        .map(|number| format!("B{number}"))
+        .collect::<Vec<_>>();
+    let family = sicilian.join(",");
+    let page_path = format!("{games}?exact_count=true&sort=date_desc&limit=1&eco_any=");
+    let page = get(&app, &format!("{page_path}{family}"), StatusCode::OK).await;
+    assert_eq!(page["total_games"], 3);
+    let cursor = page["next_cursor"].as_str().unwrap();
+    let reordered = sicilian
+        .iter()
+        .rev()
+        .map(|code| code.to_lowercase())
+        .chain(["B20".to_owned(), "b99".to_owned()])
+        .collect::<Vec<_>>()
+        .join(",");
+    let next = get(
+        &app,
+        &format!("{page_path}{reordered}&cursor={cursor}"),
+        StatusCode::OK,
+    )
+    .await;
+    assert_eq!(next["total_games"], 3);
+    assert_ne!(next["games"][0]["id"], page["games"][0]["id"]);
+
+    for (selector, expected) in [
+        (format!("&eco_any={family}"), 3),
+        (format!("&eco_any={all_eco}"), 4),
+        (String::new(), 6),
+    ] {
+        for uri in [
+            format!("{games}?moves=e4&exact_count=true{selector}"),
+            format!("{summaries}?moves=e4{selector}"),
+            format!("{explorer}{selector}"),
+        ] {
+            assert_eq!(
+                get(&app, &uri, StatusCode::OK).await["total_games"],
+                expected
+            );
+        }
+    }
+
+    let game = &page["games"][0];
+    let version = page["dataset_version"].as_str().unwrap();
+    let white = [game["white_player_id"].as_str().unwrap(); 16].join(",");
+    let black = [game["black_player_id"].as_str().unwrap(); 16].join(",");
+    let non_eco = format!("version={version}&player_ids_any={white}&opponent_ids_any={black}&white_player_ids_any={white}&black_player_ids_any={black}");
+    assert_eq!(
+        get(
+            &app,
+            &format!("{games}?exact_count=true&eco_any={all_eco}&{non_eco}"),
+            StatusCode::OK
+        )
+        .await["total_games"],
+        1
+    );
+    for invalid in [
+        format!("eco_any={all_eco},A00"),
+        format!("eco_any={},Z99", ["A00"; 499].join(",")),
+        format!("eco=B20&eco_any={family}"),
+        format!("eco_any={family}&{non_eco}&result_any=1-0"),
+        format!("eco_any={family}&version={version}&player_ids_any={white},1"),
+        format!("eco_any={family}&site={}", "x".repeat(8192)),
+    ] {
+        let response = get(&app, &format!("{games}?{invalid}"), StatusCode::BAD_REQUEST).await;
+        assert_eq!(response["error"]["code"], "invalid_query");
+    }
+}
+
 #[cfg(unix)]
 #[tokio::test]
 async fn search_rolls_forward_and_back_with_snapshot_bound_cursors() {
@@ -1981,6 +2102,8 @@ async fn search_rolls_forward_and_back_with_snapshot_bound_cursors() {
     let explorer = "/v1/explorer/position?collection=elite-online&moves=e4";
     let unavailable = get(&router, games, StatusCode::SERVICE_UNAVAILABLE).await;
     assert_eq!(unavailable["error"]["code"], "search_unavailable");
+    let summaries = format!("{games}/summary");
+    get(&router, &summaries, StatusCode::SERVICE_UNAVAILABLE).await;
     let legacy_answer = get(&router, explorer, StatusCode::OK).await;
 
     let indexed = build_search_index(
@@ -2003,7 +2126,15 @@ async fn search_rolls_forward_and_back_with_snapshot_bound_cursors() {
 
     state.reload().await.unwrap();
     let caps = get(&router, "/v1/collections", StatusCode::OK).await;
-    assert_eq!(caps["collections"][0]["capabilities"]["game_search"], true);
+    for feature in [
+        "game_search",
+        "multi_value_filters",
+        "player_suggestions",
+        "event_suggestions",
+        "game_summary",
+    ] {
+        assert_eq!(caps["collections"][0]["capabilities"][feature], true);
+    }
     assert_eq!(
         caps["collections"][0]["capabilities"]["position_search_coverage"]["max_ply"],
         40
@@ -2097,6 +2228,177 @@ async fn search_rolls_forward_and_back_with_snapshot_bound_cursors() {
     .await;
     assert_eq!(filtered["total_games"], 6);
     assert_eq!(filtered["white_wins"], 6);
+
+    let plural_query = format!(
+        "{games}?eco_any=C51,c50,C50&result_any=1-0,0-1&time_control_category_any=blitz,classical&moves=e4,e5&continuation=Nf3&exact_count=true&sort=date_desc&limit=2"
+    );
+    let plural = get(&router, &plural_query, StatusCode::OK).await;
+    let scalar = get(
+        &router,
+        &format!("{games}?eco=C50&result=1-0&time_control_category=classical&moves=e4,e5&continuation=Nf3&exact_count=true&sort=date_desc&limit=2"),
+        StatusCode::OK,
+    )
+    .await;
+    // Even IDs win, and IDs divisible by three play 2. d4. Only 2, 4, 8 and 10 match.
+    assert_eq!(plural["total_games"], 4);
+    assert_eq!(plural["games"], scalar["games"]);
+    let token = plural["next_cursor"].as_str().unwrap();
+    let reordered = plural_query
+        .replace("C51,c50,C50", "C50,C51")
+        .replace("1-0,0-1", "0-1,1-0");
+    let more = get(
+        &router,
+        &format!("{reordered}&cursor={token}"),
+        StatusCode::OK,
+    )
+    .await;
+    assert_eq!(more["total_games"], 4);
+    assert_ne!(more["games"][0]["id"], plural["games"][0]["id"]);
+    let filtered_plural = get(
+        &router,
+        "/v1/explorer/position/filtered?collection=elite-online&moves=e4&eco_any=C50,C51&result_any=0-1,1-0",
+        StatusCode::OK,
+    )
+    .await;
+    assert_eq!(filtered_plural, filtered);
+    for invalid in [
+        "eco_any=",
+        "eco_any=C50,",
+        "eco_any=C50,Z99",
+        "eco=C50&eco_any=C50",
+        "result_any=draw",
+        "time_control_category_any=blitz,bulletish",
+        "player_ids_any=1,0",
+        "player_ids_any=1",
+        "opponent_ids_any=1",
+        "player=Alice&player_ids_any=1",
+        "white_id=1&white_player_ids_any=1",
+        "event=Open&event_ids_any=1",
+    ] {
+        let invalid = get(
+            &router,
+            &format!("{games}?{invalid}"),
+            StatusCode::BAD_REQUEST,
+        )
+        .await;
+        assert_eq!(invalid["error"]["code"], "invalid_query");
+    }
+    let repeated_id = vec!["1"; 16].join(",");
+    for invalid in [
+        format!("player_ids_any={repeated_id},1"),
+        format!(
+            "player_ids_any={repeated_id}&opponent_ids_any={repeated_id}&white_player_ids_any={repeated_id}&black_player_ids_any={repeated_id}&event_ids_any=1"
+        ),
+    ] {
+        let invalid = get(&router, &format!("{games}?{invalid}"), StatusCode::BAD_REQUEST).await;
+        assert_eq!(invalid["error"]["code"], "invalid_query");
+    }
+    let selected = &first["games"][0];
+    let white = selected["white_player_id"].as_str().unwrap();
+    let black = selected["black_player_id"].as_str().unwrap();
+    let event = selected["event_id"].as_str().unwrap();
+    let version = first["dataset_version"].as_str().unwrap();
+    let overlap = format!("{games}?player_ids_any={white},{black}&opponent_ids_any={white},{black}&event_ids_any={event},{event}&exact_count=true&version={version}");
+    for (extra, count) in [
+        (String::new(), 1),
+        ("&player_side=white".to_owned(), 1),
+        ("&player_side=black".to_owned(), 1),
+        (
+            format!("&white_player_ids_any={white}&black_player_ids_any={black}"),
+            1,
+        ),
+        (format!("&white_player_ids_any={black}"), 0),
+    ] {
+        let page = get(&router, &format!("{overlap}{extra}"), StatusCode::OK).await;
+        assert_eq!(page["total_games"], count);
+        assert_eq!(page["games"].as_array().unwrap().len(), count);
+    }
+    let limit_values = |id: &str| [id; 16].join(",");
+    let max_request = format!(
+        "{games}?player_ids_any={}&opponent_ids_any={}&white_player_ids_any={}&black_player_ids_any={}&exact_count=true&version={version}",
+        limit_values(white), limit_values(black), limit_values(white), limit_values(black)
+    );
+    assert_eq!(
+        get(&router, &max_request, StatusCode::OK).await["total_games"],
+        1
+    );
+    let stale = get(
+        &router,
+        &format!("{games}?event_ids_any={event}&version=stale"),
+        StatusCode::CONFLICT,
+    )
+    .await;
+    assert_eq!(stale["error"]["code"], "stale_cursor");
+
+    let summary = get(
+        &router,
+        &format!("{summaries}?eco_any=C51,C50,C50&moves=e4,e5&continuation=Nf3"),
+        StatusCode::OK,
+    )
+    .await;
+    assert_eq!(summary["dataset_version"], version);
+    assert_eq!(summary["position_coverage"]["max_ply"], 40);
+    assert_eq!(summary["total_games"], 8);
+    assert_eq!(
+        summary["outcomes"],
+        serde_json::json!({
+            "white_wins": 4, "draws": 4, "black_wins": 0, "unknown": 0, "known": 8,
+        })
+    );
+    assert_eq!(
+        summary["ratings"]["white"],
+        serde_json::json!({
+            "mean": 2700.0, "known_games": 8, "missing_games": 0,
+        })
+    );
+    assert_eq!(
+        summary["eco_distribution"]["top"],
+        serde_json::json!([
+            {"eco": "C50", "games": 8}
+        ])
+    );
+    assert!(summary.get("player_outcomes").is_none());
+    for line in ["e4,e5,Nf3,Nc6,Bc4", "Nf3,Nc6,e4,e5,Bc4"] {
+        let terminal = get(
+            &router,
+            &format!("{summaries}?eco_any=C50,C50,C51&moves={line}"),
+            StatusCode::OK,
+        )
+        .await;
+        assert_eq!(terminal, summary);
+    }
+    let perspective = get(
+        &router,
+        &format!("{summaries}?player_ids_any={white},{white}&version={version}"),
+        StatusCode::OK,
+    )
+    .await;
+    assert_eq!(perspective["total_games"], 1);
+    assert_eq!(perspective["position_coverage"], Value::Null);
+    assert_eq!(perspective["player_outcomes"]["total_games"], 1);
+    let empty = get(
+        &router,
+        &format!("{summaries}?eco_any=A01,A00"),
+        StatusCode::OK,
+    )
+    .await;
+    assert_eq!(empty["total_games"], 0);
+    assert_eq!(empty["ratings"]["black"]["mean"], Value::Null);
+    assert_eq!(empty["eco_distribution"]["top"], serde_json::json!([]));
+    for invalid in [
+        "limit=1",
+        "cursor=a",
+        "sort=default",
+        "exact_count=false",
+        "continuation=e4",
+    ] {
+        get(
+            &router,
+            &format!("{summaries}?{invalid}"),
+            StatusCode::BAD_REQUEST,
+        )
+        .await;
+    }
 
     let players = get(
         &router,

@@ -1,0 +1,9 @@
+{
+  "baseline_revision": "2b8d310b1f26c7b3f75713bcb5c5e83814eb78c0",
+  "candidate_revision": "58aadd5284faec5fe324662d5d1f64985717e8d4",
+  "collection": "Elite R1 D30",
+  "method": "Four alternating pairs per comparison. Each arm ran the same existing workload with --interactive-only --existing-only --interactive-repetitions 800 --pairs 4 --repetitions 20 --workers 2. Client CPU 0 and server CPUs 1,2. The identical-binary comparison uses the refined candidate for both arms.",
+  "before_after_p95_change_pct_range": [-22.57, -14.93],
+  "identical_binary_p95_change_pct_range": [9.81, 26.61],
+  "interpretation": "The before/after repeat met the 10 percent p95 target for every case and returned identical compatibility probes. The identical-binary control exceeded 10 percent in six of seven cases. Median per-case p50 moved by no more than 1.78 percent in either comparison. The observed p95 changes are sensitive to host variability."
+}

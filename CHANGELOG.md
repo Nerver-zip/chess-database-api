@@ -4,6 +4,15 @@ This file records notable changes to Chess Database API. The project adheres to 
 
 ---
 
+## [0.3.0] — Candidate
+
+- Added typed multi-value filters, including up to 500 raw ECO codes for client-owned opening-family selections.
+- Added approximate player and event suggestions and exact result-set summaries, with corresponding collection capability flags.
+- Extended the compact filtered Explorer path to multi-result queries with CPI-compatible outcome statistics.
+- Kept the public API under `/v1/`, with bounded work, deadline and admission errors. Existing canonical datasets and format-1 search companions can be reused without migration or rebuild.
+
+See the [candidate notes](releases/v0.3.0-NOTES.md) for upgrade and rollback.
+
 ## [0.2.0] — 2026-11-26
 
 ### Chess Database API

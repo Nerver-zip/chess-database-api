@@ -1,0 +1,1129 @@
+{
+  "dataset": {
+    "build_timestamp": "2026-12-02T11:22:08Z",
+    "capabilities": {
+      "event_search": true,
+      "event_suggestions": true,
+      "filtered_explorer": true,
+      "game_filter_families": [
+        "player",
+        "side",
+        "matchup",
+        "rating",
+        "date",
+        "result",
+        "event",
+        "site",
+        "eco",
+        "time_control_category",
+        "plies",
+        "position",
+        "continuation"
+      ],
+      "game_metadata": true,
+      "game_retrieval": true,
+      "game_search": true,
+      "game_summary": true,
+      "multi_value_filters": true,
+      "opening_explorer": true,
+      "player_search": true,
+      "player_suggestions": true,
+      "position_search": true,
+      "position_search_coverage": {
+        "max_ply": 30,
+        "mode": "bounded"
+      }
+    },
+    "collection": "elite-online",
+    "cpi_available": true,
+    "cpi_depth_plies": 30,
+    "cpi_total_positions": 6136307,
+    "dataset_version": "codb-elite-online-1796210523276810637-7df8bd8ff1aad688-search",
+    "format_version": "CGB3/v1",
+    "total_games": 429150
+  },
+  "enhancements_mixed": {
+    "cases": {
+      "game_details": {
+        "max_us": 54653.34,
+        "min_us": 324.55,
+        "p50_us": 2019.73,
+        "p95_us": 4597.25,
+        "p99_us": 54653.34,
+        "statuses": {
+          "200": 40
+        }
+      },
+      "legacy_opening": {
+        "max_us": 53481.31,
+        "min_us": 195.92,
+        "p50_us": 1235.18,
+        "p95_us": 10231.35,
+        "p99_us": 52933.17,
+        "statuses": {
+          "200": 200
+        }
+      },
+      "legacy_pgn": {
+        "max_us": 52699.1,
+        "min_us": 211.46,
+        "p50_us": 1305.99,
+        "p95_us": 8648.78,
+        "p99_us": 52094.93,
+        "statuses": {
+          "200": 200
+        }
+      },
+      "legacy_start": {
+        "max_us": 54883.43,
+        "min_us": 205.37,
+        "p50_us": 1538.14,
+        "p95_us": 6128.35,
+        "p99_us": 52639.16,
+        "statuses": {
+          "200": 200
+        }
+      },
+      "player_prefix": {
+        "max_us": 7804.11,
+        "min_us": 389.29,
+        "p50_us": 2052.52,
+        "p95_us": 4678.35,
+        "p99_us": 7804.11,
+        "statuses": {
+          "200": 40
+        }
+      },
+      "position_common": {
+        "max_us": 54474.12,
+        "min_us": 683.88,
+        "p50_us": 3860.96,
+        "p95_us": 53266.33,
+        "p99_us": 54474.12,
+        "statuses": {
+          "200": 40
+        }
+      },
+      "suggestion_player_typo": {
+        "max_us": 283172.92,
+        "min_us": 7806.97,
+        "p50_us": 101180.5,
+        "p95_us": 274453.4,
+        "p99_us": 283172.92,
+        "statuses": {
+          "200": 40
+        }
+      },
+      "summary_broad": {
+        "max_us": 1996080.16,
+        "min_us": 595857.8,
+        "p50_us": 1297673.63,
+        "p95_us": 1996080.16,
+        "p99_us": 1996080.16,
+        "statuses": {
+          "200": 12,
+          "408": 1,
+          "429": 27
+        }
+      },
+      "summary_selective": {
+        "max_us": 89838.24,
+        "min_us": 852.54,
+        "p50_us": 5633.97,
+        "p95_us": 89838.24,
+        "p99_us": 89838.24,
+        "statuses": {
+          "200": 14,
+          "429": 26
+        }
+      }
+    },
+    "requests": 840,
+    "requests_per_second": 46.12445529614319,
+    "seconds": 18.211597179993987
+  },
+  "enhancements_serial": {
+    "cases": {
+      "multi_broad_categories": {
+        "max_us": 362662.15,
+        "min_us": 22750.87,
+        "p50_us": 114390.81,
+        "p95_us": 362662.15,
+        "p99_us": 362662.15,
+        "statuses": {
+          "200": 20
+        }
+      },
+      "multi_eco_continuation": {
+        "max_us": 211476.68,
+        "min_us": 28932.0,
+        "p50_us": 179360.63,
+        "p95_us": 211476.68,
+        "p99_us": 211476.68,
+        "statuses": {
+          "200": 20
+        }
+      },
+      "multi_eco_decisive": {
+        "max_us": 93807.03,
+        "min_us": 12245.21,
+        "p50_us": 62914.95,
+        "p95_us": 93807.03,
+        "p99_us": 93807.03,
+        "statuses": {
+          "200": 20
+        }
+      },
+      "multi_eco_explorer": {
+        "max_us": 106111.49,
+        "min_us": 16873.0,
+        "p50_us": 93633.27,
+        "p95_us": 106111.49,
+        "p99_us": 106111.49,
+        "statuses": {
+          "200": 20
+        }
+      },
+      "multi_player_matchup": {
+        "max_us": 8992.45,
+        "min_us": 770.84,
+        "p50_us": 2923.73,
+        "p95_us": 8992.45,
+        "p99_us": 8992.45,
+        "statuses": {
+          "200": 20
+        }
+      },
+      "suggestion_event_short": {
+        "max_us": 56927.34,
+        "min_us": 1566.51,
+        "p50_us": 5635.97,
+        "p95_us": 56927.34,
+        "p99_us": 56927.34,
+        "statuses": {
+          "200": 20
+        }
+      },
+      "suggestion_event_typo": {
+        "max_us": 7190.73,
+        "min_us": 977.4,
+        "p50_us": 2692.08,
+        "p95_us": 7190.73,
+        "p99_us": 7190.73,
+        "statuses": {
+          "200": 20
+        }
+      },
+      "suggestion_player_short": {
+        "max_us": 57304.78,
+        "min_us": 974.01,
+        "p50_us": 2893.34,
+        "p95_us": 57304.78,
+        "p99_us": 57304.78,
+        "statuses": {
+          "200": 20
+        }
+      },
+      "suggestion_player_typo": {
+        "max_us": 87988.47,
+        "min_us": 7774.88,
+        "p50_us": 28206.35,
+        "p95_us": 87988.47,
+        "p99_us": 87988.47,
+        "statuses": {
+          "200": 20
+        }
+      },
+      "summary_bounded_start": {
+        "max_us": 0.0,
+        "min_us": 0.0,
+        "p50_us": 0.0,
+        "p95_us": 0.0,
+        "p99_us": 0.0,
+        "statuses": {
+          "408": 1,
+          "422": 19
+        }
+      },
+      "summary_broad": {
+        "max_us": 1673493.14,
+        "min_us": 613427.23,
+        "p50_us": 1218233.4,
+        "p95_us": 1673493.14,
+        "p99_us": 1673493.14,
+        "statuses": {
+          "200": 20
+        }
+      },
+      "summary_eco_continuation": {
+        "max_us": 196036.99,
+        "min_us": 25631.52,
+        "p50_us": 75536.21,
+        "p95_us": 196036.99,
+        "p99_us": 196036.99,
+        "statuses": {
+          "200": 20
+        }
+      },
+      "summary_selective": {
+        "max_us": 57797.74,
+        "min_us": 1259.44,
+        "p50_us": 3770.1,
+        "p95_us": 57797.74,
+        "p99_us": 57797.74,
+        "statuses": {
+          "200": 20
+        }
+      }
+    },
+    "requests": 260,
+    "requests_per_second": 4.080578683922638,
+    "seconds": 63.71645301789977
+  },
+  "interactive_repeat": {
+    "cases": {
+      "event_exact": {
+        "max_us": 112826.09,
+        "min_us": 296.02,
+        "p50_us": 1593.93,
+        "p95_us": 41479.74,
+        "p99_us": 53541.55,
+        "statuses": {
+          "200": 200
+        }
+      },
+      "game_details": {
+        "max_us": 52495.18,
+        "min_us": 303.14,
+        "p50_us": 1484.74,
+        "p95_us": 5877.69,
+        "p99_us": 45390.81,
+        "statuses": {
+          "200": 200
+        }
+      },
+      "metadata_broad": {
+        "max_us": 53124.68,
+        "min_us": 595.3,
+        "p50_us": 2602.37,
+        "p95_us": 24251.01,
+        "p99_us": 50250.17,
+        "statuses": {
+          "200": 200
+        }
+      },
+      "metadata_exact_player": {
+        "max_us": 54917.72,
+        "min_us": 767.4,
+        "p50_us": 2667.52,
+        "p95_us": 12497.71,
+        "p99_us": 50525.04,
+        "statuses": {
+          "200": 200
+        }
+      },
+      "metadata_second_page": {
+        "max_us": 53087.39,
+        "min_us": 605.57,
+        "p50_us": 2581.88,
+        "p95_us": 8021.65,
+        "p99_us": 51395.54,
+        "statuses": {
+          "200": 200
+        }
+      },
+      "player_prefix": {
+        "max_us": 52451.79,
+        "min_us": 376.0,
+        "p50_us": 1727.24,
+        "p95_us": 13131.49,
+        "p99_us": 51212.52,
+        "statuses": {
+          "200": 200
+        }
+      },
+      "position_common": {
+        "max_us": 46369.7,
+        "min_us": 641.58,
+        "p50_us": 2426.23,
+        "p95_us": 6998.17,
+        "p99_us": 46065.66,
+        "statuses": {
+          "200": 200
+        }
+      }
+    },
+    "requests": 1400,
+    "requests_per_second": 241.17750760514872,
+    "seconds": 5.804853088920936
+  },
+  "legacy": {
+    "cases": {
+      "legacy_opening": {
+        "max_us": 48169.34,
+        "min_us": 200.69,
+        "p50_us": 1531.08,
+        "p95_us": 7150.12,
+        "p99_us": 35378.07,
+        "statuses": {
+          "200": 600
+        }
+      },
+      "legacy_pgn": {
+        "max_us": 52019.74,
+        "min_us": 231.68,
+        "p50_us": 1883.06,
+        "p95_us": 9022.83,
+        "p99_us": 47474.59,
+        "statuses": {
+          "200": 600
+        }
+      },
+      "legacy_start": {
+        "max_us": 52832.74,
+        "min_us": 207.38,
+        "p50_us": 1119.15,
+        "p95_us": 6270.05,
+        "p99_us": 44546.43,
+        "statuses": {
+          "200": 600
+        }
+      }
+    },
+    "requests": 1800,
+    "requests_per_second": 673.6198011949851,
+    "seconds": 2.6721304759848863
+  },
+  "mixed": {
+    "cases": {
+      "event_exact": {
+        "max_us": 51964.77,
+        "min_us": 342.88,
+        "p50_us": 2657.72,
+        "p95_us": 42711.86,
+        "p99_us": 51964.77,
+        "statuses": {
+          "200": 40
+        }
+      },
+      "event_prefix": {
+        "max_us": 50628.96,
+        "min_us": 1136.25,
+        "p50_us": 6377.57,
+        "p95_us": 28613.3,
+        "p99_us": 50628.96,
+        "statuses": {
+          "200": 40
+        }
+      },
+      "filtered_broad": {
+        "max_us": 332858.25,
+        "min_us": 26131.36,
+        "p50_us": 184591.05,
+        "p95_us": 329200.23,
+        "p99_us": 332858.25,
+        "statuses": {
+          "200": 30,
+          "429": 10
+        }
+      },
+      "filtered_combination": {
+        "max_us": 74250.55,
+        "min_us": 1852.77,
+        "p50_us": 11548.86,
+        "p95_us": 74228.51,
+        "p99_us": 74250.55,
+        "statuses": {
+          "200": 39,
+          "429": 1
+        }
+      },
+      "filtered_common": {
+        "max_us": 109058.06,
+        "min_us": 5394.88,
+        "p50_us": 44460.01,
+        "p95_us": 108875.99,
+        "p99_us": 109058.06,
+        "statuses": {
+          "200": 34,
+          "429": 6
+        }
+      },
+      "filtered_no_match": {
+        "max_us": 78896.12,
+        "min_us": 459.33,
+        "p50_us": 9574.78,
+        "p95_us": 68217.16,
+        "p99_us": 78896.12,
+        "statuses": {
+          "200": 35,
+          "429": 5
+        }
+      },
+      "filtered_rare": {
+        "max_us": 51958.41,
+        "min_us": 364.99,
+        "p50_us": 3110.29,
+        "p95_us": 45864.57,
+        "p99_us": 51958.41,
+        "statuses": {
+          "200": 40
+        }
+      },
+      "filtered_selective": {
+        "max_us": 101002.9,
+        "min_us": 3000.7,
+        "p50_us": 20273.25,
+        "p95_us": 100984.47,
+        "p99_us": 101002.9,
+        "statuses": {
+          "200": 33,
+          "429": 7
+        }
+      },
+      "game_details": {
+        "max_us": 52102.96,
+        "min_us": 373.33,
+        "p50_us": 2900.81,
+        "p95_us": 50165.42,
+        "p99_us": 52102.96,
+        "statuses": {
+          "200": 40
+        }
+      },
+      "legacy_opening": {
+        "max_us": 53459.69,
+        "min_us": 208.71,
+        "p50_us": 1813.95,
+        "p95_us": 5061.05,
+        "p99_us": 50301.71,
+        "statuses": {
+          "200": 200
+        }
+      },
+      "legacy_pgn": {
+        "max_us": 52467.23,
+        "min_us": 244.73,
+        "p50_us": 2138.5,
+        "p95_us": 37638.37,
+        "p99_us": 52150.78,
+        "statuses": {
+          "200": 200
+        }
+      },
+      "legacy_start": {
+        "max_us": 53630.2,
+        "min_us": 210.35,
+        "p50_us": 2117.77,
+        "p95_us": 8137.77,
+        "p99_us": 52354.79,
+        "statuses": {
+          "200": 200
+        }
+      },
+      "metadata_broad": {
+        "max_us": 13108.78,
+        "min_us": 620.26,
+        "p50_us": 3412.07,
+        "p95_us": 11229.32,
+        "p99_us": 13108.78,
+        "statuses": {
+          "200": 40
+        }
+      },
+      "metadata_combined": {
+        "max_us": 59911.07,
+        "min_us": 2000.84,
+        "p50_us": 7629.16,
+        "p95_us": 59446.75,
+        "p99_us": 59911.07,
+        "statuses": {
+          "200": 40
+        }
+      },
+      "metadata_event": {
+        "max_us": 0.0,
+        "min_us": 0.0,
+        "p50_us": 0.0,
+        "p95_us": 0.0,
+        "p99_us": 0.0,
+        "statuses": {
+          "408": 40
+        }
+      },
+      "metadata_exact_player": {
+        "max_us": 54367.16,
+        "min_us": 1176.2,
+        "p50_us": 5052.6,
+        "p95_us": 53960.7,
+        "p99_us": 54367.16,
+        "statuses": {
+          "200": 40
+        }
+      },
+      "metadata_matchup": {
+        "max_us": 58116.33,
+        "min_us": 1285.74,
+        "p50_us": 9631.85,
+        "p95_us": 56855.98,
+        "p99_us": 58116.33,
+        "statuses": {
+          "200": 40
+        }
+      },
+      "metadata_other_player": {
+        "max_us": 60202.18,
+        "min_us": 1779.17,
+        "p50_us": 7123.17,
+        "p95_us": 59368.18,
+        "p99_us": 60202.18,
+        "statuses": {
+          "200": 40
+        }
+      },
+      "metadata_ratings": {
+        "max_us": 56943.42,
+        "min_us": 1078.98,
+        "p50_us": 4826.32,
+        "p95_us": 54218.48,
+        "p99_us": 56943.42,
+        "statuses": {
+          "200": 40
+        }
+      },
+      "metadata_second_page": {
+        "max_us": 52667.53,
+        "min_us": 1239.25,
+        "p50_us": 4263.82,
+        "p95_us": 46986.2,
+        "p99_us": 52667.53,
+        "statuses": {
+          "200": 40
+        }
+      },
+      "metadata_years": {
+        "max_us": 55071.12,
+        "min_us": 798.4,
+        "p50_us": 4325.72,
+        "p95_us": 53267.94,
+        "p99_us": 55071.12,
+        "statuses": {
+          "200": 40
+        }
+      },
+      "player_exact": {
+        "max_us": 53670.98,
+        "min_us": 367.07,
+        "p50_us": 3463.08,
+        "p95_us": 50472.82,
+        "p99_us": 53670.98,
+        "statuses": {
+          "200": 40
+        }
+      },
+      "player_prefix": {
+        "max_us": 29967.22,
+        "min_us": 416.12,
+        "p50_us": 3122.38,
+        "p95_us": 16287.04,
+        "p99_us": 29967.22,
+        "statuses": {
+          "200": 40
+        }
+      },
+      "position_and_player": {
+        "max_us": 64086.31,
+        "min_us": 1315.95,
+        "p50_us": 10105.23,
+        "p95_us": 60039.23,
+        "p99_us": 64086.31,
+        "statuses": {
+          "200": 40
+        }
+      },
+      "position_and_rating": {
+        "max_us": 73501.07,
+        "min_us": 2559.47,
+        "p50_us": 20679.29,
+        "p95_us": 68740.68,
+        "p99_us": 73501.07,
+        "statuses": {
+          "200": 40
+        }
+      },
+      "position_common": {
+        "max_us": 60397.15,
+        "min_us": 944.69,
+        "p50_us": 4753.28,
+        "p95_us": 55528.88,
+        "p99_us": 60397.15,
+        "statuses": {
+          "200": 40
+        }
+      },
+      "position_continuation": {
+        "max_us": 52737.06,
+        "min_us": 1451.06,
+        "p50_us": 5620.54,
+        "p95_us": 52391.72,
+        "p99_us": 52737.06,
+        "statuses": {
+          "200": 40
+        }
+      },
+      "position_deep": {
+        "max_us": 49021.71,
+        "min_us": 291.79,
+        "p50_us": 2836.46,
+        "p95_us": 46444.84,
+        "p99_us": 49021.71,
+        "statuses": {
+          "200": 40
+        }
+      },
+      "position_medium": {
+        "max_us": 56612.0,
+        "min_us": 924.29,
+        "p50_us": 4398.49,
+        "p95_us": 49757.73,
+        "p99_us": 56612.0,
+        "statuses": {
+          "200": 40
+        }
+      },
+      "position_missing": {
+        "max_us": 55455.34,
+        "min_us": 226.23,
+        "p50_us": 2352.97,
+        "p95_us": 52939.24,
+        "p99_us": 55455.34,
+        "statuses": {
+          "200": 40
+        }
+      },
+      "position_start": {
+        "max_us": 50678.61,
+        "min_us": 900.15,
+        "p50_us": 4825.93,
+        "p95_us": 10412.7,
+        "p99_us": 50678.61,
+        "statuses": {
+          "200": 40
+        }
+      },
+      "position_transposition_a": {
+        "max_us": 55554.13,
+        "min_us": 815.59,
+        "p50_us": 5552.35,
+        "p95_us": 52376.2,
+        "p99_us": 55554.13,
+        "statuses": {
+          "200": 40
+        }
+      },
+      "position_transposition_b": {
+        "max_us": 62141.25,
+        "min_us": 1331.63,
+        "p50_us": 4490.9,
+        "p95_us": 61563.93,
+        "p99_us": 62141.25,
+        "statuses": {
+          "200": 40
+        }
+      }
+    },
+    "requests": 1800,
+    "requests_per_second": 34.20883750088297,
+    "seconds": 52.61798212095164
+  },
+  "regression_probes": {
+    "event_exact": "6c18eeda09b992b7425bdfb41521d43b09363a94b05e38d168ed4c3cceaea9f1",
+    "game_details": "e8e7884c68ce9f30e6712de8d33e36ef074282d8edcd5f9988e001a0bc66d280",
+    "legacy_opening": "2d7630eb1ceccdd939a85a15ff4f478d8e288ed6c24c23e4c45f681486ae3d4f",
+    "legacy_pgn": "6f9255ac18391a4ded62bfbfb06bc050763938aba433589ace163ed3a09094bf",
+    "metadata_exact_player": "c29f459cc733156b5d97911990ca98299b305160ccddc4cfe1bbb2619ae87a9c",
+    "player_prefix": "0f17261e73e75bc5e8f6e70c3f1fd021edc9b4b2ee1ebb7bed28bd220a7622ec",
+    "position_common": "a1c72faafacaf28b8774727c2774d7487498e4ff5ca89188b1e9b1a41a9f90aa"
+  },
+  "search": {
+    "cases": {
+      "event_exact": {
+        "max_us": 4225.29,
+        "min_us": 344.39,
+        "p50_us": 1618.98,
+        "p95_us": 4225.29,
+        "p99_us": 4225.29,
+        "statuses": {
+          "200": 20
+        }
+      },
+      "event_prefix": {
+        "max_us": 56163.83,
+        "min_us": 1133.91,
+        "p50_us": 4736.48,
+        "p95_us": 56163.83,
+        "p99_us": 56163.83,
+        "statuses": {
+          "200": 20
+        }
+      },
+      "filtered_broad": {
+        "max_us": 311075.34,
+        "min_us": 24963.09,
+        "p50_us": 150201.61,
+        "p95_us": 311075.34,
+        "p99_us": 311075.34,
+        "statuses": {
+          "200": 20
+        }
+      },
+      "filtered_combination": {
+        "max_us": 53396.56,
+        "min_us": 2064.32,
+        "p50_us": 7884.79,
+        "p95_us": 53396.56,
+        "p99_us": 53396.56,
+        "statuses": {
+          "200": 20
+        }
+      },
+      "filtered_common": {
+        "max_us": 74961.32,
+        "min_us": 6053.85,
+        "p50_us": 22437.26,
+        "p95_us": 74961.32,
+        "p99_us": 74961.32,
+        "statuses": {
+          "200": 20
+        }
+      },
+      "filtered_no_match": {
+        "max_us": 51735.28,
+        "min_us": 464.27,
+        "p50_us": 1994.05,
+        "p95_us": 51735.28,
+        "p99_us": 51735.28,
+        "statuses": {
+          "200": 20
+        }
+      },
+      "filtered_rare": {
+        "max_us": 5897.25,
+        "min_us": 354.79,
+        "p50_us": 2412.23,
+        "p95_us": 5897.25,
+        "p99_us": 5897.25,
+        "statuses": {
+          "200": 20
+        }
+      },
+      "filtered_selective": {
+        "max_us": 60854.11,
+        "min_us": 2803.92,
+        "p50_us": 10837.59,
+        "p95_us": 60854.11,
+        "p99_us": 60854.11,
+        "statuses": {
+          "200": 20
+        }
+      },
+      "game_details": {
+        "max_us": 52333.31,
+        "min_us": 469.27,
+        "p50_us": 2337.1,
+        "p95_us": 52333.31,
+        "p99_us": 52333.31,
+        "statuses": {
+          "200": 20
+        }
+      },
+      "metadata_broad": {
+        "max_us": 10481.32,
+        "min_us": 1666.29,
+        "p50_us": 3455.57,
+        "p95_us": 10481.32,
+        "p99_us": 10481.32,
+        "statuses": {
+          "200": 20
+        }
+      },
+      "metadata_combined": {
+        "max_us": 50397.94,
+        "min_us": 1343.55,
+        "p50_us": 9016.69,
+        "p95_us": 50397.94,
+        "p99_us": 50397.94,
+        "statuses": {
+          "200": 20
+        }
+      },
+      "metadata_event": {
+        "max_us": 1241555.36,
+        "min_us": 1241555.36,
+        "p50_us": 1241555.36,
+        "p95_us": 1241555.36,
+        "p99_us": 1241555.36,
+        "statuses": {
+          "200": 1,
+          "408": 19
+        }
+      },
+      "metadata_exact_player": {
+        "max_us": 55591.67,
+        "min_us": 1356.57,
+        "p50_us": 5098.21,
+        "p95_us": 55591.67,
+        "p99_us": 55591.67,
+        "statuses": {
+          "200": 20
+        }
+      },
+      "metadata_matchup": {
+        "max_us": 47703.14,
+        "min_us": 1824.2,
+        "p50_us": 7512.17,
+        "p95_us": 47703.14,
+        "p99_us": 47703.14,
+        "statuses": {
+          "200": 20
+        }
+      },
+      "metadata_other_player": {
+        "max_us": 59379.48,
+        "min_us": 1205.27,
+        "p50_us": 5513.88,
+        "p95_us": 59379.48,
+        "p99_us": 59379.48,
+        "statuses": {
+          "200": 20
+        }
+      },
+      "metadata_ratings": {
+        "max_us": 53826.72,
+        "min_us": 1000.39,
+        "p50_us": 4735.44,
+        "p95_us": 53826.72,
+        "p99_us": 53826.72,
+        "statuses": {
+          "200": 20
+        }
+      },
+      "metadata_second_page": {
+        "max_us": 9946.78,
+        "min_us": 1436.95,
+        "p50_us": 3992.86,
+        "p95_us": 9946.78,
+        "p99_us": 9946.78,
+        "statuses": {
+          "200": 20
+        }
+      },
+      "metadata_years": {
+        "max_us": 45662.17,
+        "min_us": 880.52,
+        "p50_us": 3877.7,
+        "p95_us": 45662.17,
+        "p99_us": 45662.17,
+        "statuses": {
+          "200": 20
+        }
+      },
+      "player_exact": {
+        "max_us": 4014.52,
+        "min_us": 392.35,
+        "p50_us": 1195.22,
+        "p95_us": 4014.52,
+        "p99_us": 4014.52,
+        "statuses": {
+          "200": 20
+        }
+      },
+      "player_prefix": {
+        "max_us": 53505.79,
+        "min_us": 509.0,
+        "p50_us": 2750.33,
+        "p95_us": 53505.79,
+        "p99_us": 53505.79,
+        "statuses": {
+          "200": 20
+        }
+      },
+      "position_and_player": {
+        "max_us": 55378.26,
+        "min_us": 1437.9,
+        "p50_us": 6760.25,
+        "p95_us": 55378.26,
+        "p99_us": 55378.26,
+        "statuses": {
+          "200": 20
+        }
+      },
+      "position_and_rating": {
+        "max_us": 68002.76,
+        "min_us": 2858.31,
+        "p50_us": 15727.58,
+        "p95_us": 68002.76,
+        "p99_us": 68002.76,
+        "statuses": {
+          "200": 20
+        }
+      },
+      "position_common": {
+        "max_us": 52682.82,
+        "min_us": 772.78,
+        "p50_us": 3103.4,
+        "p95_us": 52682.82,
+        "p99_us": 52682.82,
+        "statuses": {
+          "200": 20
+        }
+      },
+      "position_continuation": {
+        "max_us": 6025.74,
+        "min_us": 847.01,
+        "p50_us": 3317.35,
+        "p95_us": 6025.74,
+        "p99_us": 6025.74,
+        "statuses": {
+          "200": 20
+        }
+      },
+      "position_deep": {
+        "max_us": 9520.54,
+        "min_us": 340.84,
+        "p50_us": 1647.11,
+        "p95_us": 9520.54,
+        "p99_us": 9520.54,
+        "statuses": {
+          "200": 20
+        }
+      },
+      "position_medium": {
+        "max_us": 58100.02,
+        "min_us": 944.58,
+        "p50_us": 4417.8,
+        "p95_us": 58100.02,
+        "p99_us": 58100.02,
+        "statuses": {
+          "200": 20
+        }
+      },
+      "position_missing": {
+        "max_us": 7521.64,
+        "min_us": 263.52,
+        "p50_us": 1640.52,
+        "p95_us": 7521.64,
+        "p99_us": 7521.64,
+        "statuses": {
+          "200": 20
+        }
+      },
+      "position_start": {
+        "max_us": 47276.4,
+        "min_us": 903.04,
+        "p50_us": 5175.2,
+        "p95_us": 47276.4,
+        "p99_us": 47276.4,
+        "statuses": {
+          "200": 20
+        }
+      },
+      "position_transposition_a": {
+        "max_us": 55433.83,
+        "min_us": 918.91,
+        "p50_us": 3149.74,
+        "p95_us": 55433.83,
+        "p99_us": 55433.83,
+        "statuses": {
+          "200": 20
+        }
+      },
+      "position_transposition_b": {
+        "max_us": 43277.73,
+        "min_us": 667.43,
+        "p50_us": 4005.76,
+        "p95_us": 43277.73,
+        "p99_us": 43277.73,
+        "statuses": {
+          "200": 20
+        }
+      }
+    },
+    "requests": 600,
+    "requests_per_second": 12.620632912772987,
+    "seconds": 47.541197350947186
+  },
+  "server": {
+    "affinity": [
+      1,
+      2
+    ],
+    "binary_sha256": "523e5c6396159baf227bad497ca327451e157f1710d5dd43e59230457cc6e3b7",
+    "sampled_peak_rss_kib": 325044,
+    "startup_rss_kib": 301988,
+    "startup_seconds": 33.67316615302116,
+    "workload_seconds": 193.71615467686206
+  },
+  "suggestion_quality": {
+    "suggestion_event_typo": {
+      "candidate_truncated": false,
+      "expected_id": "1",
+      "rank": 1,
+      "result_count": 1
+    },
+    "suggestion_player_typo": {
+      "candidate_truncated": true,
+      "expected_id": "14444",
+      "rank": 1,
+      "result_count": 1
+    }
+  },
+  "workload": {
+    "event_exact": "/v1/collections/elite-online/events?name=Rated+Blitz+game",
+    "event_prefix": "/v1/collections/elite-online/events?prefix=Rate",
+    "filtered_broad": "/v1/explorer/position/filtered?collection=elite-online&fen=rnbqkbnr%2Fpppppppp%2F8%2F8%2F8%2F8%2FPPPPPPPP%2FRNBQKBNR+w+KQkq+-+0+1&min_both_ratings=2200",
+    "filtered_combination": "/v1/explorer/position/filtered?collection=elite-online&fen=rnbqkbnr%2Fpppppppp%2F8%2F8%2F8%2F8%2FPPPPPPPP%2FRNBQKBNR+w+KQkq+-+0+1&player=skopje123&from_year=1990&min_both_ratings=2200",
+    "filtered_common": "/v1/explorer/position/filtered?collection=elite-online&moves=e4%2Cc5&min_both_ratings=2400",
+    "filtered_no_match": "/v1/explorer/position/filtered?collection=elite-online&moves=d4%2CNf6&player=benchmark+unknown+player",
+    "filtered_rare": "/v1/explorer/position/filtered?collection=elite-online&moves=e4%2Ce5%2CNf3%2CNc6%2CBb5%2Ca6%2CBa4%2CNf6%2CO-O%2CBe7%2CRe1%2Cb5%2CBb3%2Cd6%2Cc3%2CO-O%2Ch3%2CNb8%2Cd4%2CNbd7&min_plies=0",
+    "filtered_selective": "/v1/explorer/position/filtered?collection=elite-online&fen=rnbqkbnr%2Fpppppppp%2F8%2F8%2F8%2F8%2FPPPPPPPP%2FRNBQKBNR+w+KQkq+-+0+1&player=skopje123",
+    "game_details": "/v1/collections/elite-online/games/13183733732487493000/metadata",
+    "legacy_opening": "/v1/explorer/position?collection=elite-online&moves=e4%2Cc5%2CNf3",
+    "legacy_pgn": "/v1/collections/elite-online/games/13183733732487493000",
+    "legacy_start": "/v1/explorer/position?collection=elite-online&fen=rnbqkbnr%2Fpppppppp%2F8%2F8%2F8%2F8%2FPPPPPPPP%2FRNBQKBNR+w+KQkq+-+0+1",
+    "metadata_broad": "/v1/collections/elite-online/games?sort=date_desc&limit=25",
+    "metadata_combined": "/v1/collections/elite-online/games?player=skopje123&min_both_ratings=2200&from_year=1990&sort=game_length",
+    "metadata_event": "/v1/collections/elite-online/games?event=Rated+Blitz+game&sort=date_desc",
+    "metadata_exact_player": "/v1/collections/elite-online/games?player=skopje123",
+    "metadata_matchup": "/v1/collections/elite-online/games?player=skopje123&opponent=NIGHTGUEST",
+    "metadata_other_player": "/v1/collections/elite-online/games?player=Elda64",
+    "metadata_ratings": "/v1/collections/elite-online/games?min_both_ratings=2400&sort=average_rating",
+    "metadata_second_page": "/v1/collections/elite-online/games?sort=date_desc&limit=25&cursor=AVxpOX8hBQyefeewlyYDnhcLiUNLV1t7g_vi5Dc5VSgEAAAAAAEzxlsABoxF",
+    "metadata_years": "/v1/collections/elite-online/games?from_year=2000&through_year=2015&sort=date_desc",
+    "multi_broad_categories": "/v1/collections/elite-online/games?time_control_category_any=blitz%2Crapid%2Cclassical%2Cunknown&limit=25&exact_count=true",
+    "multi_eco_continuation": "/v1/collections/elite-online/games?eco_any=B90%2CB91%2CB92&moves=e4%2Cc5%2CNf3&continuation=d6&limit=25&exact_count=true",
+    "multi_eco_decisive": "/v1/collections/elite-online/games?eco_any=B90%2CB91%2CB92&result_any=1-0%2C0-1&limit=25&exact_count=true",
+    "multi_eco_explorer": "/v1/explorer/position/filtered?collection=elite-online&eco_any=B90%2CB91%2CB92&moves=e4%2Cc5%2CNf3",
+    "multi_player_matchup": "/v1/collections/elite-online/games?player_ids_any=14444%2C7749%2C11327%2C4654&opponent_ids_any=11327&version=codb-elite-online-1796210523276810637-7df8bd8ff1aad688-search&exact_count=true",
+    "player_exact": "/v1/collections/elite-online/players?name=skopje123",
+    "player_prefix": "/v1/collections/elite-online/players?prefix=skop",
+    "position_and_player": "/v1/collections/elite-online/games?fen=rnbqkbnr%2Fpppppppp%2F8%2F8%2F8%2F8%2FPPPPPPPP%2FRNBQKBNR+w+KQkq+-+0+1&player=skopje123",
+    "position_and_rating": "/v1/collections/elite-online/games?moves=e4%2Cc5&min_both_ratings=2400",
+    "position_common": "/v1/collections/elite-online/games?moves=e4%2Cc5%2CNf3",
+    "position_continuation": "/v1/collections/elite-online/games?fen=rnbqkbnr%2Fpppppppp%2F8%2F8%2F8%2F8%2FPPPPPPPP%2FRNBQKBNR+w+KQkq+-+0+1&continuation=Nf3",
+    "position_deep": "/v1/collections/elite-online/games?moves=e4%2Ce5%2CNf3%2CNc6%2CBb5%2Ca6%2CBa4%2CNf6%2CO-O%2CBe7%2CRe1%2Cb5%2CBb3%2Cd6%2Cc3%2CO-O%2Ch3%2CNb8%2Cd4%2CNbd7%2Cc4%2Cc6%2CNc3%2CBb7%2Ca3%2CQc7%2Ccxb5%2Caxb5%2CBe3%2CRfe8",
+    "position_medium": "/v1/collections/elite-online/games?moves=e4%2Ce5%2CNf3%2CNc6%2CBb5%2Ca6%2CBa4%2CNf6",
+    "position_missing": "/v1/collections/elite-online/games?fen=4k3%2F8%2F8%2F8%2F8%2F8%2F8%2F4K3+w+-+-+0+1",
+    "position_start": "/v1/collections/elite-online/games?fen=rnbqkbnr%2Fpppppppp%2F8%2F8%2F8%2F8%2FPPPPPPPP%2FRNBQKBNR+w+KQkq+-+0+1",
+    "position_transposition_a": "/v1/collections/elite-online/games?moves=Nf3%2CNf6%2Cg3%2Cg6",
+    "position_transposition_b": "/v1/collections/elite-online/games?moves=g3%2Cg6%2CNf3%2CNf6",
+    "suggestion_event_short": "/v1/collections/elite-online/events?mode=approximate&query=Ra",
+    "suggestion_event_typo": "/v1/collections/elite-online/events?mode=approximate&query=aRted+Blitz+game&year=2015",
+    "suggestion_player_short": "/v1/collections/elite-online/players?mode=approximate&query=sk",
+    "suggestion_player_typo": "/v1/collections/elite-online/players?mode=approximate&query=ksopje123",
+    "summary_bounded_start": "/v1/collections/elite-online/games/summary?fen=rnbqkbnr%2Fpppppppp%2F8%2F8%2F8%2F8%2FPPPPPPPP%2FRNBQKBNR+w+KQkq+-+0+1",
+    "summary_broad": "/v1/collections/elite-online/games/summary",
+    "summary_eco_continuation": "/v1/collections/elite-online/games/summary?eco_any=B90%2CB91%2CB92&moves=e4%2Cc5%2CNf3&continuation=d6",
+    "summary_selective": "/v1/collections/elite-online/games/summary?player_id=14444&version=codb-elite-online-1796210523276810637-7df8bd8ff1aad688-search"
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "original_revision": "e97e9145a147e50dab6c258cd9a2badd85fecc6d",
+  "refined_revision": "58aadd5284faec5fe324662d5d1f64985717e8d4",
+  "toolchain": "Rust 1.100.1",
+  "published_catalogs": ["Elite R1 D30", "Masters R3 D40"],
+  "method": "Start one server at a time on CPU 1,2. Use a client on CPU 0 and the same ready response, paths, HTTP keep-alive client and percentile function in scripts/bench_search_api.py. After five warmup iterations, issue each saved case 60 times with one worker. Both binaries use the same 2000 ms search deadline, two search workers and explicit Masters discovery opt-in.",
+  "observed_scoped_name_seek_counts": {
+    "elite_online_refined_zero_seek_requests": 66,
+    "masters_otb_refined_zero_seek_requests": 66,
+    "masters_otb_index_probe_site_ids": 13,
+    "masters_otb_expected_event_id": "67895"
+  },
+  "interpretation": "The Masters scoped typo request retained the intended event at rank one. Focused p95 was 10.91 ms before and 0.59 ms after the scope refinement. The earlier mixed feature suite had measured 139.61 ms. Both warm profile runs and the initial paired reports are retained to preserve the distinct workloads."
+}

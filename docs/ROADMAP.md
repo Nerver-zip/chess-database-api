@@ -15,18 +15,15 @@ status: current
 | Elite Online R1 | PR #10 merged. R1 published from seven selected Lichess archive periods. | [Dataset releases](DATASET_RELEASES.md) and [release verification](../benchmarks/elite-online/REBUILD_VERIFICATION_R1.json) |
 | Chess Database API and optional search enrichment | [Merged PR #11](https://github.com/Nerver-zip/chess-database-api/pull/11) | [Search API](SEARCH_API.md), [naming migration](NAMING_MIGRATION.md), and [production search evidence](research/search-index-experiments.md) |
 | v0.2.0 and D40/D30 search companions | Published from reviewed revision `7caff431` | [Software release](https://github.com/Nerver-zip/chess-database-api/releases/tag/v0.2.0), [Masters companion](https://github.com/Nerver-zip/chess-database-api/releases/tag/search-masters-otb-r3-d40-v1), [Elite companion](https://github.com/Nerver-zip/chess-database-api/releases/tag/search-elite-online-r1-d30-v1) |
+| v0.3.0 search and discovery enhancements | [PR #27](https://github.com/Nerver-zip/chess-database-api/pull/27) implements #17, #18, #19 and #16. Integration validation is pending. | [Search API and consumer handoff](SEARCH_API.md#11-evalis-integration) |
 
 PR #11 retains the CPI, CGB3 and stable game contracts. It adds game, player and event discovery, positional search, exact filtered Explorer statistics, and immutable search companions. Masters search exposure remains an operator opt-in under the [current deployment policy](LICENSING.md#6-current-policy-for-the-masters-otb-dataset-and-public-deployment).
 
 ## Prioritized future work
 
-The following order reflects the current Evalis integration priorities, not a commitment to implement every proposal immediately. See each issue for its bounded scope and acceptance criteria.
+Evalis integration and end-to-end validation are the next priority after candidate verification. Keep the database candidate available for integration against the published snapshots.
 
-1. **[ #17 — Bounded multi-value OR filters ](https://github.com/Nerver-zip/chess-database-api/issues/17)** — improve game and position research without client-side unions.
-2. **[ #18 — Typo-tolerant player/event discovery ](https://github.com/Nerver-zip/chess-database-api/issues/18)** — improve discovery using existing catalogs.
-3. **[ #19 — Essential result-set summaries ](https://github.com/Nerver-zip/chess-database-api/issues/19)** — add bounded, on-demand aggregates using the existing search predicate.
-4. **[ #16 — Client-owned opening-family filters ](https://github.com/Nerver-zip/chess-database-api/issues/16)** — document/use multi-ECO and position search; opening taxonomy stays in consumers such as Evalis.
-5. **[ #26 — Bounded contemporary Elite Online release evaluation ](https://github.com/Nerver-zip/chess-database-api/issues/26)** — consider one replacement release within an explicit storage/build budget, reusing the current pipeline.
+- [#26 — Bounded contemporary Elite Online release evaluation](https://github.com/Nerver-zip/chess-database-api/issues/26) remains a separate corpus proposal.
 
 ### Deferred proposals
 

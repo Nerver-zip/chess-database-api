@@ -1,0 +1,47 @@
+{
+  "elite-online": {
+    "canonical_fingerprint": "431595228cdcfed941c5d3542ba38c417014c0a2e76f333b912c149cf7d2fcac",
+    "catalog_size_bytes": 332054528,
+    "companion_release": "search-elite-online-r1-d30-v1",
+    "compared": {
+      "games.idx": "83125009540b3887c3b1ebd75e2435207aeb0e6a8e1e797a0b2d7d7eec309558",
+      "positions.cpi": "fbdb3cea1ebe5041aeedf276198a6530605c1d8a1c0218be56182941705e4986",
+      "search/metadata.sqlite": "09ed87118635ce2b87863d27b0c541a84951c8bb8b9724812f54c10628480ece",
+      "search/positions.postings": "0fd48685b2d0e6293d8f567955c977b8302e49e2323acd0304085790812f0c4a",
+      "shards/shard_0000.cgb3": "5ecd991fc9b8df1798d05e3969f0b9e826da7bd8be4efb7f442a981b1daf3cbd"
+    },
+    "coverage": {
+      "max_ply": 30,
+      "mode": "bounded"
+    },
+    "dataset_release": "dataset-elite-online-r1",
+    "pinned_artifact_digest_checks": 5,
+    "snapshot": "codb-elite-online-1796210523276810637-7df8bd8ff1aad688-search"
+  },
+  "masters-otb": {
+    "canonical_fingerprint": "7e451a13737bad29a3d9ccab2eb30458a2be169468f827d0bc473181523b77e0",
+    "catalog_size_bytes": 3534753792,
+    "companion_release": "search-masters-otb-r3-d40-v1",
+    "compared": {
+      "games.idx": "297ecf32313e3d239d154a085d22ea5cec63fede54660a5912c22b6aab1d185c",
+      "positions.cpi": "284898e18f4a4aba0b56d383e8b1a163790a85e1081749f0ff9204fdab5a971c",
+      "search/metadata.sqlite": "2f41accb653eaea1672456094d93f81e6b34b62eadb288856da426a910d8a03d",
+      "search/positions.postings": "41a9d5531b4f478b72a421631ba4dee89b705a54f02afb2b8575ef809e2ade28",
+      "shards/shard_0000.cgb3": "2523525f459b77ba9fcbcbedeb5cb396fbf84d4f9bfde0d38d14838a96d5bc47",
+      "shards/shard_0001.cgb3": "2b67de818cfc186a3c7d607da0b280f03bf47991e36a2877a37485d56cf01375",
+      "shards/shard_0002.cgb3": "57b932b708408ee6a74e466faa3bd48d61f28240d60c300bb5a2e59148d0dedd",
+      "shards/shard_0003.cgb3": "e2c0ae3719db5a7845196fd3b3fe45721993b3301f08b683ef518891cdf9d2a4",
+      "shards/shard_0004.cgb3": "b1000e174ecb65b018041d950cbae4692ab5328781dcd69ebd6e2603e8eaa8a2",
+      "shards/shard_0005.cgb3": "e20be5dd42e6e0d11c67592c53c2f9b1a4a2e7f378d084a1f85de8e450bd008f",
+      "shards/shard_0006.cgb3": "3792844c757b9816f95b65d454205c05e22784de95ff0ab1334861f5cd6b9b01",
+      "source-attribution.jsonl": "7d11330a704746306d53afcb39bcc74ccf95c7a11cf55346374dd05188b45cbc"
+    },
+    "coverage": {
+      "max_ply": 40,
+      "mode": "bounded"
+    },
+    "dataset_release": "dataset-masters-otb-r3",
+    "pinned_artifact_digest_checks": 12,
+    "snapshot": "codb-masters-otb-1796212464096109801-a3f6004cd282a81b-search"
+  }
+}

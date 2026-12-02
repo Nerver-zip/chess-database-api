@@ -1,0 +1,328 @@
+{
+  "cases": [
+    {
+      "candidate_truncated": true,
+      "case": "insertion",
+      "first_us": 77473,
+      "identity": "149714",
+      "kind": "players",
+      "name": "Vachier Lagrave, M",
+      "query": "Vaczhier Lagrave, M",
+      "rank": 1,
+      "returned": [
+        "149714"
+      ],
+      "same_name_alternatives": 0,
+      "scope": {},
+      "stratum": "unambiguous",
+      "supplemental": true,
+      "warm_us": [
+        8986,
+        8401,
+        8305,
+        8426,
+        8469
+      ]
+    },
+    {
+      "candidate_truncated": true,
+      "case": "deletion",
+      "first_us": 12699,
+      "identity": "148513",
+      "kind": "players",
+      "name": "Tregubov, Pavel",
+      "query": "Treubov, Pavel",
+      "rank": 2,
+      "returned": [
+        "148511",
+        "148513",
+        "148514",
+        "148515",
+        "148516",
+        "148517",
+        "148518",
+        "44490",
+        "148519",
+        "148520"
+      ],
+      "same_name_alternatives": 0,
+      "scope": {},
+      "stratum": "unambiguous",
+      "supplemental": true,
+      "warm_us": [
+        8210,
+        8580,
+        8532,
+        9362,
+        8263
+      ]
+    },
+    {
+      "candidate_truncated": true,
+      "case": "substitution",
+      "first_us": 17385,
+      "identity": "97455",
+      "kind": "players",
+      "name": "Gulko, Boris F",
+      "query": "Gulko, Boris z",
+      "rank": 2,
+      "returned": [
+        "97450",
+        "97455",
+        "20727",
+        "97454",
+        "97456"
+      ],
+      "same_name_alternatives": 0,
+      "scope": {},
+      "stratum": "unambiguous",
+      "supplemental": true,
+      "warm_us": [
+        8426,
+        7811,
+        7787,
+        8141,
+        7789
+      ]
+    },
+    {
+      "candidate_truncated": true,
+      "case": "transpose",
+      "first_us": 11259,
+      "identity": "143390",
+      "kind": "players",
+      "name": "Speelman, Jonathan S",
+      "query": "Speelman, Jonatahn S",
+      "rank": 2,
+      "returned": [
+        "143385",
+        "143390"
+      ],
+      "same_name_alternatives": 0,
+      "scope": {},
+      "stratum": "unambiguous",
+      "supplemental": true,
+      "warm_us": [
+        8459,
+        8011,
+        8143,
+        8222,
+        8421
+      ]
+    },
+    {
+      "candidate_truncated": true,
+      "case": "first_character",
+      "first_us": 8643,
+      "identity": "33512",
+      "kind": "players",
+      "name": "Praggnanandhaa R",
+      "query": "zraggnanandhaa R",
+      "rank": 1,
+      "returned": [
+        "33512"
+      ],
+      "same_name_alternatives": 0,
+      "scope": {},
+      "stratum": "unambiguous",
+      "supplemental": true,
+      "warm_us": [
+        7869,
+        7673,
+        8025,
+        7999,
+        7797
+      ]
+    },
+    {
+      "candidate_truncated": true,
+      "case": "final_character",
+      "first_us": 14735,
+      "identity": "43608",
+      "kind": "players",
+      "name": "McShane, Luke J",
+      "query": "McShane, Luke z",
+      "rank": 1,
+      "returned": [
+        "43608",
+        "118760"
+      ],
+      "same_name_alternatives": 0,
+      "scope": {},
+      "stratum": "unambiguous",
+      "supplemental": true,
+      "warm_us": [
+        8054,
+        7731,
+        7875,
+        7658,
+        7781
+      ]
+    },
+    {
+      "candidate_truncated": true,
+      "case": "insertion",
+      "first_us": 12544,
+      "identity": "112054",
+      "kind": "players",
+      "name": "Larsen, Bent",
+      "query": "Larszen, Bent",
+      "rank": 1,
+      "returned": [
+        "112054"
+      ],
+      "same_name_alternatives": 0,
+      "scope": {},
+      "stratum": "unambiguous",
+      "supplemental": true,
+      "warm_us": [
+        7541,
+        7383,
+        8084,
+        7680,
+        7769
+      ]
+    },
+    {
+      "candidate_truncated": true,
+      "case": "deletion",
+      "first_us": 10408,
+      "identity": "8971",
+      "kind": "players",
+      "name": "Grigoryan, Karen H",
+      "query": "Grigoran, Karen H",
+      "rank": 2,
+      "returned": [
+        "96704",
+        "8971",
+        "96752"
+      ],
+      "same_name_alternatives": 0,
+      "scope": {},
+      "stratum": "unambiguous",
+      "supplemental": true,
+      "warm_us": [
+        8494,
+        8276,
+        8311,
+        7868,
+        8134
+      ]
+    },
+    {
+      "candidate_truncated": true,
+      "case": "substitution",
+      "first_us": 8546,
+      "identity": "3615",
+      "kind": "players",
+      "name": "Mareco, Sandro",
+      "query": "Mareco, Sandzo",
+      "rank": 1,
+      "returned": [
+        "3615"
+      ],
+      "same_name_alternatives": 0,
+      "scope": {},
+      "stratum": "unambiguous",
+      "supplemental": true,
+      "warm_us": [
+        7845,
+        7663,
+        7843,
+        7723,
+        7564
+      ]
+    },
+    {
+      "candidate_truncated": true,
+      "case": "transpose",
+      "first_us": 7899,
+      "identity": "146752",
+      "kind": "players",
+      "name": "Ter Sahakyan, S",
+      "query": "Ter Sahaykan, S",
+      "rank": null,
+      "returned": [],
+      "same_name_alternatives": 0,
+      "scope": {},
+      "stratum": "unambiguous",
+      "supplemental": true,
+      "warm_us": [
+        7996,
+        7923,
+        8041,
+        7854,
+        7919
+      ]
+    },
+    {
+      "candidate_truncated": true,
+      "case": "first_character",
+      "first_us": 9037,
+      "identity": "149375",
+      "kind": "players",
+      "name": "Ulibin, Mikhail",
+      "query": "zlibin, Mikhail",
+      "rank": 2,
+      "returned": [
+        "149373",
+        "149375",
+        "149376"
+      ],
+      "same_name_alternatives": 0,
+      "scope": {},
+      "stratum": "unambiguous",
+      "supplemental": true,
+      "warm_us": [
+        8108,
+        7896,
+        7999,
+        8688,
+        7914
+      ]
+    },
+    {
+      "candidate_truncated": true,
+      "case": "final_character",
+      "first_us": 11536,
+      "identity": "20749",
+      "kind": "players",
+      "name": "Browne, Walter S",
+      "query": "Browne, Walter z",
+      "rank": 1,
+      "returned": [
+        "20749",
+        "80465"
+      ],
+      "same_name_alternatives": 0,
+      "scope": {},
+      "stratum": "unambiguous",
+      "supplemental": true,
+      "warm_us": [
+        8416,
+        8345,
+        7980,
+        8109,
+        7973
+      ]
+    }
+  ],
+  "collection": "masters-otb",
+  "groups": {
+    "players/unambiguous": {
+      "cases": 12,
+      "missing": 1,
+      "p50_us": 7999,
+      "p95_us": 8580,
+      "p99_us": 9362,
+      "top_1": 6,
+      "top_10": 11,
+      "top_5": 11,
+      "truncated": 12
+    }
+  },
+  "minimum_unambiguous": 14,
+  "seed": 306022,
+  "snapshot": "codb-masters-otb-1796212464096109801-a3f6004cd282a81b-search",
+  "warm_repetitions": 5
+}

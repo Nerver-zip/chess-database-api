@@ -1,0 +1,1099 @@
+{
+  "cases": [
+    {
+      "candidate_truncated": true,
+      "case": "insertion",
+      "first_us": 15952,
+      "identity": "14783",
+      "kind": "players",
+      "name": "Spinaltap",
+      "query": "Spinzaltap",
+      "rank": 1,
+      "returned": [
+        "14783"
+      ],
+      "same_name_alternatives": 0,
+      "scope": {},
+      "stratum": "unambiguous",
+      "warm_us": [
+        7076,
+        8211,
+        6384,
+        6166,
+        6137
+      ]
+    },
+    {
+      "candidate_truncated": true,
+      "case": "deletion",
+      "first_us": 8205,
+      "identity": "11519",
+      "kind": "players",
+      "name": "Nosrati1354",
+      "query": "Norati1354",
+      "rank": 1,
+      "returned": [
+        "11519"
+      ],
+      "same_name_alternatives": 0,
+      "scope": {},
+      "stratum": "unambiguous",
+      "warm_us": [
+        6972,
+        6687,
+        6649,
+        7582,
+        6835
+      ]
+    },
+    {
+      "candidate_truncated": false,
+      "case": "substitution",
+      "first_us": 2784,
+      "identity": "11767",
+      "kind": "players",
+      "name": "open20",
+      "query": "opez20",
+      "rank": 1,
+      "returned": [
+        "11767"
+      ],
+      "same_name_alternatives": 0,
+      "scope": {},
+      "stratum": "unambiguous",
+      "warm_us": [
+        2642,
+        2582,
+        2578,
+        2604,
+        2671
+      ]
+    },
+    {
+      "candidate_truncated": false,
+      "case": "transpose",
+      "first_us": 3349,
+      "identity": "3509",
+      "kind": "players",
+      "name": "crptone",
+      "query": "crpotne",
+      "rank": 1,
+      "returned": [
+        "3509"
+      ],
+      "same_name_alternatives": 0,
+      "scope": {},
+      "stratum": "unambiguous",
+      "warm_us": [
+        2620,
+        2811,
+        3289,
+        2462,
+        2402
+      ]
+    },
+    {
+      "candidate_truncated": false,
+      "case": "first_character",
+      "first_us": 2485,
+      "identity": "15873",
+      "kind": "players",
+      "name": "Tomek_ol",
+      "query": "zomek_ol",
+      "rank": 1,
+      "returned": [
+        "15873"
+      ],
+      "same_name_alternatives": 0,
+      "scope": {},
+      "stratum": "unambiguous",
+      "warm_us": [
+        2499,
+        2493,
+        2464,
+        2486,
+        2447
+      ]
+    },
+    {
+      "candidate_truncated": true,
+      "case": "final_character",
+      "first_us": 6850,
+      "identity": "2696",
+      "kind": "players",
+      "name": "CaptainPlanet",
+      "query": "CaptainPlanez",
+      "rank": 1,
+      "returned": [
+        "2696"
+      ],
+      "same_name_alternatives": 0,
+      "scope": {},
+      "stratum": "unambiguous",
+      "warm_us": [
+        6290,
+        6249,
+        6178,
+        6159,
+        6149
+      ]
+    },
+    {
+      "candidate_truncated": true,
+      "case": "insertion",
+      "first_us": 6856,
+      "identity": "10306",
+      "kind": "players",
+      "name": "Metalhead-666",
+      "query": "Metazlhead-666",
+      "rank": 1,
+      "returned": [
+        "10306"
+      ],
+      "same_name_alternatives": 0,
+      "scope": {},
+      "stratum": "unambiguous",
+      "warm_us": [
+        6311,
+        6208,
+        6162,
+        6114,
+        6166
+      ]
+    },
+    {
+      "candidate_truncated": false,
+      "case": "deletion",
+      "first_us": 3097,
+      "identity": "3037",
+      "kind": "players",
+      "name": "Chessiah",
+      "query": "hessiah",
+      "rank": 1,
+      "returned": [
+        "3037"
+      ],
+      "same_name_alternatives": 0,
+      "scope": {},
+      "stratum": "unambiguous",
+      "warm_us": [
+        4287,
+        2945,
+        2963,
+        2939,
+        2868
+      ]
+    },
+    {
+      "candidate_truncated": true,
+      "case": "substitution",
+      "first_us": 5989,
+      "identity": "14968",
+      "kind": "players",
+      "name": "StoofBuzze",
+      "query": "StoofBuxze",
+      "rank": 1,
+      "returned": [
+        "14968"
+      ],
+      "same_name_alternatives": 0,
+      "scope": {},
+      "stratum": "unambiguous",
+      "warm_us": [
+        6143,
+        7120,
+        6391,
+        6155,
+        6346
+      ]
+    },
+    {
+      "candidate_truncated": true,
+      "case": "transpose",
+      "first_us": 7102,
+      "identity": "6546",
+      "kind": "players",
+      "name": "HannHagen",
+      "query": "aHnnHagen",
+      "rank": 1,
+      "returned": [
+        "6546"
+      ],
+      "same_name_alternatives": 0,
+      "scope": {},
+      "stratum": "unambiguous",
+      "warm_us": [
+        6253,
+        6358,
+        6127,
+        6066,
+        5929
+      ]
+    },
+    {
+      "candidate_truncated": false,
+      "case": "first_character",
+      "first_us": 3394,
+      "identity": "5531",
+      "kind": "players",
+      "name": "foytik",
+      "query": "zoytik",
+      "rank": 1,
+      "returned": [
+        "5531"
+      ],
+      "same_name_alternatives": 0,
+      "scope": {},
+      "stratum": "unambiguous",
+      "warm_us": [
+        2548,
+        2402,
+        3645,
+        2581,
+        2424
+      ]
+    },
+    {
+      "candidate_truncated": false,
+      "case": "final_character",
+      "first_us": 3703,
+      "identity": "6021",
+      "kind": "players",
+      "name": "girafik",
+      "query": "girafiz",
+      "rank": 1,
+      "returned": [
+        "6021"
+      ],
+      "same_name_alternatives": 0,
+      "scope": {},
+      "stratum": "unambiguous",
+      "warm_us": [
+        2999,
+        3040,
+        2872,
+        2909,
+        2865
+      ]
+    },
+    {
+      "candidate_truncated": false,
+      "case": "insertion",
+      "first_us": 4235,
+      "identity": "499",
+      "kind": "players",
+      "name": "AleksHH",
+      "query": "AleksHzH",
+      "rank": 1,
+      "returned": [
+        "499"
+      ],
+      "same_name_alternatives": 0,
+      "scope": {},
+      "stratum": "unambiguous",
+      "warm_us": [
+        4859,
+        3698,
+        3626,
+        3636,
+        3606
+      ]
+    },
+    {
+      "candidate_truncated": false,
+      "case": "deletion",
+      "first_us": 3783,
+      "identity": "772",
+      "kind": "players",
+      "name": "Amaoko",
+      "query": "Amaok",
+      "rank": 1,
+      "returned": [
+        "772"
+      ],
+      "same_name_alternatives": 0,
+      "scope": {},
+      "stratum": "unambiguous",
+      "warm_us": [
+        3465,
+        3459,
+        3418,
+        4116,
+        3459
+      ]
+    },
+    {
+      "candidate_truncated": false,
+      "case": "substitution",
+      "first_us": 2418,
+      "identity": "11014",
+      "kind": "players",
+      "name": "mxmlxv",
+      "query": "mzmlxv",
+      "rank": 1,
+      "returned": [
+        "11014"
+      ],
+      "same_name_alternatives": 0,
+      "scope": {},
+      "stratum": "unambiguous",
+      "warm_us": [
+        2404,
+        2410,
+        2372,
+        2350,
+        2359
+      ]
+    },
+    {
+      "candidate_truncated": true,
+      "case": "transpose",
+      "first_us": 6154,
+      "identity": "10793",
+      "kind": "players",
+      "name": "mosheianina",
+      "query": "mosheiainna",
+      "rank": 1,
+      "returned": [
+        "10793"
+      ],
+      "same_name_alternatives": 0,
+      "scope": {},
+      "stratum": "unambiguous",
+      "warm_us": [
+        6114,
+        6764,
+        6294,
+        6683,
+        6300
+      ]
+    },
+    {
+      "candidate_truncated": false,
+      "case": "first_character",
+      "first_us": 2722,
+      "identity": "8542",
+      "kind": "players",
+      "name": "KM2200",
+      "query": "zM2200",
+      "rank": 1,
+      "returned": [
+        "8542"
+      ],
+      "same_name_alternatives": 0,
+      "scope": {},
+      "stratum": "unambiguous",
+      "warm_us": [
+        2063,
+        2055,
+        2034,
+        2191,
+        2239
+      ]
+    },
+    {
+      "candidate_truncated": false,
+      "case": "final_character",
+      "first_us": 2744,
+      "identity": "11410",
+      "kind": "players",
+      "name": "Niper13",
+      "query": "Niper1z",
+      "rank": 1,
+      "returned": [
+        "11410"
+      ],
+      "same_name_alternatives": 0,
+      "scope": {},
+      "stratum": "unambiguous",
+      "warm_us": [
+        2655,
+        2676,
+        2704,
+        2699,
+        2663
+      ]
+    },
+    {
+      "candidate_truncated": true,
+      "case": "manual",
+      "first_us": 6921,
+      "identity": "1064",
+      "kind": "players",
+      "name": "AntoineBriet",
+      "query": "ＡntoineBriet",
+      "rank": 1,
+      "returned": [
+        "1064"
+      ],
+      "same_name_alternatives": 0,
+      "scope": {},
+      "stratum": "unambiguous",
+      "warm_us": [
+        6336,
+        6271,
+        6151,
+        6012,
+        6010
+      ]
+    },
+    {
+      "candidate_truncated": true,
+      "case": "manual",
+      "first_us": 6077,
+      "identity": "15873",
+      "kind": "players",
+      "name": "Tomek_ol",
+      "query": "Tomek_ollo",
+      "rank": 1,
+      "returned": [
+        "15873"
+      ],
+      "same_name_alternatives": 0,
+      "scope": {},
+      "stratum": "unambiguous",
+      "warm_us": [
+        6506,
+        6545,
+        6165,
+        6109,
+        6105
+      ]
+    },
+    {
+      "candidate_truncated": false,
+      "case": "manual",
+      "first_us": 3069,
+      "identity": "3818",
+      "kind": "players",
+      "name": "Davigator",
+      "query": "avigator",
+      "rank": 1,
+      "returned": [
+        "3818"
+      ],
+      "same_name_alternatives": 0,
+      "scope": {},
+      "stratum": "unambiguous",
+      "warm_us": [
+        3033,
+        3277,
+        3173,
+        3077,
+        3045
+      ]
+    },
+    {
+      "candidate_truncated": true,
+      "case": "negative_control",
+      "first_us": 6405,
+      "kind": "players",
+      "query": "qzvxjkbpfgwmtuhncyd",
+      "rank": null,
+      "returned": [],
+      "stratum": "no_match",
+      "warm_us": [
+        6542,
+        6440,
+        6591,
+        6567,
+        6525
+      ]
+    },
+    {
+      "candidate_truncated": false,
+      "case": "negative_control",
+      "first_us": 1441,
+      "kind": "players",
+      "query": "🜨🜩🜪🜫🜬🜭",
+      "rank": null,
+      "returned": [],
+      "stratum": "no_match",
+      "warm_us": [
+        1415,
+        1410,
+        1425,
+        1411,
+        1490
+      ]
+    },
+    {
+      "candidate_truncated": true,
+      "case": "insertion",
+      "first_us": 13825,
+      "identity": "936",
+      "kind": "events",
+      "name": "Rated Blitz tournament https://lichess.org/tournament/HJdOkdvW",
+      "query": "Rated Blitz tournament https://lichess.org/tournament/HzJdOkdvW",
+      "rank": 1,
+      "returned": [
+        "936"
+      ],
+      "same_name_alternatives": 0,
+      "scope": {},
+      "stratum": "unambiguous",
+      "warm_us": [
+        8217,
+        8083,
+        8010,
+        8378,
+        8138
+      ]
+    },
+    {
+      "candidate_truncated": false,
+      "case": "deletion",
+      "first_us": 4154,
+      "identity": "3280",
+      "kind": "events",
+      "name": "Rated Blitz tournament https://lichess.org/tournament/zwIUIfIz",
+      "query": "Rated Blitz tournament https://lchess.org/tournament/zwIUIfIz",
+      "rank": 1,
+      "returned": [
+        "3280"
+      ],
+      "same_name_alternatives": 0,
+      "scope": {},
+      "stratum": "unambiguous",
+      "warm_us": [
+        3598,
+        3402,
+        3351,
+        3351,
+        3362
+      ]
+    },
+    {
+      "candidate_truncated": false,
+      "case": "substitution",
+      "first_us": 4854,
+      "identity": "1204",
+      "kind": "events",
+      "name": "Rated Blitz tournament https://lichess.org/tournament/Lx9YqVgf",
+      "query": "Rated Blitz tournamenz https://lichess.org/tournament/Lx9YqVgf",
+      "rank": 1,
+      "returned": [
+        "1204"
+      ],
+      "same_name_alternatives": 0,
+      "scope": {},
+      "stratum": "unambiguous",
+      "warm_us": [
+        4452,
+        3798,
+        3499,
+        3698,
+        4635
+      ]
+    },
+    {
+      "candidate_truncated": false,
+      "case": "transpose",
+      "first_us": 4066,
+      "identity": "3021",
+      "kind": "events",
+      "name": "Rated Blitz tournament https://lichess.org/tournament/ugb3C7Ue",
+      "query": "Rtaed Blitz tournament https://lichess.org/tournament/ugb3C7Ue",
+      "rank": 1,
+      "returned": [
+        "3021"
+      ],
+      "same_name_alternatives": 0,
+      "scope": {},
+      "stratum": "unambiguous",
+      "warm_us": [
+        3888,
+        3986,
+        3740,
+        4627,
+        4387
+      ]
+    },
+    {
+      "candidate_truncated": false,
+      "case": "first_character",
+      "first_us": 4740,
+      "identity": "1981",
+      "kind": "events",
+      "name": "Rated Blitz tournament https://lichess.org/tournament/aS69Lnql",
+      "query": "zated Blitz tournament https://lichess.org/tournament/aS69Lnql",
+      "rank": 1,
+      "returned": [
+        "1981"
+      ],
+      "same_name_alternatives": 0,
+      "scope": {},
+      "stratum": "unambiguous",
+      "warm_us": [
+        4905,
+        4738,
+        5033,
+        4001,
+        3690
+      ]
+    },
+    {
+      "candidate_truncated": true,
+      "case": "final_character",
+      "first_us": 8275,
+      "identity": "3121",
+      "kind": "events",
+      "name": "Rated Blitz tournament https://lichess.org/tournament/winter15",
+      "query": "Rated Blitz tournament https://lichess.org/tournament/winter1z",
+      "rank": 1,
+      "returned": [
+        "3121"
+      ],
+      "same_name_alternatives": 0,
+      "scope": {},
+      "stratum": "unambiguous",
+      "warm_us": [
+        8414,
+        8401,
+        8712,
+        8496,
+        8260
+      ]
+    },
+    {
+      "candidate_truncated": false,
+      "case": "insertion",
+      "first_us": 1978,
+      "identity": "3290",
+      "kind": "events",
+      "name": "Rated Classical tournament https://lichess.org/tournament/0JNA08qn",
+      "query": "Rated zClassical tournament https://lichess.org/tournament/0JNA08qn",
+      "rank": 1,
+      "returned": [
+        "3290"
+      ],
+      "same_name_alternatives": 0,
+      "scope": {},
+      "stratum": "unambiguous",
+      "warm_us": [
+        1899,
+        2082,
+        2100,
+        3378,
+        2655
+      ]
+    },
+    {
+      "candidate_truncated": false,
+      "case": "deletion",
+      "first_us": 3915,
+      "identity": "532",
+      "kind": "events",
+      "name": "Rated Blitz tournament https://lichess.org/tournament/9nqWkAWk",
+      "query": "ated Blitz tournament https://lichess.org/tournament/9nqWkAWk",
+      "rank": 1,
+      "returned": [
+        "532"
+      ],
+      "same_name_alternatives": 0,
+      "scope": {},
+      "stratum": "unambiguous",
+      "warm_us": [
+        3539,
+        3404,
+        3230,
+        3176,
+        3188
+      ]
+    },
+    {
+      "candidate_truncated": false,
+      "case": "substitution",
+      "first_us": 3880,
+      "identity": "2519",
+      "kind": "events",
+      "name": "Rated Blitz tournament https://lichess.org/tournament/kOTBvJq7",
+      "query": "Rated Blitz tournazent https://lichess.org/tournament/kOTBvJq7",
+      "rank": 1,
+      "returned": [
+        "2519"
+      ],
+      "same_name_alternatives": 0,
+      "scope": {},
+      "stratum": "unambiguous",
+      "warm_us": [
+        3400,
+        3687,
+        3552,
+        3916,
+        3490
+      ]
+    },
+    {
+      "candidate_truncated": true,
+      "case": "transpose",
+      "first_us": 8505,
+      "identity": "2914",
+      "kind": "events",
+      "name": "Rated Blitz tournament https://lichess.org/tournament/sjj6Mks8",
+      "query": "Rated Blitz tournament https://lichess.org/tournament/sjj6kMs8",
+      "rank": 1,
+      "returned": [
+        "2914"
+      ],
+      "same_name_alternatives": 0,
+      "scope": {},
+      "stratum": "unambiguous",
+      "warm_us": [
+        8020,
+        8456,
+        7947,
+        7948,
+        7897
+      ]
+    },
+    {
+      "candidate_truncated": false,
+      "case": "first_character",
+      "first_us": 3871,
+      "identity": "2163",
+      "kind": "events",
+      "name": "Rated Blitz tournament https://lichess.org/tournament/dkk0Kgql",
+      "query": "zated Blitz tournament https://lichess.org/tournament/dkk0Kgql",
+      "rank": 1,
+      "returned": [
+        "2163"
+      ],
+      "same_name_alternatives": 0,
+      "scope": {},
+      "stratum": "unambiguous",
+      "warm_us": [
+        4094,
+        3481,
+        3430,
+        3302,
+        3330
+      ]
+    },
+    {
+      "candidate_truncated": false,
+      "case": "final_character",
+      "first_us": 742,
+      "identity": "3286",
+      "kind": "events",
+      "name": "Rated Classical game",
+      "query": "Rated Classical gamz",
+      "rank": 2,
+      "returned": [
+        "3285",
+        "3286",
+        "3287"
+      ],
+      "same_name_alternatives": 2,
+      "scope": {},
+      "stratum": "ambiguous",
+      "warm_us": [
+        774,
+        774,
+        769,
+        683,
+        756
+      ]
+    },
+    {
+      "candidate_truncated": false,
+      "case": "insertion",
+      "first_us": 3770,
+      "identity": "1936",
+      "kind": "events",
+      "name": "Rated Blitz tournament https://lichess.org/tournament/ZetovFpO",
+      "query": "Rated Blitz tournament https://lichess.org/tournameznt/ZetovFpO",
+      "rank": 1,
+      "returned": [
+        "1936"
+      ],
+      "same_name_alternatives": 0,
+      "scope": {},
+      "stratum": "unambiguous",
+      "warm_us": [
+        3420,
+        3418,
+        3413,
+        3540,
+        3434
+      ]
+    },
+    {
+      "candidate_truncated": false,
+      "case": "deletion",
+      "first_us": 3369,
+      "identity": "561",
+      "kind": "events",
+      "name": "Rated Blitz tournament https://lichess.org/tournament/AL9QVu3L",
+      "query": "Rted Blitz tournament https://lichess.org/tournament/AL9QVu3L",
+      "rank": 1,
+      "returned": [
+        "561"
+      ],
+      "same_name_alternatives": 0,
+      "scope": {},
+      "stratum": "unambiguous",
+      "warm_us": [
+        3356,
+        3398,
+        3351,
+        3355,
+        3353
+      ]
+    },
+    {
+      "candidate_truncated": false,
+      "case": "substitution",
+      "first_us": 3380,
+      "identity": "1403",
+      "kind": "events",
+      "name": "Rated Blitz tournament https://lichess.org/tournament/PiNuoM63",
+      "query": "Rated Blitz tournament https://lichess.org/tournazent/PiNuoM63",
+      "rank": 1,
+      "returned": [
+        "1403"
+      ],
+      "same_name_alternatives": 0,
+      "scope": {},
+      "stratum": "unambiguous",
+      "warm_us": [
+        3466,
+        3870,
+        3524,
+        3430,
+        3348
+      ]
+    },
+    {
+      "candidate_truncated": false,
+      "case": "transpose",
+      "first_us": 3697,
+      "identity": "1121",
+      "kind": "events",
+      "name": "Rated Blitz tournament https://lichess.org/tournament/KSQxxO71",
+      "query": "Rated Blitz tuornament https://lichess.org/tournament/KSQxxO71",
+      "rank": 1,
+      "returned": [
+        "1121"
+      ],
+      "same_name_alternatives": 0,
+      "scope": {},
+      "stratum": "unambiguous",
+      "warm_us": [
+        3325,
+        3366,
+        3365,
+        3362,
+        3339
+      ]
+    },
+    {
+      "candidate_truncated": false,
+      "case": "first_character",
+      "first_us": 3606,
+      "identity": "661",
+      "kind": "events",
+      "name": "Rated Blitz tournament https://lichess.org/tournament/C9LGzX7U",
+      "query": "zated Blitz tournament https://lichess.org/tournament/C9LGzX7U",
+      "rank": 1,
+      "returned": [
+        "661"
+      ],
+      "same_name_alternatives": 0,
+      "scope": {},
+      "stratum": "unambiguous",
+      "warm_us": [
+        3375,
+        3286,
+        3278,
+        3297,
+        3283
+      ]
+    },
+    {
+      "candidate_truncated": true,
+      "case": "final_character",
+      "first_us": 7797,
+      "identity": "683",
+      "kind": "events",
+      "name": "Rated Blitz tournament https://lichess.org/tournament/CVryNCfg",
+      "query": "Rated Blitz tournament https://lichess.org/tournament/CVryNCfz",
+      "rank": 1,
+      "returned": [
+        "683"
+      ],
+      "same_name_alternatives": 0,
+      "scope": {},
+      "stratum": "unambiguous",
+      "warm_us": [
+        7968,
+        7867,
+        8193,
+        7987,
+        9465
+      ]
+    },
+    {
+      "candidate_truncated": false,
+      "case": "manual",
+      "first_us": 829,
+      "identity": "2",
+      "kind": "events",
+      "name": "Rated Blitz game",
+      "query": "Rated Bil tz game",
+      "rank": 2,
+      "returned": [
+        "1",
+        "2",
+        "3"
+      ],
+      "same_name_alternatives": 2,
+      "scope": {},
+      "stratum": "ambiguous",
+      "warm_us": [
+        804,
+        703,
+        780,
+        1892,
+        874
+      ]
+    },
+    {
+      "candidate_truncated": false,
+      "case": "manual",
+      "first_us": 1651,
+      "identity": "2",
+      "kind": "events",
+      "name": "Rated Blitz game",
+      "query": "Xated Blitz game",
+      "rank": 1,
+      "returned": [
+        "2"
+      ],
+      "same_name_alternatives": 0,
+      "scope": {
+        "year": 2016
+      },
+      "stratum": "unambiguous",
+      "warm_us": [
+        817,
+        849,
+        775,
+        1139,
+        856
+      ]
+    },
+    {
+      "candidate_truncated": true,
+      "case": "manual",
+      "first_us": 8798,
+      "identity": "3121",
+      "kind": "events",
+      "name": "Rated Blitz tournament https://lichess.org/tournament/winter15",
+      "query": "Rated Blitz tournament https://lichess.org/tournament/witner15",
+      "rank": 1,
+      "returned": [
+        "3121"
+      ],
+      "same_name_alternatives": 0,
+      "scope": {},
+      "stratum": "unambiguous",
+      "warm_us": [
+        8653,
+        9193,
+        8712,
+        8917,
+        8707
+      ]
+    },
+    {
+      "candidate_truncated": false,
+      "case": "negative_control",
+      "first_us": 699,
+      "kind": "events",
+      "query": "qzvxjkbpfgwmtuhncyd",
+      "rank": null,
+      "returned": [],
+      "stratum": "no_match",
+      "warm_us": [
+        611,
+        663,
+        855,
+        766,
+        733
+      ]
+    },
+    {
+      "candidate_truncated": false,
+      "case": "negative_control",
+      "first_us": 588,
+      "kind": "events",
+      "query": "🜨🜩🜪🜫🜬🜭",
+      "rank": null,
+      "returned": [],
+      "stratum": "no_match",
+      "warm_us": [
+        780,
+        630,
+        625,
+        566,
+        528
+      ]
+    }
+  ],
+  "collection": "elite-online",
+  "groups": {
+    "events/ambiguous": {
+      "cases": 2,
+      "missing": 0,
+      "p50_us": 774,
+      "p95_us": 1892,
+      "p99_us": 1892,
+      "top_1": 0,
+      "top_10": 2,
+      "top_5": 2,
+      "truncated": 0
+    },
+    "events/no_match": {
+      "cases": 2,
+      "empty": 2,
+      "p50_us": 630,
+      "p95_us": 855,
+      "p99_us": 855,
+      "truncated": 0
+    },
+    "events/unambiguous": {
+      "cases": 19,
+      "missing": 0,
+      "p50_us": 3524,
+      "p95_us": 8712,
+      "p99_us": 9465,
+      "top_1": 19,
+      "top_10": 19,
+      "top_5": 19,
+      "truncated": 5
+    },
+    "players/no_match": {
+      "cases": 2,
+      "empty": 2,
+      "p50_us": 1490,
+      "p95_us": 6591,
+      "p99_us": 6591,
+      "truncated": 1
+    },
+    "players/unambiguous": {
+      "cases": 21,
+      "missing": 0,
+      "p50_us": 3606,
+      "p95_us": 6835,
+      "p99_us": 7582,
+      "top_1": 21,
+      "top_10": 21,
+      "top_5": 21,
+      "truncated": 9
+    }
+  },
+  "seed": 306022,
+  "snapshot": "codb-elite-online-1796210523276810637-7df8bd8ff1aad688-search",
+  "warm_repetitions": 5
+}

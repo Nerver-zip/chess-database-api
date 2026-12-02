@@ -1,0 +1,214 @@
+{
+  "dataset": {
+    "build_timestamp": "2026-12-02T11:54:40Z",
+    "capabilities": {
+      "event_search": true,
+      "event_suggestions": true,
+      "filtered_explorer": true,
+      "game_filter_families": [
+        "player",
+        "side",
+        "matchup",
+        "rating",
+        "date",
+        "result",
+        "event",
+        "site",
+        "eco",
+        "time_control_category",
+        "plies",
+        "position",
+        "continuation"
+      ],
+      "game_metadata": true,
+      "game_retrieval": true,
+      "game_search": true,
+      "game_summary": true,
+      "multi_value_filters": true,
+      "opening_explorer": true,
+      "player_search": true,
+      "player_suggestions": true,
+      "position_search": true,
+      "position_search_coverage": {
+        "max_ply": 40,
+        "mode": "bounded"
+      }
+    },
+    "collection": "masters-otb",
+    "cpi_available": true,
+    "cpi_depth_plies": 40,
+    "cpi_total_positions": 51909604,
+    "dataset_version": "codb-masters-otb-1796212464096109801-a3f6004cd282a81b-search",
+    "format_version": "CGB3/v1",
+    "total_games": 3284429
+  },
+  "interactive_repeat": {
+    "cases": {
+      "event_exact": {
+        "max_us": 1871.92,
+        "min_us": 246.67,
+        "p50_us": 365.13,
+        "p95_us": 420.37,
+        "p99_us": 982.45,
+        "statuses": {
+          "200": 800
+        }
+      },
+      "game_details": {
+        "max_us": 1927.94,
+        "min_us": 265.73,
+        "p50_us": 385.95,
+        "p95_us": 464.25,
+        "p99_us": 971.71,
+        "statuses": {
+          "200": 800
+        }
+      },
+      "metadata_broad": {
+        "max_us": 2072.02,
+        "min_us": 516.74,
+        "p50_us": 624.01,
+        "p95_us": 700.75,
+        "p99_us": 958.23,
+        "statuses": {
+          "200": 800
+        }
+      },
+      "metadata_exact_player": {
+        "max_us": 2664.81,
+        "min_us": 661.69,
+        "p50_us": 763.51,
+        "p95_us": 883.84,
+        "p99_us": 1913.76,
+        "statuses": {
+          "200": 800
+        }
+      },
+      "metadata_second_page": {
+        "max_us": 1905.21,
+        "min_us": 539.1,
+        "p50_us": 647.59,
+        "p95_us": 720.54,
+        "p99_us": 1166.99,
+        "statuses": {
+          "200": 800
+        }
+      },
+      "player_prefix": {
+        "max_us": 1947.36,
+        "min_us": 302.37,
+        "p50_us": 413.76,
+        "p95_us": 485.74,
+        "p99_us": 812.34,
+        "statuses": {
+          "200": 800
+        }
+      },
+      "position_common": {
+        "max_us": 1776.69,
+        "min_us": 593.56,
+        "p50_us": 683.28,
+        "p95_us": 784.27,
+        "p99_us": 1185.04,
+        "statuses": {
+          "200": 800
+        }
+      }
+    },
+    "requests": 5600,
+    "requests_per_second": 1743.26990387029,
+    "seconds": 3.2123539720196277
+  },
+  "legacy": {
+    "cases": {
+      "legacy_opening": {
+        "max_us": 2295.97,
+        "min_us": 176.46,
+        "p50_us": 245.22,
+        "p95_us": 433.02,
+        "p99_us": 1077.59,
+        "statuses": {
+          "200": 600
+        }
+      },
+      "legacy_pgn": {
+        "max_us": 10639.75,
+        "min_us": 221.54,
+        "p50_us": 278.96,
+        "p95_us": 544.13,
+        "p99_us": 1291.87,
+        "statuses": {
+          "200": 600
+        }
+      },
+      "legacy_start": {
+        "max_us": 1334.73,
+        "min_us": 187.32,
+        "p50_us": 241.08,
+        "p95_us": 386.05,
+        "p99_us": 707.8,
+        "statuses": {
+          "200": 600
+        }
+      }
+    },
+    "requests": 1800,
+    "requests_per_second": 6603.958898235696,
+    "seconds": 0.27256377995945513
+  },
+  "regression_probes": {
+    "event_exact": "ecd2febb9cd826969d9624d61020201b00b23155007e838dd2876ea3a072e69d",
+    "game_details": "31c730ff2c6a0be5f15a0f70b9228350c9853d7fa1640ac35084e9d5d3512e3e",
+    "legacy_opening": "c1f3cf05143ff794bef385bb3021455f3fd009b63cf8b27b87346508bafb24dd",
+    "legacy_pgn": "cef69b1673484b90c2b1719e663133835d68596678cf39b2cd651e3ae7c8d707",
+    "metadata_exact_player": "2196ebb0638f7cba835abafe9e1be7700e4ec7b6be936529d079b89798832ae9",
+    "player_prefix": "6281975df655ddd85527ea587f66894044257d99735d2fc7e5c3f1f190a9474f",
+    "position_common": "f0ad1d2c7b89ec5e0e79a167ed4563ede8dadd78aa0947dac91ce0310fd1fe1b"
+  },
+  "server": {
+    "affinity": [
+      1,
+      2
+    ],
+    "binary_sha256": "e222316ba5ba1826ff4945fda3897bd43ff50fb0599b7f8200301b87a20fb328",
+    "sampled_peak_rss_kib": 2457900,
+    "startup_rss_kib": 2434836,
+    "startup_seconds": 51.27781254705042,
+    "workload_seconds": 4.079534895019606
+  },
+  "workload": {
+    "event_exact": "/v1/collections/masters-otb/events?name=Final+Abuelos+Bonaerenses+%2B60",
+    "event_prefix": "/v1/collections/masters-otb/events?prefix=Fina",
+    "filtered_broad": "/v1/explorer/position/filtered?collection=masters-otb&fen=rnbqkbnr%2Fpppppppp%2F8%2F8%2F8%2F8%2FPPPPPPPP%2FRNBQKBNR+w+KQkq+-+0+1&min_both_ratings=2200",
+    "filtered_combination": "/v1/explorer/position/filtered?collection=masters-otb&fen=rnbqkbnr%2Fpppppppp%2F8%2F8%2F8%2F8%2FPPPPPPPP%2FRNBQKBNR+w+KQkq+-+0+1&player=Cid%2C+Marino+Alejandro&from_year=1990&min_both_ratings=2200",
+    "filtered_common": "/v1/explorer/position/filtered?collection=masters-otb&moves=e4%2Cc5&min_both_ratings=2400",
+    "filtered_no_match": "/v1/explorer/position/filtered?collection=masters-otb&moves=d4%2CNf6&player=benchmark+unknown+player",
+    "filtered_rare": "/v1/explorer/position/filtered?collection=masters-otb&moves=e4%2Ce5%2CNf3%2CNc6%2CBb5%2Ca6%2CBa4%2CNf6%2CO-O%2CBe7%2CRe1%2Cb5%2CBb3%2Cd6%2Cc3%2CO-O%2Ch3%2CNb8%2Cd4%2CNbd7&min_plies=0",
+    "filtered_selective": "/v1/explorer/position/filtered?collection=masters-otb&fen=rnbqkbnr%2Fpppppppp%2F8%2F8%2F8%2F8%2FPPPPPPPP%2FRNBQKBNR+w+KQkq+-+0+1&player=Cid%2C+Marino+Alejandro",
+    "game_details": "/v1/collections/masters-otb/games/16278808172669517150/metadata",
+    "legacy_opening": "/v1/explorer/position?collection=masters-otb&moves=e4%2Cc5%2CNf3",
+    "legacy_pgn": "/v1/collections/masters-otb/games/16278808172669517150",
+    "legacy_start": "/v1/explorer/position?collection=masters-otb&fen=rnbqkbnr%2Fpppppppp%2F8%2F8%2F8%2F8%2FPPPPPPPP%2FRNBQKBNR+w+KQkq+-+0+1",
+    "metadata_broad": "/v1/collections/masters-otb/games?sort=date_desc&limit=25",
+    "metadata_combined": "/v1/collections/masters-otb/games?player=Cid%2C+Marino+Alejandro&min_both_ratings=2200&from_year=1990&sort=game_length",
+    "metadata_event": "/v1/collections/masters-otb/games?event=Final+Abuelos+Bonaerenses+%2B60&sort=date_desc",
+    "metadata_exact_player": "/v1/collections/masters-otb/games?player=Cid%2C+Marino+Alejandro",
+    "metadata_matchup": "/v1/collections/masters-otb/games?player=Cid%2C+Marino+Alejandro&opponent=Stefano%2C+Rafael",
+    "metadata_other_player": "/v1/collections/masters-otb/games?player=Xu%2C+Ziyuan",
+    "metadata_ratings": "/v1/collections/masters-otb/games?min_both_ratings=2400&sort=average_rating",
+    "metadata_second_page": "/v1/collections/masters-otb/games?sort=date_desc&limit=25&cursor=AeQPTm80JJxIP4QzlFIb2MELiUNLV1t7g_vi5Dc5VSgEAAAAAAE1KEEAAAAJ",
+    "metadata_years": "/v1/collections/masters-otb/games?from_year=2000&through_year=2015&sort=date_desc",
+    "player_exact": "/v1/collections/masters-otb/players?name=Cid%2C+Marino+Alejandro",
+    "player_prefix": "/v1/collections/masters-otb/players?prefix=Cid%2C",
+    "position_and_player": "/v1/collections/masters-otb/games?fen=rnbqkbnr%2Fpppppppp%2F8%2F8%2F8%2F8%2FPPPPPPPP%2FRNBQKBNR+w+KQkq+-+0+1&player=Cid%2C+Marino+Alejandro",
+    "position_and_rating": "/v1/collections/masters-otb/games?moves=e4%2Cc5&min_both_ratings=2400",
+    "position_common": "/v1/collections/masters-otb/games?moves=e4%2Cc5%2CNf3",
+    "position_continuation": "/v1/collections/masters-otb/games?fen=rnbqkbnr%2Fpppppppp%2F8%2F8%2F8%2F8%2FPPPPPPPP%2FRNBQKBNR+w+KQkq+-+0+1&continuation=Nf3",
+    "position_deep": "/v1/collections/masters-otb/games?moves=e4%2Ce5%2CNf3%2CNc6%2CBb5%2Ca6%2CBa4%2CNf6%2CO-O%2CBe7%2CRe1%2Cb5%2CBb3%2Cd6%2Cc3%2CO-O%2Ch3%2CNb8%2Cd4%2CNbd7%2Cc4%2Cc6%2CNc3%2CBb7%2Ca3%2CQc7%2Ccxb5%2Caxb5%2CBe3%2CRfe8%2CRc1%2CQb8%2CNg5%2CRf8%2Cdxe5%2Cdxe5%2CBe6%2CQe8%2CBa2%2Ch6",
+    "position_medium": "/v1/collections/masters-otb/games?moves=e4%2Ce5%2CNf3%2CNc6%2CBb5%2Ca6%2CBa4%2CNf6",
+    "position_missing": "/v1/collections/masters-otb/games?fen=4k3%2F8%2F8%2F8%2F8%2F8%2F8%2F4K3+w+-+-+0+1",
+    "position_start": "/v1/collections/masters-otb/games?fen=rnbqkbnr%2Fpppppppp%2F8%2F8%2F8%2F8%2FPPPPPPPP%2FRNBQKBNR+w+KQkq+-+0+1",
+    "position_transposition_a": "/v1/collections/masters-otb/games?moves=Nf3%2CNf6%2Cg3%2Cg6",
+    "position_transposition_b": "/v1/collections/masters-otb/games?moves=g3%2Cg6%2CNf3%2CNf6"
+  }
+}

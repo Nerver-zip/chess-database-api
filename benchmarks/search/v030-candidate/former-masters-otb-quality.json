@@ -1,0 +1,1332 @@
+{
+  "cases": [
+    {
+      "candidate_truncated": true,
+      "case": "insertion",
+      "first_us": 115776,
+      "identity": "101959",
+      "kind": "players",
+      "name": "Ilincic, Zlatko",
+      "query": "Ilinzcic, Zlatko",
+      "rank": 4,
+      "returned": [
+        "101958",
+        "39677",
+        "67842",
+        "101959"
+      ],
+      "same_name_alternatives": 2,
+      "scope": {},
+      "stratum": "ambiguous",
+      "warm_us": [
+        8363,
+        7611,
+        7685,
+        7460,
+        7904
+      ]
+    },
+    {
+      "candidate_truncated": true,
+      "case": "deletion",
+      "first_us": 21636,
+      "identity": "88356",
+      "kind": "players",
+      "name": "Drasko, Milan",
+      "query": "Drask, Milan",
+      "rank": 3,
+      "returned": [
+        "39661",
+        "67848",
+        "88356",
+        "88357",
+        "88358"
+      ],
+      "same_name_alternatives": 2,
+      "scope": {},
+      "stratum": "ambiguous",
+      "warm_us": [
+        7537,
+        7730,
+        7699,
+        7754,
+        7443
+      ]
+    },
+    {
+      "candidate_truncated": true,
+      "case": "substitution",
+      "first_us": 25558,
+      "identity": "115682",
+      "kind": "players",
+      "name": "Macieja, Bartlomiej",
+      "query": "Macieja, Bartlzmiej",
+      "rank": 3,
+      "returned": [
+        "115680",
+        "2932",
+        "115682"
+      ],
+      "same_name_alternatives": 1,
+      "scope": {},
+      "stratum": "ambiguous",
+      "warm_us": [
+        7681,
+        8040,
+        7906,
+        7739,
+        7887
+      ]
+    },
+    {
+      "candidate_truncated": true,
+      "case": "transpose",
+      "first_us": 16794,
+      "identity": "148909",
+      "kind": "players",
+      "name": "Tseshkovsky, Vitaly",
+      "query": "Tseshkosvky, Vitaly",
+      "rank": 4,
+      "returned": [
+        "148908",
+        "43928",
+        "59475",
+        "148909",
+        "148910",
+        "148911",
+        "148912",
+        "148913",
+        "148914",
+        "84678"
+      ],
+      "same_name_alternatives": 2,
+      "scope": {},
+      "stratum": "ambiguous",
+      "warm_us": [
+        7675,
+        7741,
+        7828,
+        7925,
+        7671
+      ]
+    },
+    {
+      "candidate_truncated": true,
+      "case": "first_character",
+      "first_us": 16343,
+      "identity": "96815",
+      "kind": "players",
+      "name": "Grischuk, Alexander",
+      "query": "zrischuk, Alexander",
+      "rank": 3,
+      "returned": [
+        "96813",
+        "44987",
+        "96815",
+        "96823",
+        "96816",
+        "96817",
+        "96818",
+        "96819",
+        "96820",
+        "96821"
+      ],
+      "same_name_alternatives": 1,
+      "scope": {},
+      "stratum": "ambiguous",
+      "warm_us": [
+        7857,
+        8063,
+        7810,
+        7559,
+        8069
+      ]
+    },
+    {
+      "candidate_truncated": true,
+      "case": "final_character",
+      "first_us": 9238,
+      "identity": "84515",
+      "kind": "players",
+      "name": "Cramling, Pia",
+      "query": "Cramling, Piz",
+      "rank": 3,
+      "returned": [
+        "84512",
+        "19060",
+        "84515",
+        "84516",
+        "84511",
+        "84514"
+      ],
+      "same_name_alternatives": 1,
+      "scope": {},
+      "stratum": "ambiguous",
+      "warm_us": [
+        7277,
+        7872,
+        7422,
+        7416,
+        7579
+      ]
+    },
+    {
+      "candidate_truncated": true,
+      "case": "insertion",
+      "first_us": 10283,
+      "identity": "123301",
+      "kind": "players",
+      "name": "Naumkin, Igor",
+      "query": "Naumzkin, Igor",
+      "rank": 3,
+      "returned": [
+        "43980",
+        "59484",
+        "123301"
+      ],
+      "same_name_alternatives": 2,
+      "scope": {},
+      "stratum": "ambiguous",
+      "warm_us": [
+        7565,
+        7692,
+        7324,
+        7591,
+        7668
+      ]
+    },
+    {
+      "candidate_truncated": true,
+      "case": "deletion",
+      "first_us": 9711,
+      "identity": "77514",
+      "kind": "players",
+      "name": "Berg, Emanuel",
+      "query": "erg, Emanuel",
+      "rank": 3,
+      "returned": [
+        "77501",
+        "19345",
+        "77514"
+      ],
+      "same_name_alternatives": 1,
+      "scope": {},
+      "stratum": "ambiguous",
+      "warm_us": [
+        7773,
+        7678,
+        7237,
+        7510,
+        7610
+      ]
+    },
+    {
+      "candidate_truncated": true,
+      "case": "substitution",
+      "first_us": 10437,
+      "identity": "74541",
+      "kind": "players",
+      "name": "Atalik, Suat",
+      "query": "Atalik, Szat",
+      "rank": 4,
+      "returned": [
+        "74537",
+        "13706",
+        "59398",
+        "74541"
+      ],
+      "same_name_alternatives": 2,
+      "scope": {},
+      "stratum": "ambiguous",
+      "warm_us": [
+        7536,
+        7630,
+        8040,
+        7414,
+        7661
+      ]
+    },
+    {
+      "candidate_truncated": true,
+      "case": "transpose",
+      "first_us": 10934,
+      "identity": "121683",
+      "kind": "players",
+      "name": "Morozevich, Alexander",
+      "query": "oMrozevich, Alexander",
+      "rank": 2,
+      "returned": [
+        "44542",
+        "121683",
+        "121684",
+        "121685",
+        "121686",
+        "121687"
+      ],
+      "same_name_alternatives": 1,
+      "scope": {},
+      "stratum": "ambiguous",
+      "warm_us": [
+        9104,
+        7938,
+        7934,
+        7883,
+        7717
+      ]
+    },
+    {
+      "candidate_truncated": true,
+      "case": "first_character",
+      "first_us": 11992,
+      "identity": "142678",
+      "kind": "players",
+      "name": "Socko, Monika",
+      "query": "zocko, Monika",
+      "rank": 3,
+      "returned": [
+        "142671",
+        "2999",
+        "142678",
+        "142679",
+        "142680"
+      ],
+      "same_name_alternatives": 1,
+      "scope": {},
+      "stratum": "ambiguous",
+      "warm_us": [
+        7154,
+        7481,
+        7521,
+        7275,
+        7479
+      ]
+    },
+    {
+      "candidate_truncated": true,
+      "case": "final_character",
+      "first_us": 9481,
+      "identity": "11770",
+      "kind": "players",
+      "name": "Fedorchuk, Sergey A",
+      "query": "Fedorchuk, Sergey z",
+      "rank": 1,
+      "returned": [
+        "11770",
+        "90943",
+        "90540",
+        "90939"
+      ],
+      "same_name_alternatives": 1,
+      "scope": {},
+      "stratum": "ambiguous",
+      "warm_us": [
+        8188,
+        7769,
+        7740,
+        7402,
+        7708
+      ]
+    },
+    {
+      "candidate_truncated": true,
+      "case": "insertion",
+      "first_us": 14642,
+      "identity": "71943",
+      "kind": "players",
+      "name": "Alekseev, Evgeny",
+      "query": "Alekseev, Evgezny",
+      "rank": 3,
+      "returned": [
+        "71935",
+        "45534",
+        "71943"
+      ],
+      "same_name_alternatives": 1,
+      "scope": {},
+      "stratum": "ambiguous",
+      "warm_us": [
+        7839,
+        7574,
+        7818,
+        7818,
+        7386
+      ]
+    },
+    {
+      "candidate_truncated": true,
+      "case": "deletion",
+      "first_us": 18042,
+      "identity": "60803",
+      "kind": "players",
+      "name": "Vachier-Lagrave, Maxime",
+      "query": "Vacher-Lagrave, Maxime",
+      "rank": 2,
+      "returned": [
+        "149718",
+        "60803",
+        "149719",
+        "149715"
+      ],
+      "same_name_alternatives": 1,
+      "scope": {},
+      "stratum": "ambiguous",
+      "warm_us": [
+        7883,
+        8124,
+        7832,
+        8325,
+        7978
+      ]
+    },
+    {
+      "candidate_truncated": true,
+      "case": "substitution",
+      "first_us": 10393,
+      "identity": "143977",
+      "kind": "players",
+      "name": "Stefanova, Antoaneta",
+      "query": "Stefanova, Antoanzta",
+      "rank": 3,
+      "returned": [
+        "143975",
+        "35891",
+        "143977",
+        "143978"
+      ],
+      "same_name_alternatives": 1,
+      "scope": {},
+      "stratum": "ambiguous",
+      "warm_us": [
+        7914,
+        8067,
+        7753,
+        7683,
+        7773
+      ]
+    },
+    {
+      "candidate_truncated": true,
+      "case": "transpose",
+      "first_us": 8538,
+      "identity": "142789",
+      "kind": "players",
+      "name": "Sokolov, Ivan",
+      "query": "Skoolov, Ivan",
+      "rank": 5,
+      "returned": [
+        "142766",
+        "13622",
+        "39595",
+        "67771",
+        "142789",
+        "142790",
+        "142791",
+        "142792"
+      ],
+      "same_name_alternatives": 3,
+      "scope": {},
+      "stratum": "ambiguous",
+      "warm_us": [
+        8271,
+        7366,
+        7149,
+        7560,
+        7615
+      ]
+    },
+    {
+      "candidate_truncated": true,
+      "case": "first_character",
+      "first_us": 9821,
+      "identity": "109865",
+      "kind": "players",
+      "name": "Krasenkow, Michal",
+      "query": "zrasenkow, Michal",
+      "rank": 3,
+      "returned": [
+        "109863",
+        "3256",
+        "109865",
+        "109866",
+        "109867",
+        "109862",
+        "109864"
+      ],
+      "same_name_alternatives": 1,
+      "scope": {},
+      "stratum": "ambiguous",
+      "warm_us": [
+        7922,
+        7724,
+        8023,
+        7451,
+        7595
+      ]
+    },
+    {
+      "candidate_truncated": true,
+      "case": "final_character",
+      "first_us": 18728,
+      "identity": "82372",
+      "kind": "players",
+      "name": "Cebalo, Miso",
+      "query": "Cebalo, Misz",
+      "rank": 4,
+      "returned": [
+        "82370",
+        "13989",
+        "39609",
+        "82372",
+        "82373",
+        "82374",
+        "82375"
+      ],
+      "same_name_alternatives": 2,
+      "scope": {},
+      "stratum": "ambiguous",
+      "warm_us": [
+        7605,
+        7579,
+        7421,
+        7237,
+        7869
+      ]
+    },
+    {
+      "candidate_truncated": true,
+      "case": "manual",
+      "first_us": 11400,
+      "identity": "75184",
+      "kind": "players",
+      "name": "Bacrot, Étienne",
+      "query": "Bacrot, Etienne",
+      "rank": 4,
+      "returned": [
+        "59852",
+        "75183",
+        "75180",
+        "75184"
+      ],
+      "same_name_alternatives": 0,
+      "scope": {},
+      "stratum": "unambiguous",
+      "warm_us": [
+        7663,
+        7564,
+        7860,
+        7939,
+        7935
+      ]
+    },
+    {
+      "candidate_truncated": true,
+      "case": "manual",
+      "first_us": 11350,
+      "identity": "87985",
+      "kind": "players",
+      "name": "Domínguez Pérez, Leinier",
+      "query": "Dominguez Perez, Leinier",
+      "rank": 4,
+      "returned": [
+        "41401",
+        "87938",
+        "87937",
+        "87985",
+        "87940",
+        "87939"
+      ],
+      "same_name_alternatives": 0,
+      "scope": {},
+      "stratum": "unambiguous",
+      "warm_us": [
+        9161,
+        8238,
+        8091,
+        8164,
+        8341
+      ]
+    },
+    {
+      "candidate_truncated": true,
+      "case": "manual",
+      "first_us": 19682,
+      "identity": "150292",
+      "kind": "players",
+      "name": "Van Wely, Loek",
+      "query": " Ｖan   Wely Loek ",
+      "rank": 3,
+      "returned": [
+        "150290",
+        "51",
+        "150292",
+        "150293",
+        "150294"
+      ],
+      "same_name_alternatives": 1,
+      "scope": {},
+      "stratum": "ambiguous",
+      "warm_us": [
+        7601,
+        7445,
+        7403,
+        7650,
+        7362
+      ]
+    },
+    {
+      "candidate_truncated": false,
+      "case": "manual",
+      "first_us": 6552,
+      "identity": "150292",
+      "kind": "players",
+      "name": "Van Wely, Loek",
+      "query": "Zan Wely",
+      "rank": 4,
+      "returned": [
+        "150291",
+        "150290",
+        "51",
+        "150292",
+        "150293",
+        "150294"
+      ],
+      "same_name_alternatives": 1,
+      "scope": {},
+      "stratum": "ambiguous",
+      "warm_us": [
+        4829,
+        4843,
+        4808,
+        5127,
+        5146
+      ]
+    },
+    {
+      "candidate_truncated": true,
+      "case": "negative_control",
+      "first_us": 18322,
+      "kind": "players",
+      "query": "qzvxjkbpfgwmtuhncyd",
+      "rank": null,
+      "returned": [],
+      "stratum": "no_match",
+      "warm_us": [
+        9202,
+        8478,
+        8216,
+        8092,
+        9841
+      ]
+    },
+    {
+      "candidate_truncated": false,
+      "case": "negative_control",
+      "first_us": 1701,
+      "kind": "players",
+      "query": "🜨🜩🜪🜫🜬🜭",
+      "rank": null,
+      "returned": [],
+      "stratum": "no_match",
+      "warm_us": [
+        1670,
+        1708,
+        1639,
+        2323,
+        1715
+      ]
+    },
+    {
+      "candidate_truncated": true,
+      "case": "insertion",
+      "first_us": 114783,
+      "identity": "64616",
+      "kind": "events",
+      "name": "FIDE World Blitz 2014",
+      "query": "zFIDE World Blitz 2014",
+      "rank": 1,
+      "returned": [
+        "64616",
+        "64614",
+        "64615"
+      ],
+      "same_name_alternatives": 0,
+      "scope": {},
+      "stratum": "unambiguous",
+      "warm_us": [
+        9042,
+        8714,
+        8598,
+        8989,
+        8692
+      ]
+    },
+    {
+      "candidate_truncated": true,
+      "case": "deletion",
+      "first_us": 21928,
+      "identity": "164352",
+      "kind": "events",
+      "name": "World Rapid 2018",
+      "query": "World Rapi 2018",
+      "rank": 1,
+      "returned": [
+        "164352",
+        "164349",
+        "164350",
+        "164351",
+        "164353"
+      ],
+      "same_name_alternatives": 0,
+      "scope": {},
+      "stratum": "unambiguous",
+      "warm_us": [
+        8530,
+        8316,
+        8512,
+        9028,
+        8543
+      ]
+    },
+    {
+      "candidate_truncated": true,
+      "case": "substitution",
+      "first_us": 9645,
+      "identity": "2148",
+      "kind": "events",
+      "name": "11th EICC Men",
+      "query": "11th EICC zen",
+      "rank": 1,
+      "returned": [
+        "2148",
+        "2146",
+        "2147"
+      ],
+      "same_name_alternatives": 0,
+      "scope": {},
+      "stratum": "unambiguous",
+      "warm_us": [
+        8116,
+        8426,
+        8577,
+        8302,
+        8365
+      ]
+    },
+    {
+      "candidate_truncated": true,
+      "case": "transpose",
+      "first_us": 24994,
+      "identity": "124800",
+      "kind": "events",
+      "name": "Qatar Masters Open 2015",
+      "query": "Qatra Masters Open 2015",
+      "rank": 1,
+      "returned": [
+        "124800",
+        "124799"
+      ],
+      "same_name_alternatives": 0,
+      "scope": {},
+      "stratum": "unambiguous",
+      "warm_us": [
+        9191,
+        9473,
+        9017,
+        8847,
+        9116
+      ]
+    },
+    {
+      "candidate_truncated": true,
+      "case": "first_character",
+      "first_us": 17728,
+      "identity": "72533",
+      "kind": "events",
+      "name": "Gibraltar Open",
+      "query": "zibraltar Open",
+      "rank": 1,
+      "returned": [
+        "72533",
+        "72532"
+      ],
+      "same_name_alternatives": 0,
+      "scope": {},
+      "stratum": "unambiguous",
+      "warm_us": [
+        8544,
+        8491,
+        8235,
+        8357,
+        8307
+      ]
+    },
+    {
+      "candidate_truncated": true,
+      "case": "final_character",
+      "first_us": 9405,
+      "identity": "163928",
+      "kind": "events",
+      "name": "World Blitz Women 2018",
+      "query": "World Blitz Women 201z",
+      "rank": 4,
+      "returned": [
+        "163925",
+        "163926",
+        "163927",
+        "163928",
+        "163929",
+        "163930",
+        "163931",
+        "163932",
+        "163933"
+      ],
+      "same_name_alternatives": 0,
+      "scope": {},
+      "stratum": "unambiguous",
+      "warm_us": [
+        9130,
+        8956,
+        9175,
+        9290,
+        9312
+      ]
+    },
+    {
+      "candidate_truncated": false,
+      "case": "insertion",
+      "first_us": 12440,
+      "identity": "75257",
+      "kind": "events",
+      "name": "HUN-chT",
+      "query": "HUzN-chT",
+      "rank": null,
+      "returned": [
+        "75245",
+        "75246",
+        "75247",
+        "75248",
+        "75249",
+        "75250",
+        "75251",
+        "75252",
+        "75253",
+        "75254"
+      ],
+      "same_name_alternatives": 31,
+      "scope": {},
+      "stratum": "ambiguous",
+      "warm_us": [
+        3698,
+        4380,
+        4002,
+        3858,
+        3718
+      ]
+    },
+    {
+      "candidate_truncated": true,
+      "case": "deletion",
+      "first_us": 20642,
+      "identity": "7959",
+      "kind": "events",
+      "name": "2025 FIDE World Rapid Team Championship",
+      "query": "2025 FIDE Wrld Rapid Team Championship",
+      "rank": 2,
+      "returned": [
+        "7958",
+        "7959"
+      ],
+      "same_name_alternatives": 1,
+      "scope": {},
+      "stratum": "ambiguous",
+      "warm_us": [
+        11176,
+        10759,
+        10015,
+        10582,
+        11023
+      ]
+    },
+    {
+      "candidate_truncated": true,
+      "case": "substitution",
+      "first_us": 21860,
+      "identity": "63666",
+      "kind": "events",
+      "name": "European Rapid Championship",
+      "query": "European Rapid Championszip",
+      "rank": 1,
+      "returned": [
+        "63666",
+        "63667",
+        "63668",
+        "63669",
+        "63670",
+        "63671",
+        "63672",
+        "63659",
+        "63660",
+        "63661"
+      ],
+      "same_name_alternatives": 6,
+      "scope": {},
+      "stratum": "ambiguous",
+      "warm_us": [
+        10181,
+        9838,
+        10177,
+        9607,
+        9335
+      ]
+    },
+    {
+      "candidate_truncated": true,
+      "case": "transpose",
+      "first_us": 13685,
+      "identity": "163897",
+      "kind": "events",
+      "name": "World Blitz 2016",
+      "query": "oWrld Blitz 2016",
+      "rank": 1,
+      "returned": [
+        "163897",
+        "163896",
+        "163898",
+        "163899",
+        "163900",
+        "163901"
+      ],
+      "same_name_alternatives": 0,
+      "scope": {},
+      "stratum": "unambiguous",
+      "warm_us": [
+        8584,
+        8663,
+        8315,
+        9653,
+        8609
+      ]
+    },
+    {
+      "candidate_truncated": true,
+      "case": "first_character",
+      "first_us": 9545,
+      "identity": "36821",
+      "kind": "events",
+      "name": "Blitz Open 2",
+      "query": "zlitz Open 2",
+      "rank": 1,
+      "returned": [
+        "36821"
+      ],
+      "same_name_alternatives": 0,
+      "scope": {},
+      "stratum": "unambiguous",
+      "warm_us": [
+        8305,
+        8238,
+        8604,
+        8379,
+        9145
+      ]
+    },
+    {
+      "candidate_truncated": true,
+      "case": "final_character",
+      "first_us": 9272,
+      "identity": "163929",
+      "kind": "events",
+      "name": "World Blitz Women 2019",
+      "query": "World Blitz Women 201z",
+      "rank": 5,
+      "returned": [
+        "163925",
+        "163926",
+        "163927",
+        "163928",
+        "163929",
+        "163930",
+        "163931",
+        "163932",
+        "163933"
+      ],
+      "same_name_alternatives": 0,
+      "scope": {},
+      "stratum": "unambiguous",
+      "warm_us": [
+        9084,
+        9338,
+        9448,
+        9322,
+        9258
+      ]
+    },
+    {
+      "candidate_truncated": true,
+      "case": "insertion",
+      "first_us": 13290,
+      "identity": "63626",
+      "kind": "events",
+      "name": "European Individual Chess Championship",
+      "query": "European Individual Chess Chazmpionship",
+      "rank": null,
+      "returned": [
+        "63613",
+        "63614",
+        "63615",
+        "63616",
+        "63617",
+        "63618",
+        "63619",
+        "63620",
+        "63621",
+        "63622"
+      ],
+      "same_name_alternatives": 13,
+      "scope": {},
+      "stratum": "ambiguous",
+      "warm_us": [
+        10512,
+        10103,
+        10200,
+        10348,
+        10240
+      ]
+    },
+    {
+      "candidate_truncated": true,
+      "case": "deletion",
+      "first_us": 16646,
+      "identity": "21112",
+      "kind": "events",
+      "name": "9th Amplico Life Rapid",
+      "query": "9th Amplico ife Rapid",
+      "rank": 1,
+      "returned": [
+        "21112",
+        "21111"
+      ],
+      "same_name_alternatives": 0,
+      "scope": {},
+      "stratum": "unambiguous",
+      "warm_us": [
+        9499,
+        9860,
+        9944,
+        9467,
+        9883
+      ]
+    },
+    {
+      "candidate_truncated": true,
+      "case": "substitution",
+      "first_us": 21244,
+      "identity": "14247",
+      "kind": "events",
+      "name": "44th Chess Olympiad 2022 | Open | Boards 41-168",
+      "query": "44th Chess Olympiad 2022 | Open | Bozrds 41-168",
+      "rank": 1,
+      "returned": [
+        "14247"
+      ],
+      "same_name_alternatives": 0,
+      "scope": {},
+      "stratum": "unambiguous",
+      "warm_us": [
+        10955,
+        10150,
+        10175,
+        10549,
+        10345
+      ]
+    },
+    {
+      "candidate_truncated": true,
+      "case": "transpose",
+      "first_us": 13796,
+      "identity": "52438",
+      "kind": "events",
+      "name": "Chigorin Memorial Open",
+      "query": "hCigorin Memorial Open",
+      "rank": 3,
+      "returned": [
+        "52436",
+        "52437",
+        "52438",
+        "52444",
+        "52445",
+        "52446"
+      ],
+      "same_name_alternatives": 2,
+      "scope": {},
+      "stratum": "ambiguous",
+      "warm_us": [
+        9031,
+        8748,
+        8721,
+        8869,
+        9086
+      ]
+    },
+    {
+      "candidate_truncated": true,
+      "case": "first_character",
+      "first_us": 8319,
+      "identity": "1569",
+      "kind": "events",
+      "name": "10th EICC",
+      "query": "z0th EICC",
+      "rank": 1,
+      "returned": [
+        "1569",
+        "1570",
+        "1563",
+        "1562",
+        "1564",
+        "1567",
+        "1565",
+        "1566",
+        "1568",
+        "3191"
+      ],
+      "same_name_alternatives": 1,
+      "scope": {},
+      "stratum": "ambiguous",
+      "warm_us": [
+        7936,
+        7943,
+        8536,
+        8077,
+        8154
+      ]
+    },
+    {
+      "candidate_truncated": true,
+      "case": "final_character",
+      "first_us": 17371,
+      "identity": "119555",
+      "kind": "events",
+      "name": "PRO League Group Stage",
+      "query": "PRO League Group Stagz",
+      "rank": 3,
+      "returned": [
+        "119553",
+        "119554",
+        "119555",
+        "119556"
+      ],
+      "same_name_alternatives": 3,
+      "scope": {},
+      "stratum": "ambiguous",
+      "warm_us": [
+        8853,
+        8654,
+        8479,
+        9069,
+        9020
+      ]
+    },
+    {
+      "candidate_truncated": true,
+      "case": "manual",
+      "first_us": 8844,
+      "identity": "119554",
+      "kind": "events",
+      "name": "PRO League Group Stage",
+      "query": "PRO Leauge Group Stage",
+      "rank": 2,
+      "returned": [
+        "119553",
+        "119554",
+        "119555",
+        "119556"
+      ],
+      "same_name_alternatives": 3,
+      "scope": {},
+      "stratum": "ambiguous",
+      "warm_us": [
+        8770,
+        9014,
+        8787,
+        8788,
+        8716
+      ]
+    },
+    {
+      "candidate_truncated": true,
+      "case": "manual",
+      "first_us": 17545,
+      "identity": "119554",
+      "kind": "events",
+      "name": "PRO League Group Stage",
+      "query": "PRO Leauge Group Stage",
+      "rank": 1,
+      "returned": [
+        "119554"
+      ],
+      "same_name_alternatives": 0,
+      "scope": {
+        "year": 2018
+      },
+      "stratum": "unambiguous",
+      "warm_us": [
+        8728,
+        8654,
+        10361,
+        8707,
+        8439
+      ]
+    },
+    {
+      "candidate_truncated": true,
+      "case": "manual",
+      "first_us": 19437,
+      "identity": "82773",
+      "kind": "events",
+      "name": "IX. Árpád Csaba Memorial | Blitz",
+      "query": "IX. Arpad Csaba Memorial | Blitz",
+      "rank": 1,
+      "returned": [
+        "82773"
+      ],
+      "same_name_alternatives": 0,
+      "scope": {},
+      "stratum": "unambiguous",
+      "warm_us": [
+        9238,
+        9142,
+        9488,
+        8964,
+        8993
+      ]
+    },
+    {
+      "candidate_truncated": true,
+      "case": "manual",
+      "first_us": 9420,
+      "identity": "163901",
+      "kind": "events",
+      "name": "World Blitz 2019",
+      "query": "Xorld Blitz 2019",
+      "rank": 1,
+      "returned": [
+        "163901",
+        "163896",
+        "163897",
+        "163898",
+        "163899",
+        "163900"
+      ],
+      "same_name_alternatives": 0,
+      "scope": {},
+      "stratum": "unambiguous",
+      "warm_us": [
+        8710,
+        8452,
+        8347,
+        9057,
+        9966
+      ]
+    },
+    {
+      "candidate_truncated": true,
+      "case": "negative_control",
+      "first_us": 9573,
+      "kind": "events",
+      "query": "qzvxjkbpfgwmtuhncyd",
+      "rank": null,
+      "returned": [],
+      "stratum": "no_match",
+      "warm_us": [
+        8321,
+        8458,
+        8895,
+        8942,
+        8321
+      ]
+    },
+    {
+      "candidate_truncated": false,
+      "case": "negative_control",
+      "first_us": 2847,
+      "kind": "events",
+      "query": "🜨🜩🜪🜫🜬🜭",
+      "rank": null,
+      "returned": [],
+      "stratum": "no_match",
+      "warm_us": [
+        2673,
+        2688,
+        2720,
+        3205,
+        2951
+      ]
+    }
+  ],
+  "collection": "masters-otb",
+  "groups": {
+    "events/ambiguous": {
+      "cases": 8,
+      "missing": 2,
+      "p50_us": 8869,
+      "p95_us": 10759,
+      "p99_us": 11176,
+      "top_1": 2,
+      "top_10": 6,
+      "top_5": 6,
+      "truncated": 7
+    },
+    "events/no_match": {
+      "cases": 2,
+      "empty": 2,
+      "p50_us": 3205,
+      "p95_us": 8942,
+      "p99_us": 8942,
+      "truncated": 1
+    },
+    "events/unambiguous": {
+      "cases": 14,
+      "missing": 0,
+      "p50_us": 8964,
+      "p95_us": 10345,
+      "p99_us": 10955,
+      "top_1": 12,
+      "top_10": 14,
+      "top_5": 14,
+      "truncated": 14
+    },
+    "players/ambiguous": {
+      "cases": 20,
+      "missing": 0,
+      "p50_us": 7675,
+      "p95_us": 8124,
+      "p99_us": 8363,
+      "top_1": 1,
+      "top_10": 20,
+      "top_5": 20,
+      "truncated": 19
+    },
+    "players/no_match": {
+      "cases": 2,
+      "empty": 2,
+      "p50_us": 2323,
+      "p95_us": 9841,
+      "p99_us": 9841,
+      "truncated": 1
+    },
+    "players/unambiguous": {
+      "cases": 2,
+      "missing": 0,
+      "p50_us": 7939,
+      "p95_us": 9161,
+      "p99_us": 9161,
+      "top_1": 0,
+      "top_10": 2,
+      "top_5": 2,
+      "truncated": 2
+    }
+  },
+  "seed": 306022,
+  "snapshot": "codb-masters-otb-1796212464096109801-a3f6004cd282a81b-search",
+  "warm_repetitions": 5
+}
