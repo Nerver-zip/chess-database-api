@@ -1,0 +1,10 @@
+{
+  "baseline_revision": "2b8d310b1f26c7b3f75713bcb5c5e83814eb78c0",
+  "candidate_revision": "a408ddb9b331016396ee73819d1d34cb199cb3d4",
+  "candidate_binary_sha256": "41a5b0dff4a36699324431ffa0b9f549a454de44d1fc16d333200d200f66d88d",
+  "method": "Two alternating matched pairs on each published snapshot with 800 serial samples for each interactive case per arm. Both arms use --interactive-only --existing-only --interactive-repetitions 800 --pairs 2 --repetitions 20 --workers 2. Client CPU 0 and server CPUs 1,2 are separate physical cores. The identical-binary control and four-pair comparisons with the event-scope refinement remain in their original directories.",
+  "elite_online_interactive_p95_change_pct_range": [-1.61, 5.24],
+  "masters_otb_interactive_p95_change_pct_range": [-11.23, -3.03],
+  "compatibility_probes_match": true,
+  "live_exact_search_and_summary_totals": {"elite_online": 4026, "masters_otb": 12357}
+}
