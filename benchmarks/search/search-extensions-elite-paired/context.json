@@ -1,0 +1,6 @@
+{
+  "baseline_revision": "2b8d310b1f26c7b3f75713bcb5c5e83814eb78c0",
+  "candidate_revision": "e97e9145a147e50dab6c258cd9a2badd85fecc6d",
+  "scope": "Three alternating production Elite R1 D30 serving pairs. Setup, published digest verification, and the test suite finished before timing. Client CPU 0 and server CPUs 1,2 are separate physical cores under a two-CPU cgroup quota.",
+  "interpretation": "Identity and compatibility probes match. Five of seven interactive p95 changes exceeded the 10 percent target, with much smaller p50 shifts. Retain this attempt as a measured failure of the timing target pending repeat and same-binary controls."
+}
