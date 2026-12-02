@@ -724,8 +724,16 @@ fn metadata_first(
         }
     }
     let predicates = predicates.and(paging);
+    // Exact position counts may examine many metadata matches after filling the
+    // page. Keep that scan narrow and read display metadata only for page rows.
+    let count_position = request.exact_count && request.position.is_some();
+    let projection = if count_position {
+        String::new()
+    } else {
+        format!(", {SUMMARY_COLUMNS}")
+    };
     let mut sql = format!(
-        "SELECT ordinal, {sort}, {SUMMARY_COLUMNS} FROM games{} ORDER BY {}",
+        "SELECT ordinal, {sort}{projection} FROM games{} ORDER BY {}",
         predicates.clause(),
         request.sort.order()
     );
@@ -733,6 +741,13 @@ fn metadata_first(
         sql.push_str(&format!(" LIMIT {}", request.page_size.saturating_add(1)));
     }
     let mut statement = connection.prepare(&sql)?;
+    let mut page_metadata = count_position
+        .then(|| {
+            connection.prepare(&format!(
+                "SELECT {SUMMARY_COLUMNS} FROM games WHERE ordinal = ?"
+            ))
+        })
+        .transpose()?;
     let mut candidates = statement.query(params_from_iter(&predicates.values))?;
     let mut rows = Vec::new();
     let mut qualifying = 0;
@@ -762,7 +777,10 @@ fn metadata_first(
                 .after
                 .is_none_or(|after| request.sort.compare(key, after).is_gt())
         {
-            let mut summary = map_summary(row, 2)?;
+            let mut summary = match &mut page_metadata {
+                Some(statement) => statement.query_row([key.ordinal], |row| map_summary(row, 0))?,
+                None => map_summary(row, 2)?,
+            };
             if let Some(posting) = posting {
                 apply_posting(&mut summary, posting);
             }
@@ -772,8 +790,90 @@ fn metadata_first(
             break;
         }
     }
-    if request.exact_count && request.position.is_some() {
+    if count_position {
         total = Some(qualifying);
     }
     Ok(make_page(rows, request.page_size, total))
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use crate::search::postings::SearchPostingsWriter;
+    use std::time::Duration;
+
+    #[test]
+    fn exact_position_count_keeps_page_metadata_and_order() {
+        let connection = Connection::open_in_memory().unwrap();
+        connection
+            .execute_batch(&format!(
+                "CREATE TABLE games (ordinal INTEGER PRIMARY KEY, date_lower INTEGER, {SUMMARY_COLUMNS});
+                 INSERT INTO games (ordinal, date_lower, game_id, white_name, black_name, result,
+                                    eco, time_control_category, plies, white_player_id, black_player_id)
+                 VALUES (0, 20240101, x'000000000000000A', 'First', 'Opponent', '1-0', 'B90', 'classical', 20, 1, 2),
+                        (1, 20240101, x'000000000000000B', 'Second', 'Opponent', '0-1', 'B91', 'classical', 20, 3, 2),
+                        (2, 20240102, x'000000000000000C', 'Third', 'Opponent', '*', 'B92', 'classical', 20, 4, 2);"
+            ))
+            .unwrap();
+        let directory = tempfile::tempdir().unwrap();
+        let output = directory.path().join("games.postings");
+        let count = SMALL_POSITION_THRESHOLD as u32 + 1;
+        let key = PositionKey(7);
+        let continuation = CompactMove::new(12, 28, None);
+        let mut writer = SearchPostingsWriter::create(
+            &output,
+            u64::from(count),
+            directory.path().join("scratch"),
+        )
+        .unwrap();
+        for ordinal in 0..count {
+            writer
+                .push(SearchPosting {
+                    key,
+                    ordinal,
+                    ply: 3,
+                    played: Some(continuation),
+                })
+                .unwrap();
+        }
+        writer.finish().unwrap();
+        let postings = SearchPostingsReader::open(output).unwrap();
+        let filters = GameFilters {
+            eco_any: ["B90", "B91"]
+                .map(|code| EcoCode::parse(code).unwrap())
+                .to_vec(),
+            ..GameFilters::default()
+        };
+        let request = GamePageRequest {
+            filters: &filters,
+            position: Some(PositionFilter {
+                key,
+                continuation: Some(continuation),
+            }),
+            sort: GameSort::DateDesc,
+            after: None,
+            page_size: 1,
+            exact_count: true,
+        };
+        let control = SearchControl::new(Duration::from_secs(5));
+        let first = search_games(&connection, &postings, request, &control).unwrap();
+        assert_eq!(first.total, Some(2));
+        assert_eq!(first.games[0].id, "11");
+        assert_eq!(first.games[0].white, "Second");
+        assert_eq!(first.games[0].position_match.as_ref().unwrap().ply, 3);
+        let second = search_games(
+            &connection,
+            &postings,
+            GamePageRequest {
+                after: first.after,
+                ..request
+            },
+            &control,
+        )
+        .unwrap();
+        assert_eq!(second.total, first.total);
+        assert_eq!(second.games[0].id, "10");
+        assert_eq!(second.games[0].white, "First");
+        assert!(second.after.is_none());
+    }
 }
