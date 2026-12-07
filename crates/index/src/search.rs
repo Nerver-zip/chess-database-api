@@ -7,6 +7,8 @@ pub mod metadata;
 pub mod postings;
 pub mod query;
 pub mod spill;
+pub mod suggestions;
+pub mod summary;
 
 use crate::position::IndexError;
 use chess_database_core::{compute_position_key, CompactMove, ParsedGame, PositionKey};

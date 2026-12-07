@@ -1,0 +1,6 @@
+{
+  "baseline_revision": "2b8d310b1f26c7b3f75713bcb5c5e83814eb78c0",
+  "candidate_revision": "e97e9145a147e50dab6c258cd9a2badd85fecc6d",
+  "scope": "Three alternating production Masters R3 D40 serving pairs. Staged deep verification and published file digest verification completed before timing. Client CPU 0 and server CPUs 1,2 are separate physical cores under a two-CPU cgroup quota.",
+  "interpretation": "Identity and compatibility probes match. Existing interactive p95 changes were between -20.23 and -3.86 percent. The scoped event typo suggestion had median p95 of 139.61 ms and reached its 4096-seek budget. Selective summaries succeeded. Every unfiltered broad summary returned HTTP 408, and every starting-position summary exceeded the postings budget with HTTP 422."
+}

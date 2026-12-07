@@ -1,0 +1,133 @@
+{"Id": "721689881ede76a230009a2221ffaea4f2edc4a8a2ac5f9a0ca0be44d994a984", "Image": "sha256:88dc7125f73fc2713eca01c417217d6623c13444a6f54fdb7bd5028045766f67", "State": {"Status": "running", "Running": true, "Paused": false, "Restarting": false, "OOMKilled": false, "Dead": false, "Pid": 2743908, "ExitCode": 0, "Error": "", "StartedAt": "2026-12-02T16:33:48.236802657Z", "FinishedAt": "0001-01-01T00:00:00Z", "Health": {"Status": "healthy", "FailingStreak": 0, "Log": [{"Start": "2026-12-02T16:34:33.981370255Z", "End": "2026-12-02T16:34:34.089976377Z", "ExitCode": 7, "Output": "curl: (7) Failed to connect to 127.0.0.1 port 8080 after 0 ms: Couldn't connect to server\n"}, {"Start": "2026-12-02T16:34:39.090382746Z", "End": "2026-12-02T16:34:39.143272776Z", "ExitCode": 7, "Output": "curl: (7) Failed to connect to 127.0.0.1 port 8080 after 0 ms: Couldn't connect to server\n"}, {"Start": "2026-12-02T16:34:44.144297069Z", "End": "2026-12-02T16:34:44.375790302Z", "ExitCode": 7, "Output": "curl: (7) Failed to connect to 127.0.0.1 port 8080 after 0 ms: Couldn't connect to server\n"}, {"Start": "2026-12-02T16:34:49.377064149Z", "End": "2026-12-02T16:34:49.451815981Z", "ExitCode": 7, "Output": "curl: (7) Failed to connect to 127.0.0.1 port 8080 after 0 ms: Couldn't connect to server\n"}, {"Start": "2026-12-02T16:34:54.454887661Z", "End": "2026-12-02T16:34:54.51625855Z", "ExitCode": 0, "Output": "{\"status\":\"ready\",\"collections_loaded\":[\"masters-otb\",\"elite-online\"]}"}]}}, "RestartCount": 0, "Mounts": [{"Type": "volume", "Name": "chess-db-v030-acceptance", "Source": "/var/lib/docker/volumes/chess-db-v030-acceptance/_data", "Destination": "/datasets", "Driver": "local", "Mode": "z", "RW": false, "Propagation": ""}]}
+
+[memory.max]
+536870912
+
+[memory.current]
+535388160
+
+[memory.peak]
+536870912
+
+[memory.swap.max]
+536870912
+
+[memory.swap.current]
+217088
+
+[memory.stat]
+anon 64761856
+file 463421440
+kernel 6963200
+kernel_stack 81920
+pagetables 6021120
+sec_pagetables 0
+percpu 2640
+sock 0
+vmalloc 24576
+shmem 0
+zswap 0
+zswapped 0
+zswap_incomp 0
+file_mapped 401739776
+file_dirty 0
+file_writeback 0
+swapcached 0
+anon_thp 0
+file_thp 0
+shmem_thp 0
+inactive_anon 19968000
+active_anon 44716032
+inactive_file 381267968
+active_file 82153472
+unevictable 0
+slab_reclaimable 512928
+slab_unreclaimable 296016
+slab 808944
+hugetlb 0
+workingset_refault_anon 159
+workingset_refault_file 206794
+workingset_activate_anon 22
+workingset_activate_file 223
+workingset_restore_anon 22
+workingset_restore_file 1496
+workingset_nodereclaim 18313
+pgdemote_kswapd 0
+pgdemote_direct 0
+pgdemote_khugepaged 0
+pgdemote_proactive 0
+pgsteal_kswapd 0
+pgsteal_direct 3066187
+pgsteal_khugepaged 0
+pgsteal_proactive 0
+pgscan_kswapd 0
+pgscan_direct 3991269
+pgscan_khugepaged 0
+pgscan_proactive 0
+pgrefill 65195
+pgpromote_success 0
+pgscan 3991269
+pgsteal 3066187
+pswpin 159
+pswpout 205
+pgfault 53083
+pgmajfault 292
+pgactivate 743142
+pgdeactivate 0
+pglazyfree 0
+pglazyfreed 0
+swpin_zero 0
+swpout_zero 7
+zswpin 0
+zswpout 0
+zswpwb 0
+thp_fault_alloc 1
+thp_collapse_alloc 0
+thp_swpout 0
+thp_swpout_fallback 0
+numa_pages_migrated 0
+numa_pte_updates 0
+numa_hint_faults 0
+
+[memory.events]
+low 0
+high 0
+max 43936
+oom 0
+oom_kill 0
+oom_group_kill 0
+sock_throttled 0
+
+[memory.pressure]
+some avg10=0.36 avg60=0.27 avg300=0.08 total=582705
+full avg10=0.36 avg60=0.27 avg300=0.08 total=582638
+
+[cpu.max]
+200000 100000
+
+[cpu.stat]
+usage_usec 59470431
+user_usec 54099325
+system_usec 5371105
+nice_usec 0
+core_sched.force_idle_usec 0
+nr_periods 665
+nr_throttled 0
+throttled_usec 0
+nr_bursts 0
+burst_usec 0
+
+[cpu.pressure]
+some avg10=0.10 avg60=0.14 avg300=0.05 total=497628
+full avg10=0.10 avg60=0.12 avg300=0.04 total=489798
+
+[io.stat]
+253:0 rbytes=647168 wbytes=839680 rios=158 wios=205 dbytes=0 dios=0
+8:0 rbytes=9061859328 wbytes=0 rios=44835 wios=0 dbytes=0 dios=0
+
+[process]
+VmHWM:	  738460 kB
+VmRSS:	  738460 kB
+RssAnon:	   63004 kB
+RssFile:	  675456 kB
+Threads:	3

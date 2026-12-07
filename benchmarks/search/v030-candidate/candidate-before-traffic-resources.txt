@@ -1,0 +1,133 @@
+{"Id": "089e57c91b68821b8d80f21342166259982f26a37bec93c4d75370a01457116e", "Image": "sha256:f9790440d41137c40a7f186a5a10ab9809a3275ac7ab72eb467be25ec141a370", "State": {"Status": "running", "Running": true, "Paused": false, "Restarting": false, "OOMKilled": false, "Dead": false, "Pid": 2736161, "ExitCode": 0, "Error": "", "StartedAt": "2026-12-02T16:24:38.299164187Z", "FinishedAt": "0001-01-01T00:00:00Z", "Health": {"Status": "healthy", "FailingStreak": 0, "Log": [{"Start": "2026-12-02T16:27:42.965247685Z", "End": "2026-12-02T16:27:43.275127504Z", "ExitCode": 7, "Output": "curl: (7) Failed to connect to 127.0.0.1 port 8080 after 0 ms: Couldn't connect to server\n"}, {"Start": "2026-12-02T16:27:53.280503342Z", "End": "2026-12-02T16:27:53.580801485Z", "ExitCode": 7, "Output": "curl: (7) Failed to connect to 127.0.0.1 port 8080 after 0 ms: Couldn't connect to server\n"}, {"Start": "2026-12-02T16:28:03.581472515Z", "End": "2026-12-02T16:28:03.713085398Z", "ExitCode": 0, "Output": "{\"status\":\"ready\",\"collections_loaded\":[\"masters-otb\",\"elite-online\"]}"}, {"Start": "2026-12-02T16:28:13.713800391Z", "End": "2026-12-02T16:28:13.791492407Z", "ExitCode": 0, "Output": "{\"status\":\"ready\",\"collections_loaded\":[\"masters-otb\",\"elite-online\"]}"}, {"Start": "2026-12-02T16:28:23.791998165Z", "End": "2026-12-02T16:28:23.8423936Z", "ExitCode": 0, "Output": "{\"status\":\"ready\",\"collections_loaded\":[\"masters-otb\",\"elite-online\"]}"}]}}, "RestartCount": 0, "Mounts": [{"Type": "volume", "Name": "chess-db-v030-acceptance", "Source": "/var/lib/docker/volumes/chess-db-v030-acceptance/_data", "Destination": "/datasets", "Driver": "local", "Mode": "z", "RW": false, "Propagation": ""}]}
+
+[memory.max]
+536870912
+
+[memory.current]
+534302720
+
+[memory.peak]
+536879104
+
+[memory.swap.max]
+536870912
+
+[memory.swap.current]
+20901888
+
+[memory.stat]
+anon 48447488
+file 473673728
+kernel 8019968
+kernel_stack 81920
+pagetables 6082560
+sec_pagetables 0
+percpu 2640
+sock 0
+vmalloc 24576
+shmem 0
+zswap 0
+zswapped 0
+zswap_incomp 0
+file_mapped 253370368
+file_dirty 0
+file_writeback 0
+swapcached 3858432
+anon_thp 12582912
+file_thp 0
+shmem_thp 0
+inactive_anon 36085760
+active_anon 16191488
+inactive_file 232968192
+active_file 240705536
+unevictable 0
+slab_reclaimable 1513600
+slab_unreclaimable 296440
+slab 1810040
+hugetlb 0
+workingset_refault_anon 544
+workingset_refault_file 342745
+workingset_activate_anon 17
+workingset_activate_file 1178
+workingset_restore_anon 17
+workingset_restore_file 1183
+workingset_nodereclaim 22357
+pgdemote_kswapd 0
+pgdemote_direct 0
+pgdemote_khugepaged 0
+pgdemote_proactive 0
+pgsteal_kswapd 0
+pgsteal_direct 3578481
+pgsteal_khugepaged 533
+pgsteal_proactive 0
+pgscan_kswapd 0
+pgscan_direct 4652030
+pgscan_khugepaged 533
+pgscan_proactive 0
+pgrefill 20882
+pgpromote_success 0
+pgscan 4652563
+pgsteal 3579014
+pswpin 544
+pswpout 4698
+pgfault 76385
+pgmajfault 829
+pgactivate 906436
+pgdeactivate 0
+pglazyfree 0
+pglazyfreed 0
+swpin_zero 0
+swpout_zero 7
+zswpin 0
+zswpout 0
+zswpwb 0
+thp_fault_alloc 1
+thp_collapse_alloc 6
+thp_swpout 0
+thp_swpout_fallback 0
+numa_pages_migrated 0
+numa_pte_updates 0
+numa_hint_faults 0
+
+[memory.events]
+low 0
+high 0
+max 51325
+oom 0
+oom_kill 0
+oom_group_kill 0
+sock_throttled 10
+
+[memory.pressure]
+some avg10=0.03 avg60=0.31 avg300=0.18 total=1577736
+full avg10=0.03 avg60=0.31 avg300=0.18 total=1571136
+
+[cpu.max]
+200000 100000
+
+[cpu.stat]
+usage_usec 95820524
+user_usec 86250201
+system_usec 9570322
+nice_usec 0
+core_sched.force_idle_usec 0
+nr_periods 2028
+nr_throttled 0
+throttled_usec 0
+nr_bursts 0
+burst_usec 0
+
+[cpu.pressure]
+some avg10=1.87 avg60=22.23 avg300=16.85 total=76355034
+full avg10=1.82 avg60=21.92 avg300=16.67 total=75603785
+
+[io.stat]
+253:0 rbytes=2207744 wbytes=19243008 rios=539 wios=4698 dbytes=0 dios=0
+8:0 rbytes=10620452864 wbytes=0 rios=53343 wios=0 dbytes=0 dios=0
+
+[process]
+VmHWM:	  520268 kB
+VmRSS:	  297336 kB
+RssAnon:	   47072 kB
+RssFile:	  250264 kB
+Threads:	3

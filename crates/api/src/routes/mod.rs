@@ -109,6 +109,10 @@ pub fn create_router_with_request_timeout(
         )
         .route("/v1/collections/{collection}/games", get(search::games))
         .route(
+            "/v1/collections/{collection}/games/summary",
+            get(search::summary),
+        )
+        .route(
             "/v1/collections/{collection}/games/{id}/metadata",
             get(search::metadata),
         );

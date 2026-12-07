@@ -1,0 +1,100 @@
+{
+  "candidate_revision": "a408ddb9b331016396ee73819d1d34cb199cb3d4",
+  "candidate_sha256": "41a5b0dff4a36699324431ffa0b9f549a454de44d1fc16d333200d200f66d88d",
+  "collection": "elite-online",
+  "dataset_version": "codb-elite-online-1796210523276810637-7df8bd8ff1aad688-search",
+  "example_eco_codes": "B90,B91,B92",
+  "example_game_search_total": 4026,
+  "example_opening_moves": "e4,c5,Nf3",
+  "example_summary_outcomes": {
+    "black_wins": 1805,
+    "draws": 259,
+    "known": 4026,
+    "unknown": 0,
+    "white_wins": 1962
+  },
+  "example_summary_total": 4026,
+  "legacy_workflow": {
+    "cases": {
+      "collections": {
+        "latency_us": 397.8959284722805,
+        "status": 200
+      },
+      "continuation": {
+        "latency_us": 483.80810767412186,
+        "status": 200
+      },
+      "event_detail": {
+        "latency_us": 358.5140220820904,
+        "status": 200
+      },
+      "event_games": {
+        "latency_us": 728.0257996171713,
+        "status": 200
+      },
+      "filtered_player": {
+        "latency_us": 1550.700981169939,
+        "status": 200
+      },
+      "first_games": {
+        "latency_us": 998.5961951315403,
+        "status": 200
+      },
+      "game_metadata": {
+        "latency_us": 838.5768160223961,
+        "status": 200
+      },
+      "game_pgn": {
+        "latency_us": 6399.164209142327,
+        "status": 200
+      },
+      "legacy_conditional": {
+        "latency_us": 297.9298587888479,
+        "status": 304
+      },
+      "legacy_explorer": {
+        "latency_us": 386.5810576826334,
+        "status": 200
+      },
+      "player_detail": {
+        "latency_us": 448.3929369598627,
+        "status": 200
+      },
+      "player_position_games": {
+        "latency_us": 1039.1839314252138,
+        "status": 200
+      },
+      "players": {
+        "latency_us": 547.9271057993174,
+        "status": 200
+      },
+      "ready": {
+        "latency_us": 1724.6671486645937,
+        "status": 200
+      },
+      "second_games": {
+        "latency_us": 531.0929846018553,
+        "status": 200
+      },
+      "unfiltered_compatibility": {
+        "latency_us": 413.47695514559746,
+        "status": 200
+      }
+    },
+    "collection": "elite-online",
+    "dataset_version": "codb-elite-online-1796210523276810637-7df8bd8ff1aad688-search",
+    "mode": "enriched",
+    "seconds": 0.018198098987340927
+  },
+  "new_capabilities": {
+    "event_suggestions": true,
+    "game_summary": true,
+    "multi_value_filters": true,
+    "player_suggestions": true
+  },
+  "position_coverage": {
+    "max_ply": 30,
+    "mode": "bounded"
+  },
+  "previous_example_timeout_responses": []
+}

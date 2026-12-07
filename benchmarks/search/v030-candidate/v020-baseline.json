@@ -1,0 +1,94 @@
+{
+  "collections": {
+    "elite-online": {
+      "checks": {
+        "unavailable_v030_summary_status": 400
+      },
+      "new_capabilities": {
+        "event_suggestions": false,
+        "game_summary": false,
+        "multi_value_filters": false,
+        "player_suggestions": false
+      },
+      "scalar": {
+        "cursor": "AVxpOX8hBQyefeewlyYDnhe7YqXfVkzBJqP3CYSaNC7YAAAAAAAAACkAAAAp",
+        "responses": {
+          "legacy": {
+            "etag": "\"elite-online-codb-elite-online-1796210523276810637-7df8bd8ff1aad688-search-145181aadc37d40bbf29a6086ab02bd6-2486f103e7fbc7b1\"",
+            "sha256": "2d7630eb1ceccdd939a85a15ff4f478d8e288ed6c24c23e4c45f681486ae3d4f",
+            "status": 200
+          },
+          "pgn": {
+            "etag": "\"elite-online-codb-elite-online-1796210523276810637-7df8bd8ff1aad688-search-11298001390073439510\"",
+            "sha256": "c4accbe239d6ae3bf87836f31e0147657a71be7db2dd6369ecbbe6c5d3f3b2bd",
+            "status": 200
+          },
+          "player_exact": {
+            "etag": null,
+            "sha256": "38f92c477e9fe435c5b6089374142d7e1d4139c0e3d7a4b600c20a689aed6680",
+            "status": 200
+          },
+          "scalar_next": {
+            "etag": null,
+            "sha256": "1ccc0a0f07329a08a2f3a37cddde67c06ada0f5683b17e37f332556606499b22",
+            "status": 200
+          },
+          "scalar_page": {
+            "etag": null,
+            "sha256": "673a53091bb5f0bb333bdfae002715617470217450435c6ddf17dadf82aca4fb",
+            "status": 200
+          }
+        },
+        "version": "codb-elite-online-1796210523276810637-7df8bd8ff1aad688-search"
+      },
+      "total_games": 429150
+    },
+    "masters-otb": {
+      "checks": {
+        "unavailable_v030_summary_status": 400
+      },
+      "new_capabilities": {
+        "event_suggestions": false,
+        "game_summary": false,
+        "multi_value_filters": false,
+        "player_suggestions": false
+      },
+      "scalar": {
+        "cursor": "AeQPTm80JJxIP4QzlFIb2MG7YqXfVkzBJqP3CYSaNC7YAAAAAAAAAKkAAACp",
+        "responses": {
+          "legacy": {
+            "etag": "\"masters-otb-codb-masters-otb-1796212464096109801-a3f6004cd282a81b-search-145181aadc37d40bbf29a6086ab02bd6-c70f78447c231f14\"",
+            "sha256": "c1f3cf05143ff794bef385bb3021455f3fd009b63cf8b27b87346508bafb24dd",
+            "status": 200
+          },
+          "pgn": {
+            "etag": "\"masters-otb-codb-masters-otb-1796212464096109801-a3f6004cd282a81b-search-1801186324337790233\"",
+            "sha256": "5decba2b448710de480f8e2b3931c101542923545c46078f4ed5670a5056b29d",
+            "status": 200
+          },
+          "player_exact": {
+            "etag": null,
+            "sha256": "0198c3c95baee8d3bc9c2e9e213bcfcb67e7801428911ecd19055349b0db882d",
+            "status": 200
+          },
+          "scalar_next": {
+            "etag": null,
+            "sha256": "a23b6c587071a30f7ba3fd45fe070c090dfbaf43ec6985f242981a85d9a8789d",
+            "status": 200
+          },
+          "scalar_page": {
+            "etag": null,
+            "sha256": "4ddd1c6c21bd26c108e51d8f047aed58e6a007fcc8696d125d828257e9ce705d",
+            "status": 200
+          }
+        },
+        "version": "codb-masters-otb-1796212464096109801-a3f6004cd282a81b-search"
+      },
+      "total_games": 3284429
+    }
+  },
+  "health": {
+    "status": "ok",
+    "version": "0.2.0"
+  }
+}

@@ -1,0 +1,98 @@
+{
+  "candidate_revision": "e97e914",
+  "candidate_sha256": "726b21a14e849dd8457563e8329976c02b0c92afb16254af095c0eef38bcf227",
+  "collection": "masters-otb",
+  "dataset_version": "codb-masters-otb-1796212464096109801-a3f6004cd282a81b-search",
+  "example_game_search_total": 12357,
+  "example_summary_outcomes": {
+    "black_wins": 4079,
+    "draws": 4023,
+    "known": 12357,
+    "unknown": 0,
+    "white_wins": 4255
+  },
+  "example_summary_total": 12357,
+  "legacy_workflow": {
+    "cases": {
+      "collections": {
+        "latency_us": 308.438204228878,
+        "status": 200
+      },
+      "continuation": {
+        "latency_us": 1326.482044532895,
+        "status": 200
+      },
+      "event_detail": {
+        "latency_us": 1837.3909406363964,
+        "status": 200
+      },
+      "event_games": {
+        "latency_us": 549.9159451574087,
+        "status": 200
+      },
+      "filtered_player": {
+        "latency_us": 2810.180187225342,
+        "status": 200
+      },
+      "first_games": {
+        "latency_us": 13690.466061234474,
+        "status": 200
+      },
+      "game_metadata": {
+        "latency_us": 3257.06391595304,
+        "status": 200
+      },
+      "game_pgn": {
+        "latency_us": 9550.964925438166,
+        "status": 200
+      },
+      "legacy_conditional": {
+        "latency_us": 337.45402470231056,
+        "status": 304
+      },
+      "legacy_explorer": {
+        "latency_us": 3658.419009298086,
+        "status": 200
+      },
+      "player_detail": {
+        "latency_us": 323.50094988942146,
+        "status": 200
+      },
+      "player_position_games": {
+        "latency_us": 8945.303969085217,
+        "status": 200
+      },
+      "players": {
+        "latency_us": 3629.218088462949,
+        "status": 200
+      },
+      "ready": {
+        "latency_us": 1672.385958954692,
+        "status": 200
+      },
+      "second_games": {
+        "latency_us": 448.1349606066942,
+        "status": 200
+      },
+      "unfiltered_compatibility": {
+        "latency_us": 388.35802115499973,
+        "status": 200
+      }
+    },
+    "collection": "masters-otb",
+    "dataset_version": "codb-masters-otb-1796212464096109801-a3f6004cd282a81b-search",
+    "mode": "enriched",
+    "seconds": 0.053824793081730604
+  },
+  "measurement_scope": "Functional smoke only. The read-only deep verifier was active on the same workspace.",
+  "new_capabilities": {
+    "event_suggestions": true,
+    "game_summary": true,
+    "multi_value_filters": true,
+    "player_suggestions": true
+  },
+  "position_coverage": {
+    "max_ply": 40,
+    "mode": "bounded"
+  }
+}

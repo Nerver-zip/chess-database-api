@@ -1,0 +1,72 @@
+{
+  "cases": {
+    "collections": {
+      "latency_us": 287.1779724955559,
+      "status": 200
+    },
+    "continuation": {
+      "latency_us": 821.5231355279684,
+      "status": 200
+    },
+    "event_detail": {
+      "latency_us": 1944.876043125987,
+      "status": 200
+    },
+    "event_games": {
+      "latency_us": 1452.0189724862576,
+      "status": 200
+    },
+    "filtered_player": {
+      "latency_us": 17534.523038193583,
+      "status": 200
+    },
+    "first_games": {
+      "latency_us": 14633.022947236896,
+      "status": 200
+    },
+    "game_metadata": {
+      "latency_us": 3463.5241609066725,
+      "status": 200
+    },
+    "game_pgn": {
+      "latency_us": 28554.112184792757,
+      "status": 200
+    },
+    "legacy_conditional": {
+      "latency_us": 276.3408701866865,
+      "status": 304
+    },
+    "legacy_explorer": {
+      "latency_us": 1170.2289339154959,
+      "status": 200
+    },
+    "player_detail": {
+      "latency_us": 303.36296185851097,
+      "status": 200
+    },
+    "player_position_games": {
+      "latency_us": 24368.06308105588,
+      "status": 200
+    },
+    "players": {
+      "latency_us": 3159.1940205544233,
+      "status": 200
+    },
+    "ready": {
+      "latency_us": 1731.612952426076,
+      "status": 200
+    },
+    "second_games": {
+      "latency_us": 490.95996655523777,
+      "status": 200
+    },
+    "unfiltered_compatibility": {
+      "latency_us": 484.685180708766,
+      "status": 200
+    }
+  },
+  "collection": "masters-otb",
+  "dataset_version": "codb-masters-otb-1796212464096109801-a3f6004cd282a81b-search",
+  "mode": "enriched",
+  "seconds": 0.10182121605612338
+}

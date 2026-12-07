@@ -1,0 +1,8 @@
+{
+  "baseline_revision": "2b8d310b1f26c7b3f75713bcb5c5e83814eb78c0",
+  "candidate_revision": "58aadd5284faec5fe324662d5d1f64985717e8d4",
+  "collection": "Masters R3 D40",
+  "method": "Four alternating pairs. Each arm ran the same existing workload with --interactive-only --existing-only --interactive-repetitions 800 --pairs 4 --repetitions 20 --workers 2. Client CPU 0 and server CPUs 1,2. Both arms opted in to Masters discovery.",
+  "before_after_p95_change_pct_range": [-10.6, -5.56],
+  "interpretation": "The refined candidate met the 10 percent target in each existing interactive case. Probes matched and all interactive requests returned 200. The initial Masters comparison also met the target. The identical-binary control on Elite documents the sensitivity of sub-millisecond p95 on this host."
+}

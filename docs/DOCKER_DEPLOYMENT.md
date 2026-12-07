@@ -396,3 +396,53 @@ Common failure checks:
 ## Dataset Licensing and Attribution
 
 Each immutable version contains RELEASE/RELEASE.json, RELEASE/DATASET_LICENSE.txt, source checksums, and (for Masters) the event qualification evidence. The license is release-specific. The active Masters release (Gigabase R3) carries the publisher's CC BY-NC 4.0 claim and requires attribution; the retained historical Lichess Masters version is CC BY-SA 4.0. Retain each version's notices (see [LICENSING.md](LICENSING.md#44-lumbras-gigabase-masters-dataset)). Elite Online derives from Lichess CC0 data. The application code remains MIT OR Apache-2.0; the software license does not replace either dataset's terms. See [LICENSING.md](LICENSING.md).
+
+## v0.3.0 candidate packaging and software-only rollback
+
+Use the exact candidate source SHA reported in [PR #27](https://github.com/Nerver-zip/chess-database-api/pull/27). The package script requires Bash, Git, Docker, Python 3.11 or later, and GNU command-line tools. Build on a Linux AMD64 Docker host. The package includes the CLI from the production image, the image archive, licenses, candidate notes, a JSON manifest, and checksums. The script stages build inputs from the pinned commit, so the checkout can retain the current verification scripts. The Dockerfile pins the builder and runtime images, the Rust toolchain, and the Cargo lockfile. Package digests describe the build that produced them. Docker packaging metadata and distribution package repositories can affect archive bytes across builds.
+
+~~~sh
+git clone --branch feat/search-discovery-aggregates https://github.com/Nerver-zip/chess-database-api.git
+cd chess-database-api
+CANDIDATE_SHA=4a3bd3c5658fd2bbb17251d58f85b802346c8b10
+mkdir -p data
+./scripts/package_candidate.sh "$CANDIDATE_SHA" "$PWD/data/v0.3.0-candidate"
+cd data/v0.3.0-candidate
+sha256sum -c SHA256SUMS
+short=$(printf '%.12s' "$CANDIDATE_SHA")
+./chess-database-v0.3.0-candidate-"$short"-linux-amd64 --version
+docker load -i chess-database-api-v0.3.0-candidate-"$short"-linux-amd64.docker.tar.gz
+docker image inspect --format '{{.Id}}' "chess-database-api:v0.3.0-candidate-$short"
+~~~
+
+Compare the loaded image ID with the [tested package manifest](../benchmarks/search/v030-candidate/package-manifest.json). The [tested checksums](../benchmarks/search/v030-candidate/SHA256SUMS) identify the verified local build. The Linux CLI imports glibc symbols through GLIBC_2.34 and requires the x86-64 loader and `libgcc_s.so.1`. The installed CLI can run the same read-only `serve` command against the verified roots. See the [collection setup](SEARCH_API.md#2-start-the-service-with-search-enabled) and [discovery smoke](../scripts/verify_search_api.py).
+
+To upgrade a Compose deployment, save its resolved configuration and existing v0.2.0 image. Verify the existing canonical and search companion files against their manifests. From the checkout, use the same Compose project, files, and read-only dataset mounts. Set `CHESS_DATABASE_IMAGE=chess-database-api:v0.3.0-candidate-$short` and run `docker compose up -d --no-build --wait` with the deployment's existing Compose flags. Check `/ready`, `/v1/collections`, legacy Explorer, a known PGN, and a saved scalar cursor. Exercise each advertised new capability before enabling consumer controls.
+
+For rollback, set `CHESS_DATABASE_IMAGE=chess-database-api:release-v0.2.0` and run the same Compose command. Recheck readiness, collection versions and the existing API requests. New v0.3.0 requests depend on the corresponding capabilities. Both images use Masters OTB R3 with D40 v1 and Elite Online R1 with D30 v1. The format-1 search companions and schema-1 catalogs are reused in both directions. No dataset migration or search-index rebuild is required. Keep Masters discovery and metadata disabled in ordinary production defaults.
+
+### Reproduce the software upgrade probes
+
+Run these probes on a private deployment with both collections and the same read-only dataset mounts throughout. If the Docker daemon cannot read the checkout paths, stage the verified roots in a dedicated named volume using the [named-volume procedure](#named-volume-deployment-gigabase-r3-acceptance-environment), then use the checked-in `compose.named-volume.yaml` override. The Docker bridge can host a private client. A local daemon can also use the loopback debug override.
+
+Run the baseline probe on v0.2.0. Save its scalar cursors and response digests. Run the candidate and mixed probes on the loaded v0.3.0 image. After restoring v0.2.0, run the rollback probe.
+
+~~~sh
+python3 scripts/verify_search_candidate.py --url "$API" --mode baseline --output baseline.json
+python3 scripts/verify_search_candidate.py --url "$API" --mode candidate \
+  --baseline baseline.json --output candidate.json
+python3 scripts/verify_search_candidate.py --url "$API" --mode mixed \
+  --repetitions 20 --output mixed.json
+python3 scripts/verify_search_candidate.py --url "$API" --mode rollback \
+  --baseline baseline.json --output rollback.json
+~~~
+
+Before and after the cycle, record the current snapshot symlink targets and SHA-256 digests of each file under the active roots. Compare the records and the canonical and companion digests with their published manifests. For cold-start measurement, use uncached roots or apply `POSIX_FADV_DONTNEED` to the isolated dataset files with the service stopped. Record the cache preparation and retain any healthcheck failures along with eventual readiness timestamps. Sample cgroup v2 `memory.current`, `memory.peak`, `memory.stat`, `memory.pressure`, `memory.events`, `cpu.stat`, and `io.stat` before and after traffic. Record process RSS and the Docker restart count separately.
+
+### v0.3.0 production Docker observations
+
+The loaded candidate ran both production collections in private Compose with 512 MiB of memory, two CPUs, two search workers, one aggregate slot, and the 2 s search deadline. The named volume was mounted read-only, and Masters discovery and metadata were enabled explicitly for the probes. The [first advisory-cold run](../benchmarks/search/v030-candidate/candidate-first-startup.txt) crossed the default Docker health window and reached application readiness after 199 s. A Docker fixture image build was running during that start. The first run performed about 10.4 GB of block reads, with 0 OOM events and no restart. After the fixture build completed, the [advisory-cold repeat](../benchmarks/search/v030-candidate/candidate-repeat-startup.txt) passed the default Compose health window in 71.44 s. An explicit Docker restart also returned healthy in 71.75 s. Start times depend on backing storage and concurrent work.
+
+The [startup sample](../benchmarks/search/v030-candidate/candidate-before-traffic-resources.txt) reported 534,302,720 bytes of cgroup memory and 297,336 KiB process RSS. The [mixed-load sample](../benchmarks/search/v030-candidate/candidate-after-traffic-resources.txt) reported 535,568,384 bytes of cgroup memory, including 515,739,648 file-backed bytes, and 68,067,328 bytes of swap. The cgroup peak was 536,879,104 bytes, 8 KiB above the 536,870,912-byte limit during reclaim. The process RSS after traffic was 19,212 KiB. Direct reclaim and swap were active. Both samples recorded zero OOM kills and zero CPU throttling events. See the [mixed workload results](BENCHMARKS.md#v030-candidate-acceptance) for HTTP behavior.
+
+The v0.2.0 baseline, v0.3.0 candidate, and [v0.2.0 rollback](../benchmarks/search/v030-candidate/rollback.json) returned the same snapshot versions, scalar cursors, and response digests for the five scalar and legacy probes on each collection. The candidate stopped gracefully in 442 ms with exit code 0. Compose reached healthy after rollback in 67.11 s. All 37 active snapshot files kept identical SHA-256 digests through the cycle. The published v0.2.0 archive checksum matched its release manifest, and its loaded config ID matched the archive's config. That ID differs from the image ID written in the historical software manifest. See the [observed rollback image](../benchmarks/search/v030-candidate/rollback-image.txt) and [post-rollback checksums](../benchmarks/search/v030-candidate/volume-after.sha256).

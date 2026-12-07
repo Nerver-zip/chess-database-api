@@ -1,0 +1,9 @@
+{
+  "collection": "Masters R3 D40",
+  "before_revision": "58aadd5284faec5fe324662d5d1f64985717e8d4",
+  "after_revision": "a408ddb9b331016396ee73819d1d34cb199cb3d4",
+  "workload": "Start one server per arm on the same published snapshot with two search workers and the default two-second deadline. Use client CPU 0 and server CPUs 1,2. After readiness and the collections probe, issue the saved requests in order three times over HTTP keep-alive. There was no explicit page-cache eviction. The preceding full-game projection had timed out in standalone replay earlier on this host. These runs recheck behavior and latency in the same bounded request settings.",
+  "initial_query_plan": ["SEARCH games USING INDEX games_eco (eco=?)", "USE TEMP B-TREE FOR ORDER BY"],
+  "narrow_query_plan": ["SEARCH games USING COVERING INDEX games_eco (eco=?)", "USE TEMP B-TREE FOR ORDER BY"],
+  "comparison": "All 15 responses per arm returned 200 and matched by response SHA-256. Median exact-count page latency went from 85.31 to 37.06 ms without a continuation and from 86.06 to 37.25 ms with a continuation. Three observations per case support a focused comparison and leave distribution-level claims to the paired reports."
+}

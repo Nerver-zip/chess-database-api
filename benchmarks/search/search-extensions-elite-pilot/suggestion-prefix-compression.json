@@ -1,0 +1,298 @@
+{
+  "candidate": {
+    "quality": {
+      "event_short": {
+        "expected_rank": 1,
+        "results": 10,
+        "truncated": true
+      },
+      "event_transposition": {
+        "expected_rank": 1,
+        "results": 3,
+        "truncated": false
+      },
+      "player_absent": {
+        "expected_rank": null,
+        "results": 0,
+        "truncated": true
+      },
+      "player_deletion": {
+        "expected_rank": 1,
+        "results": 1,
+        "truncated": false
+      },
+      "player_exact": {
+        "expected_rank": 1,
+        "results": 1,
+        "truncated": true
+      },
+      "player_insertion": {
+        "expected_rank": 1,
+        "results": 1,
+        "truncated": true
+      },
+      "player_substitution": {
+        "expected_rank": 1,
+        "results": 1,
+        "truncated": true
+      },
+      "player_transposition": {
+        "expected_rank": 1,
+        "results": 1,
+        "truncated": true
+      },
+      "player_two_edits": {
+        "expected_rank": 1,
+        "results": 1,
+        "truncated": true
+      }
+    },
+    "serial": {
+      "cases": {
+        "event_short": {
+          "max_us": 2657.49,
+          "min_us": 1251.68,
+          "p50_us": 1347.33,
+          "p95_us": 2486.0,
+          "p99_us": 2657.49,
+          "statuses": {
+            "200": 35
+          }
+        },
+        "event_transposition": {
+          "max_us": 2747.17,
+          "min_us": 614.41,
+          "p50_us": 699.86,
+          "p95_us": 1701.46,
+          "p99_us": 2747.17,
+          "statuses": {
+            "200": 35
+          }
+        },
+        "player_absent": {
+          "max_us": 13412.04,
+          "min_us": 6395.78,
+          "p50_us": 6733.72,
+          "p95_us": 11000.56,
+          "p99_us": 13412.04,
+          "statuses": {
+            "200": 35
+          }
+        },
+        "player_deletion": {
+          "max_us": 8082.32,
+          "min_us": 2390.4,
+          "p50_us": 2506.88,
+          "p95_us": 5181.4,
+          "p99_us": 8082.32,
+          "statuses": {
+            "200": 35
+          }
+        },
+        "player_exact": {
+          "max_us": 48927.62,
+          "min_us": 6557.9,
+          "p50_us": 6757.08,
+          "p95_us": 28448.07,
+          "p99_us": 48927.62,
+          "statuses": {
+            "200": 35
+          }
+        },
+        "player_insertion": {
+          "max_us": 24969.5,
+          "min_us": 6627.49,
+          "p50_us": 6852.41,
+          "p95_us": 16925.25,
+          "p99_us": 24969.5,
+          "statuses": {
+            "200": 35
+          }
+        },
+        "player_substitution": {
+          "max_us": 9616.71,
+          "min_us": 6479.38,
+          "p50_us": 6632.94,
+          "p95_us": 8625.29,
+          "p99_us": 9616.71,
+          "statuses": {
+            "200": 35
+          }
+        },
+        "player_transposition": {
+          "max_us": 34540.06,
+          "min_us": 6499.39,
+          "p50_us": 6788.11,
+          "p95_us": 16301.57,
+          "p99_us": 34540.06,
+          "statuses": {
+            "200": 35
+          }
+        },
+        "player_two_edits": {
+          "max_us": 31611.86,
+          "min_us": 6444.64,
+          "p50_us": 6727.02,
+          "p95_us": 12679.05,
+          "p99_us": 31611.86,
+          "statuses": {
+            "200": 35
+          }
+        }
+      },
+      "requests": 315,
+      "requests_per_second": 173.8254039836866,
+      "seconds": 1.8121631981339306
+    },
+    "suggestion_peak_rss_kib": 304388,
+    "warm_start_rss_kib": 301884
+  },
+  "candidate-compression": {
+    "quality": {
+      "event_short": {
+        "expected_rank": 1,
+        "results": 10,
+        "truncated": true
+      },
+      "event_transposition": {
+        "expected_rank": 1,
+        "results": 3,
+        "truncated": false
+      },
+      "player_absent": {
+        "expected_rank": null,
+        "results": 0,
+        "truncated": true
+      },
+      "player_deletion": {
+        "expected_rank": 1,
+        "results": 1,
+        "truncated": false
+      },
+      "player_exact": {
+        "expected_rank": 1,
+        "results": 1,
+        "truncated": true
+      },
+      "player_insertion": {
+        "expected_rank": 1,
+        "results": 1,
+        "truncated": true
+      },
+      "player_substitution": {
+        "expected_rank": 1,
+        "results": 1,
+        "truncated": true
+      },
+      "player_transposition": {
+        "expected_rank": 1,
+        "results": 1,
+        "truncated": true
+      },
+      "player_two_edits": {
+        "expected_rank": 1,
+        "results": 1,
+        "truncated": true
+      }
+    },
+    "serial": {
+      "cases": {
+        "event_short": {
+          "max_us": 4333.11,
+          "min_us": 1296.71,
+          "p50_us": 1415.11,
+          "p95_us": 3383.79,
+          "p99_us": 4333.11,
+          "statuses": {
+            "200": 35
+          }
+        },
+        "event_transposition": {
+          "max_us": 837.57,
+          "min_us": 674.9,
+          "p50_us": 730.52,
+          "p95_us": 800.41,
+          "p99_us": 837.57,
+          "statuses": {
+            "200": 35
+          }
+        },
+        "player_absent": {
+          "max_us": 8559.93,
+          "min_us": 6281.34,
+          "p50_us": 6491.87,
+          "p95_us": 7516.26,
+          "p99_us": 8559.93,
+          "statuses": {
+            "200": 35
+          }
+        },
+        "player_deletion": {
+          "max_us": 3782.03,
+          "min_us": 2616.95,
+          "p50_us": 2733.46,
+          "p95_us": 3640.78,
+          "p99_us": 3782.03,
+          "statuses": {
+            "200": 35
+          }
+        },
+        "player_exact": {
+          "max_us": 8351.72,
+          "min_us": 6213.38,
+          "p50_us": 6466.14,
+          "p95_us": 7521.6,
+          "p99_us": 8351.72,
+          "statuses": {
+            "200": 35
+          }
+        },
+        "player_insertion": {
+          "max_us": 8449.25,
+          "min_us": 6263.48,
+          "p50_us": 6548.37,
+          "p95_us": 7799.59,
+          "p99_us": 8449.25,
+          "statuses": {
+            "200": 35
+          }
+        },
+        "player_substitution": {
+          "max_us": 10216.41,
+          "min_us": 6249.14,
+          "p50_us": 6503.83,
+          "p95_us": 7381.92,
+          "p99_us": 10216.41,
+          "statuses": {
+            "200": 35
+          }
+        },
+        "player_transposition": {
+          "max_us": 8183.62,
+          "min_us": 6197.06,
+          "p50_us": 6361.46,
+          "p95_us": 6976.63,
+          "p99_us": 8183.62,
+          "statuses": {
+            "200": 35
+          }
+        },
+        "player_two_edits": {
+          "max_us": 10981.69,
+          "min_us": 6246.62,
+          "p50_us": 6445.21,
+          "p95_us": 8725.85,
+          "p99_us": 10981.69,
+          "statuses": {
+            "200": 35
+          }
+        }
+      },
+      "requests": 315,
+      "requests_per_second": 199.47469614101144,
+      "seconds": 1.5791476618032902
+    },
+    "suggestion_peak_rss_kib": 303548,
+    "warm_start_rss_kib": 302052
+  }
+}

@@ -1,0 +1,72 @@
+{
+  "cases": {
+    "collections": {
+      "latency_us": 321.3658928871155,
+      "status": 200
+    },
+    "continuation": {
+      "latency_us": 406.79890662431717,
+      "status": 200
+    },
+    "event_detail": {
+      "latency_us": 1062.7931915223598,
+      "status": 200
+    },
+    "event_games": {
+      "latency_us": 2493.0029176175594,
+      "status": 200
+    },
+    "filtered_player": {
+      "latency_us": 21678.985096514225,
+      "status": 200
+    },
+    "first_games": {
+      "latency_us": 467.7050746977329,
+      "status": 200
+    },
+    "game_metadata": {
+      "latency_us": 1902.958145365119,
+      "status": 200
+    },
+    "game_pgn": {
+      "latency_us": 486.01487651467323,
+      "status": 200
+    },
+    "legacy_conditional": {
+      "latency_us": 297.37409204244614,
+      "status": 304
+    },
+    "legacy_explorer": {
+      "latency_us": 371.99188955128193,
+      "status": 200
+    },
+    "player_detail": {
+      "latency_us": 360.01414991915226,
+      "status": 200
+    },
+    "player_position_games": {
+      "latency_us": 2586.6220239549875,
+      "status": 200
+    },
+    "players": {
+      "latency_us": 1799.470977857709,
+      "status": 200
+    },
+    "ready": {
+      "latency_us": 2242.716960608959,
+      "status": 200
+    },
+    "second_games": {
+      "latency_us": 427.2849764674902,
+      "status": 200
+    },
+    "unfiltered_compatibility": {
+      "latency_us": 484.16084609925747,
+      "status": 200
+    }
+  },
+  "collection": "elite-online",
+  "dataset_version": "codb-elite-online-1796210523276810637-7df8bd8ff1aad688-search",
+  "mode": "enriched",
+  "seconds": 0.03840377810411155
+}

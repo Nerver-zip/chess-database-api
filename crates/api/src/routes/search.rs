@@ -8,19 +8,24 @@ use axum::http::{header, Uri};
 use axum::response::{IntoResponse, Response};
 use axum::Json;
 use base64::{engine::general_purpose::URL_SAFE_NO_PAD, Engine};
-use chess_database_core::{Collection, CompactMove};
+use chess_database_core::{Collection, CompactMove, GameResult};
 use chess_database_index::search::{
-    metadata::{normalize_name_search, parse_pgn_date_bounds},
+    metadata::{normalize_name_search, parse_pgn_date_bounds, TimeControlSpeed},
     query::{
-        game_metadata, search_games, source_attributions, GameFilters, GamePageRequest, GameSort,
-        PageKey, PlayerSelector, PlayerSide, PositionFilter, QueryError, Range,
+        game_metadata, search_games, source_attributions, EcoCode, GameFilters, GamePageRequest,
+        GameSort, PageKey, PlayerSelector, PlayerSide, PositionFilter, QueryError, Range,
     },
+    summary::{summarize_games, ResultSetSummary},
 };
+use chess_database_storage::search::SearchCoverage;
 use sha2::{Digest, Sha256};
 use shakmaty::{san::SanPlus, uci::UciMove, CastlingMode, Chess, Role};
 use std::sync::Arc;
 
 const MAX_QUERY_BYTES: usize = 8 * 1024;
+const MAX_SELECTOR_VALUES: usize = 16;
+const MAX_NON_ECO_SELECTOR_VALUES: usize = 64;
+const MAX_ECO_SELECTOR_VALUES: usize = 500;
 const CURSOR_BYTES: usize = 1 + 16 + 16 + 8 + 4;
 const CURSOR_VERSION: u8 = 1;
 
@@ -62,6 +67,14 @@ pub(crate) struct GameParams {
     site: Option<String>,
     eco: Option<String>,
     time_control_category: Option<String>,
+    player_ids_any: Option<String>,
+    opponent_ids_any: Option<String>,
+    white_player_ids_any: Option<String>,
+    black_player_ids_any: Option<String>,
+    event_ids_any: Option<String>,
+    eco_any: Option<String>,
+    result_any: Option<String>,
+    time_control_category_any: Option<String>,
     min_plies: Option<u16>,
     max_plies: Option<u16>,
     sort: Option<GameSort>,
@@ -162,6 +175,68 @@ fn selector(
     }
 }
 
+fn selector_values<T>(
+    raw: Option<&str>,
+    field: &str,
+    has_scalar: bool,
+    limit: usize,
+    parse: impl Fn(&str) -> Result<T, ApiError>,
+) -> Result<Vec<T>, ApiError> {
+    let Some(raw) = raw else {
+        return Ok(Vec::new());
+    };
+    if has_scalar {
+        return Err(ApiError::InvalidQuery(format!(
+            "'{field}' cannot be combined with a scalar selector in the same family."
+        )));
+    }
+    if raw.split(',').count() > limit {
+        return Err(ApiError::InvalidQuery(format!(
+            "'{field}' accepts at most {limit} values."
+        )));
+    }
+    raw.split(',').map(parse).collect()
+}
+
+fn id_values(raw: Option<&str>, field: &str, has_scalar: bool) -> Result<Vec<u64>, ApiError> {
+    let mut ids = selector_values(raw, field, has_scalar, MAX_SELECTOR_VALUES, catalog_id)?;
+    ids.sort_unstable();
+    ids.dedup();
+    Ok(ids)
+}
+
+fn player_filter(
+    name: Option<&str>,
+    id: Option<&str>,
+    ids: Option<&str>,
+    field: &str,
+    plural_field: &str,
+) -> Result<Option<PlayerSelector>, ApiError> {
+    if let Some(ids) = ids {
+        return id_values(Some(ids), plural_field, name.is_some() || id.is_some())
+            .map(|ids| Some(PlayerSelector::Ids(ids)));
+    }
+    selector(name, id, field)
+}
+
+fn eco_code(value: &str) -> Result<EcoCode, ApiError> {
+    EcoCode::parse(value)
+        .ok_or_else(|| ApiError::InvalidQuery("ECO must be a code from A00 to E99.".into()))
+}
+
+fn pgn_result(value: &str) -> Result<GameResult, ApiError> {
+    let result = GameResult::from_str_lenient(value);
+    if result.to_str() != value {
+        return Err(ApiError::InvalidQuery("Invalid PGN result.".into()));
+    }
+    Ok(result)
+}
+
+fn speed_category(value: &str) -> Result<TimeControlSpeed, ApiError> {
+    TimeControlSpeed::from_category(value)
+        .ok_or_else(|| ApiError::InvalidQuery("Invalid time-control category.".into()))
+}
+
 fn range(min: Option<u16>, max: Option<u16>, name: &str) -> Result<Range, ApiError> {
     let range = Range {
         min: min.map(u32::from),
@@ -192,12 +267,43 @@ fn iso_date(value: &str) -> Result<u32, ApiError> {
 
 impl GameParams {
     pub(crate) fn filters(&self) -> Result<GameFilters, ApiError> {
-        let player = selector(self.player.as_deref(), self.player_id.as_deref(), "player")?;
-        let opponent = selector(
+        let raw_values = [
+            &self.player_ids_any,
+            &self.opponent_ids_any,
+            &self.white_player_ids_any,
+            &self.black_player_ids_any,
+            &self.event_ids_any,
+            &self.result_any,
+            &self.time_control_category_any,
+        ]
+        .into_iter()
+        .flatten()
+        .map(|values| values.split(',').count())
+        .sum::<usize>();
+        if raw_values > MAX_NON_ECO_SELECTOR_VALUES {
+            return Err(ApiError::InvalidQuery(format!(
+                "Non-ECO multi-value selectors accept at most {MAX_NON_ECO_SELECTOR_VALUES} values per query."
+            )));
+        }
+        let player = player_filter(
+            self.player.as_deref(),
+            self.player_id.as_deref(),
+            self.player_ids_any.as_deref(),
+            "player",
+            "player_ids_any",
+        )?;
+        let opponent = player_filter(
             self.opponent.as_deref(),
             self.opponent_id.as_deref(),
+            self.opponent_ids_any.as_deref(),
             "opponent",
+            "opponent_ids_any",
         )?;
+        if self.opponent_ids_any.is_some() && self.player_ids_any.is_none() {
+            return Err(ApiError::InvalidQuery(
+                "'opponent_ids_any' requires 'player_ids_any'.".into(),
+            ));
+        }
         let player_rating = range(
             self.min_player_rating,
             self.max_player_rating,
@@ -210,6 +316,13 @@ impl GameParams {
         {
             return Err(ApiError::InvalidQuery(
                 "Player side, opponent and player rating limits require a player.".into(),
+            ));
+        }
+        if player_rating != Range::default()
+            && matches!(&player, Some(PlayerSelector::Ids(ids)) if ids.len() != 1)
+        {
+            return Err(ApiError::InvalidQuery(
+                "Selected player rating limits require a single selected player.".into(),
             ));
         }
         let date = check_range(
@@ -239,40 +352,44 @@ impl GameParams {
                 "Use either 'event' or 'event_id'.".into(),
             ));
         }
-        if self
-            .result
+        self.result.as_deref().map(pgn_result).transpose()?;
+        self.time_control_category
             .as_deref()
-            .is_some_and(|value| !matches!(value, "1-0" | "0-1" | "1/2-1/2" | "*"))
-        {
-            return Err(ApiError::InvalidQuery("Invalid PGN result.".into()));
-        }
-        if self.time_control_category.as_deref().is_some_and(|value| {
-            !matches!(
-                value,
-                "bullet" | "blitz" | "rapid" | "classical" | "unknown" | "other_format"
-            )
-        }) {
-            return Err(ApiError::InvalidQuery(
-                "Invalid time-control category.".into(),
-            ));
-        }
+            .map(speed_category)
+            .transpose()?;
         let eco = self
             .eco
-            .as_ref()
-            .map(|value| {
-                let eco = value.to_ascii_uppercase();
-                let bytes = eco.as_bytes();
-                if bytes.len() != 3
-                    || !matches!(bytes[0], b'A'..=b'E')
-                    || !bytes[1..].iter().all(u8::is_ascii_digit)
-                {
-                    return Err(ApiError::InvalidQuery(
-                        "ECO must be a code from A00 to E99.".into(),
-                    ));
-                }
-                Ok(eco)
-            })
-            .transpose()?;
+            .as_deref()
+            .map(eco_code)
+            .transpose()?
+            .map(|eco| eco.as_str().to_owned());
+        let mut eco_any = selector_values(
+            self.eco_any.as_deref(),
+            "eco_any",
+            eco.is_some(),
+            MAX_ECO_SELECTOR_VALUES,
+            eco_code,
+        )?;
+        eco_any.sort_unstable();
+        eco_any.dedup();
+        let mut result_any = selector_values(
+            self.result_any.as_deref(),
+            "result_any",
+            self.result.is_some(),
+            MAX_SELECTOR_VALUES,
+            pgn_result,
+        )?;
+        result_any.sort_unstable_by_key(|result| result.to_str());
+        result_any.dedup();
+        let mut time_control_category_any = selector_values(
+            self.time_control_category_any.as_deref(),
+            "time_control_category_any",
+            self.time_control_category.is_some(),
+            MAX_SELECTOR_VALUES,
+            speed_category,
+        )?;
+        time_control_category_any.sort_unstable_by_key(|speed| speed.as_str());
+        time_control_category_any.dedup();
 
         Ok(GameFilters {
             player,
@@ -282,8 +399,20 @@ impl GameParams {
             year,
             eco,
             player_side: self.player_side,
-            white: selector(self.white.as_deref(), self.white_id.as_deref(), "white")?,
-            black: selector(self.black.as_deref(), self.black_id.as_deref(), "black")?,
+            white: player_filter(
+                self.white.as_deref(),
+                self.white_id.as_deref(),
+                self.white_player_ids_any.as_deref(),
+                "white",
+                "white_player_ids_any",
+            )?,
+            black: player_filter(
+                self.black.as_deref(),
+                self.black_id.as_deref(),
+                self.black_player_ids_any.as_deref(),
+                "black",
+                "black_player_ids_any",
+            )?,
             white_rating: range(self.min_white_rating, self.max_white_rating, "White rating")?,
             black_rating: range(self.min_black_rating, self.max_black_rating, "Black rating")?,
             both_ratings: range(self.min_both_ratings, self.max_both_ratings, "both ratings")?,
@@ -311,6 +440,14 @@ impl GameParams {
                 .transpose()?,
             time_control_category: self.time_control_category.clone(),
             plies: range(self.min_plies, self.max_plies, "game length")?,
+            event_ids_any: id_values(
+                self.event_ids_any.as_deref(),
+                "event_ids_any",
+                self.event.is_some() || self.event_id.is_some(),
+            )?,
+            eco_any,
+            result_any,
+            time_control_category_any,
         })
     }
 
@@ -334,10 +471,30 @@ impl GameParams {
             self.white_id.as_ref(),
             self.black_id.as_ref(),
             self.event_id.as_ref(),
+            self.player_ids_any.as_ref(),
+            self.opponent_ids_any.as_ref(),
+            self.white_player_ids_any.as_ref(),
+            self.black_player_ids_any.as_ref(),
+            self.event_ids_any.as_ref(),
         ]
         .into_iter()
         .any(|id| id.is_some());
         validate_version(self.version.as_deref(), snapshot, has_catalog_ids)
+    }
+
+    fn position(&self, state: &AppState) -> Result<Option<PositionFilter>, ApiError> {
+        match self.board(state)? {
+            Some(board) => Ok(Some(PositionFilter {
+                key: compute_key(&board),
+                continuation: self
+                    .continuation
+                    .as_deref()
+                    .map(|value| compact_continuation(&board, value))
+                    .transpose()?,
+            })),
+            None if self.continuation.is_some() => Err(ApiError::MissingPosition),
+            None => Ok(None),
+        }
     }
 }
 
@@ -485,19 +642,7 @@ pub async fn games(
     params.check_version(&snapshot)?;
     let filters = params.filters()?;
     let limit = page_size(params.limit, &state)?;
-    let board = params.board(&state)?;
-    let position = match board.as_ref() {
-        Some(board) => Some(PositionFilter {
-            key: compute_key(board),
-            continuation: params
-                .continuation
-                .as_deref()
-                .map(|value| compact_continuation(board, value))
-                .transpose()?,
-        }),
-        None if params.continuation.is_some() => return Err(ApiError::MissingPosition),
-        None => None,
-    };
+    let position = params.position(&state)?;
     let cursor = CursorContext::new(&snapshot, &("games", &filters, position, sort))?;
     let after = params
         .cursor
@@ -538,6 +683,66 @@ pub async fn games(
                 "next_cursor": page.after.map(|after| cursor.encode(after)),
                 "total_games": page.total,
             })))
+        })
+        .await
+}
+
+#[derive(serde::Serialize)]
+struct ResultSetSummaryResponse {
+    collection: Collection,
+    dataset_version: String,
+    position_coverage: Option<SearchCoverage>,
+    #[serde(flatten)]
+    summary: ResultSetSummary,
+}
+
+pub async fn summary(
+    State(state): State<Arc<AppState>>,
+    OriginalUri(uri): OriginalUri,
+    Path(collection_name): Path<String>,
+) -> Result<Response, ApiError> {
+    let params = query_params::<GameParams>(&uri)?;
+    if params.collection.is_some()
+        || params.sort.is_some()
+        || params.cursor.is_some()
+        || params.limit.is_some()
+        || params.exact_count.is_some()
+    {
+        return Err(ApiError::InvalidQuery(
+            "A game summary takes the collection from the path and does not accept sorting, pagination, or exact_count.".into(),
+        ));
+    }
+    let collection = collection(&collection_name)?;
+    let snapshot = search_snapshot(&state, collection, false)?;
+    params.check_version(&snapshot)?;
+    let filters = params.filters()?;
+    let position = params.position(&state)?;
+    state
+        .search
+        .run_in_lane(true, move |control| {
+            let search = snapshot.search.as_ref().expect("checked search snapshot");
+            let summary = search.with_catalog(control, |catalog| {
+                summarize_games(
+                    catalog.connection(),
+                    &search.postings,
+                    &filters,
+                    position,
+                    control,
+                )
+                .map_err(map_query_error)
+            })?;
+            Ok(no_store(ResultSetSummaryResponse {
+                collection,
+                dataset_version: snapshot.manifest.dataset_build_id.clone(),
+                position_coverage: position.and(
+                    snapshot
+                        .manifest
+                        .search_index
+                        .as_ref()
+                        .map(|index| index.coverage),
+                ),
+                summary,
+            }))
         })
         .await
 }
